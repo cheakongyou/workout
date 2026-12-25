@@ -569,7 +569,7 @@ button:not(:disabled):active,.week-card:active{transform:scale(.975)}
 .lifting-main{grid-template-columns:minmax(0,1fr) clamp(260px,20vw,340px);min-height:500px}
 .lifting-main::before{display:none}
 .lifting-demo{min-height:0;align-self:start}
-.lifting-demo .video-exercise-title{position:absolute;z-index:5;left:clamp(12px,2vw,22px);bottom:clamp(12px,2vw,22px);max-width:min(72%,480px);margin:0;color:#fff;font-size:clamp(19px,2vw,30px);font-weight:750;line-height:1.12;letter-spacing:-.025em;overflow-wrap:anywhere;text-shadow:0 2px 8px #000,0 0 18px #000;pointer-events:none}
+.lifting-demo .video-exercise-title{position:absolute;z-index:5;left:0;bottom:-3px;margin:0;color:#fff;font-size:min(calc(var(--demo-w,360px)*.08),calc(var(--demo-w,360px)*.95/var(--title-len,12)));font-weight:900;font-style:italic;line-height:1;letter-spacing:-.045em;white-space:nowrap;text-shadow:0 2px 10px rgba(0,0,0,.75),0 0 28px rgba(0,0,0,.55);pointer-events:none}
 .equipment-switch{display:flex;align-items:stretch;gap:0;overflow:hidden;border:1px solid var(--glass-edge);border-radius:12px;background:var(--glass-fill);box-shadow:var(--glass-shadow)}
 .equipment-switch button{min-height:38px;min-width:108px;padding:7px 14px;border:0;border-radius:11px;background:transparent;color:var(--ink-2);font-size:16px;font-weight:700;box-shadow:none}
 .equipment-switch button[aria-pressed="true"]{background:linear-gradient(155deg,#ff4c59,#c81426);color:#fff}
@@ -879,7 +879,7 @@ input[aria-invalid="true"]{outline:2px solid var(--carmine)}
  .lifting-layout{display:flex;flex-direction:column;gap:10px}
  .routine-main.lifting-main{display:flex;flex-direction:column;gap:0;min-height:0;padding:0;border:0;box-shadow:none;background:transparent;overflow:visible}
  .lifting-main::before{display:none}
- .lifting-demo{width:100%;aspect-ratio:16/9;border:1px solid var(--carmine-bright);border-left-width:5px;border-radius:10px;background:var(--training-panel)}
+ .lifting-demo{width:100%;aspect-ratio:16/9}
  .lifting-copy{display:block;padding:10px 0 0;overflow:visible}
  .lifting-copy .exercise-intro{display:flex;align-items:center;gap:4px;min-width:0}
  .lifting-copy .routine-instruction{display:none}
@@ -976,7 +976,6 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
 .homelead{background:linear-gradient(146deg,rgba(78,102,137,.54),rgba(18,29,46,.78) 48%,rgba(10,16,26,.86));color:var(--ink)}
 .plate{background:var(--plate)}
 .routine-demo:not(.lifting-demo){border:2px solid var(--routine-accent-bright);border-left-width:5px;border-radius:15px;box-shadow:none}
-.lifting-demo{border:1px solid var(--carmine-bright);border-left-width:5px;border-radius:15px;box-shadow:0 10px 28px rgba(0,0,0,.22)}
 .muscle-art-frame,.exercise-muscle-art{border-color:var(--glass-edge);border-radius:14px}
 .muscle-art-frame{border-color:var(--carmine-bright);border-left:5px solid var(--carmine-bright);box-shadow:0 10px 28px rgba(0,0,0,.22)}
 .routine-step{border-color:var(--glass-edge);border-radius:14px;background:var(--glass-fill)}
@@ -1135,8 +1134,7 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
  .routine-main.lifting-main{display:grid;container-type:inline-size;width:100%;height:auto;align-self:start;justify-self:stretch;min-height:0;padding:0;border:0;background:transparent;box-shadow:none;overflow:visible;grid-template-columns:minmax(0,1fr) clamp(240px,25.6vw,448px);grid-template-rows:max-content max-content auto;gap:12px 18px}
  /* Same video presentation as the phone: full 16:9 frame, name at the bottom
     left, and every control below the picture instead of over it. */
- .lifting-demo{grid-column:1;grid-row:1;align-self:start;border-radius:26px}
- .lifting-demo .video-exercise-title{max-width:calc(100% - 44px)}
+ .lifting-demo{grid-column:1;grid-row:1;align-self:start}
  .lifting-copy{container-type:size;grid-column:2;grid-row:1/3;align-self:stretch;padding:0;gap:20px;height:auto;max-height:none}
  .lifting-copy.paired-copy{container-type:size}
  .lifting-copy .muscle-art-frame,.lifting-copy>.weight-guide{margin:0}
@@ -1239,6 +1237,24 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
  .lifting-main>.lifting-list .routine-step b{white-space:normal;text-wrap:balance}
 }
 @media (min-width:1500px) and (min-height:501px){.routine-layout.lifting-layout{--below-demo:150px}}
+/* Full-bleed exercise video. The whole 16:9 picture runs to the window edge, goes
+   up behind the header and melts into the page. Its fades are painted into the
+   canvas (see drawCover); --bleed-top, --demo-w come from fitBleed. */
+.lifting-view{position:relative;--edge:20px;--bleed-right:40px;margin-inline:calc(-1*var(--edge));padding-inline:var(--edge)}
+.shell{overflow-x:clip}
+#app.exercise-sliding{overflow:visible}
+.lifting-demo{overflow:visible;background:transparent}
+.lifting-demo::after{content:none}
+.exercise-exit .video-exercise-title{display:none}
+.lifting-demo .stagehost{inset:auto;left:calc(-1*var(--edge));bottom:0;width:calc(100% + var(--edge) + var(--bleed-right));height:calc(100% + var(--bleed-top,60px))}
+.lifting-demo .filmed-frame{-webkit-mask-image:none;mask-image:none}
+.lifting-demo :is(.movwrap,.tutorialwrap){background:transparent;border:0;border-radius:0}
+.lifting-demo .form-lesson{top:calc(var(--bleed-top,60px) + 8px);right:calc(var(--bleed-right) + 10px)}
+.lifting-head,.lifting-copy,.lifting-run,.lifting-main>.lifting-list{position:relative;z-index:3}
+@media (max-width:700px), (max-height:500px) and (max-width:950px){
+ .lifting-view{--edge:12px;--bleed-right:12px;padding-inline:var(--edge)}
+ .lifting-demo .video-exercise-title{font-size:min(calc(var(--demo-w,360px)*.098),calc(var(--demo-w,360px)*1.25/var(--title-len,12)))}
+}
 /* End Liquid Glass */
 /* Week page: no app header; history and data sit beside «សប្ដាហ៍បន្ទាប់». Other pages that
    still show the header keep them on its right. */
@@ -9020,8 +9036,10 @@ function startExerciseSlide(){
  parts.forEach(([next,previous],index)=>{
   previous.classList.add('exercise-motion-part');
   const options={duration,delay:index*25,easing:'cubic-bezier(.25,.8,.25,1)',fill:'both'};
-  const entering=next.animate([{transform:`translate3d(${direction*distance}px,0,0)`},{transform:'translate3d(0,0,0)'}],options);
-  const leaving=previous.animate([{transform:'translate3d(0,0,0)'},{transform:`translate3d(${-direction*distance}px,0,0)`}],options);
+  // The full-bleed video has no side edge to slide by, so it dissolves instead.
+  const dissolve=next.classList.contains('lifting-demo');
+  const entering=next.animate(dissolve?[{opacity:0},{opacity:1}]:[{transform:`translate3d(${direction*distance}px,0,0)`},{transform:'translate3d(0,0,0)'}],options);
+  const leaving=previous.animate(dissolve?[{opacity:1},{opacity:0}]:[{transform:'translate3d(0,0,0)'},{transform:`translate3d(${-direction*distance}px,0,0)`}],options);
   exerciseSlideAnimations.push(entering,leaving);
   lastEntering=entering;
  });
@@ -9466,7 +9484,7 @@ function sessionView() {
     (ex.photo ? '<div class="shots" id="shots"><figure><img src="' + ex.photo[0] + '" alt="ទីតាំងចាប់ផ្ដើម"></figure><figure><img src="' + ex.photo[1] + '" alt="ទីតាំងចប់"></figure></div><div class="shotcap" id="shotcap">ចាប់ផ្ដើម</div>' : '') +
     (ex.mov ? '<div class="movwrap"><video id="mov" src="' + ex.mov + '" muted loop playsinline preload="metadata"></video></div>' : '') +
     (formVideo ? '<div class="tutorialwrap"><video id="tutorial" src="' + formVideo + '"'+(repeatedForm?' muted loop':'')+' playsinline preload="metadata"></video>' + formLesson + '</div>' : '') +
-    '<div class="poslab b"><b>ចប់</b><span>end</span></div></div><h3 class="video-exercise-title">' + esc(exerciseDisplayName(ex) + sideName(item)) + '</h3></div>' +
+    '<div class="poslab b"><b>ចប់</b><span>end</span></div></div><h3 class="video-exercise-title" style="--title-len:' + (exerciseDisplayName(ex) + sideName(item)).length + '">' + esc(exerciseDisplayName(ex) + sideName(item)) + '</h3></div>' +
    '<div class="routine-copy lifting-copy' + (item.sides?' paired-copy':'') + '">' +
     '<div class="exercise-intro">'+mobilePlay+'</div><div class="muscle-art-frame"><img class="exercise-muscle-art muscle-' + muscleVisual[1] + ' muscle-art-' + muscleVisual[0] + '" src="' + esc(MUSCLE_ART[muscleVisual[0]] || '') + '" alt="សាច់ដុំគោលដៅ: ' + esc(ex.target_km || '') + '"><span class="muscle-art-label">' + esc(ex.target_km || '') + '</span></div>' + weightGuide +
     '<div class="tracker'+(item.sides?' paired-tracker':'')+'"><div class="thead"><span class="lab">កត់ត្រា</span><span class="prescribe">' + item.sets + ' × ' + esc(prescribedReps) + (item.sides?' /ម្ខាង':'') + '</span></div><div class="tracker-sets">' + rows +
@@ -10168,6 +10186,45 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
     host.style.overflow = 'hidden';
     host.appendChild(canvas);
     const context = canvas.getContext('2d');
+    const demo = host.closest('.lifting-demo');
+    // Workout video: the full 16:9 picture sits at the bottom of the box, so no
+    // head or foot is ever cropped. The strip behind the header continues the
+    // room as a mirror image, then everything fades towards the page.
+    const drawBleed = (source, sourceWidth, sourceHeight, width, height, density) => {
+      const pictureHeight = Math.min(height, Math.round(width * 9 / 16));
+      const top = height - pictureHeight;
+      const scale = Math.max(width / sourceWidth, pictureHeight / sourceHeight);
+      const cropWidth = width / scale / deadBugZoom, cropHeight = pictureHeight / scale / deadBugZoom;
+      const at = (size, crop, focus, anchor) => Math.max(0, Math.min(size - crop, size * focus - crop * anchor));
+      const cropX = deadBugZoom > 1 ? at(sourceWidth, cropWidth, .4, .5) : (sourceWidth - cropWidth) / 2;
+      const cropY = deadBugZoom > 1 ? at(sourceHeight, cropHeight, video.id === 'mov' ? .77 : .75, video.id === 'mov' ? .62 : .5) : (sourceHeight - cropHeight) / 2;
+      context.clearRect(0, 0, width, height);
+      if (top > 0) {
+        // Only the bare wall at the very top is used, stretched when the header is
+        // tall, so raised hands and weights never show up twice.
+        const strip = Math.min(top + 1, pictureHeight * .1);
+        context.save();
+        context.translate(0, top + 1);
+        context.scale(1, -1);
+        context.drawImage(source, cropX, cropY, cropWidth, cropHeight * strip / pictureHeight, 0, 0, width, top + 1);
+        context.restore();
+      }
+      context.drawImage(source, cropX, cropY, cropWidth, cropHeight, 0, top, width, pictureHeight);
+      const erase = (x0, y0, x1, y1, stops) => {
+        const fade = context.createLinearGradient(x0, y0, x1, y1);
+        for (const [offset, amount] of stops) fade.addColorStop(offset, `rgba(0,0,0,${amount})`);
+        context.fillStyle = fade;
+        context.fillRect(0, 0, width, height);
+      };
+      context.save();
+      context.globalCompositeOperation = 'destination-out';
+      const header = Math.max(1, height - demo.clientHeight * density);
+      const clear = Math.min(height, header + pictureHeight * .16);
+      erase(0, 0, 0, clear, [[0, .9], [header * .8 / clear, .72], [(header + (clear - header) * .5) / clear, .22], [1, 0]]);
+      erase(0, height - pictureHeight * .17, 0, height, [[0, 0], [.5, .25], [1, 1]]);
+      if (width < window.innerWidth * density - 2) erase(width * .86, 0, width, 0, [[0, 0], [.5, .4], [1, 1]]);
+      context.restore();
+    };
     const drawCover = (source, sourceWidth, sourceHeight) => {
       const box = host.getBoundingClientRect();
       if (!box.width || !box.height || !sourceWidth || !sourceHeight) return;
@@ -10177,6 +10234,7 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
       if (canvas.width !== width || canvas.height !== height) {
         canvas.width = width; canvas.height = height;
       }
+      if (demo) { drawBleed(source, sourceWidth, sourceHeight, width, height, density); return; }
       const scale = Math.max(width / sourceWidth, height / sourceHeight);
       const cropWidth = width / scale / deadBugZoom;
       const cropHeight = height / scale / deadBugZoom;
@@ -10253,7 +10311,29 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
     };
     draw();
   };
-  const attach = () => document.querySelectorAll('video').forEach(attachVideo);
+  // Measured from layout offsets, so slide animations do not disturb it.
+  const fitted = new WeakSet();
+  const fitBleed = demo => {
+    if (fitted.has(demo)) return;
+    fitted.add(demo);
+    const page = demo.closest('.lifting-view'), head = page?.querySelector('.lifting-head');
+    if (!page) return;
+    const measure = () => {
+      if (!demo.offsetWidth) return;
+      let top = 0;
+      for (let node = demo; node && node !== page && page.contains(node); node = node.offsetParent) top += node.offsetTop;
+      demo.style.setProperty('--bleed-top', Math.max(0, top) + 'px');
+      demo.style.setProperty('--demo-w', demo.offsetWidth + 'px');
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(demo);
+    if (head) observer.observe(head);
+  };
+  const attach = () => {
+    document.querySelectorAll('.lifting-demo').forEach(fitBleed);
+    document.querySelectorAll('video').forEach(attachVideo);
+  };
   new MutationObserver(attach).observe(document.body, {childList:true, subtree:true});
   attach();
 })();
