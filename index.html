@@ -526,13 +526,9 @@ button:not(:disabled):active,.week-card:active{transform:scale(.975)}
 .lifting-title h2{margin:0;white-space:nowrap;font-size:clamp(24px,2vw,32px);font-weight:650}
 .lifting-title p{margin:0;min-width:0;font-size:16px;line-height:1.35;white-space:nowrap}
 .lifting-session-kind{display:none}
-.lifting-head-actions{width:106px;display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;gap:8px;margin-left:auto}
+.lifting-head-actions{width:auto;display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;gap:8px;margin-left:auto}
 .lifting-head-actions button{width:100%;min-width:0}
 .lifting-head-actions #finishsession{grid-column:1}
-.lifting-head-actions .primary{display:flex;align-items:center;justify-content:center;gap:7px;padding:5px 11px;border:1px solid var(--carmine-bright);border-radius:3px;background:linear-gradient(135deg,var(--carmine-bright),var(--carmine));color:#fff;box-shadow:inset 0 1px rgba(255,255,255,.2),0 3px 8px rgba(181,18,27,.18);transition:transform .15s,filter .15s,box-shadow .15s}
-.lifting-head-actions .primary::before{content:"✓";font-size:13px;font-weight:800}
-.lifting-head-actions .primary:hover{filter:brightness(1.1);transform:translateY(-1px);box-shadow:inset 0 1px rgba(255,255,255,.24),0 4px 10px rgba(181,18,27,.24)}
-.lifting-head-actions .primary:active{transform:translateY(0)}
 .lifting-layout{grid-template-columns:minmax(0,1fr) clamp(300px,18vw,340px)}
 .lifting-main{grid-template-columns:minmax(0,1fr) clamp(260px,20vw,340px);min-height:500px}
 .lifting-main::before{display:none}
@@ -774,7 +770,6 @@ input[aria-invalid="true"]{outline:2px solid var(--carmine)}
  .lifting-title h2{font-size:23px;line-height:1.12}.lifting-title p{margin:0;font-size:13px;line-height:1.3}
  .lifting-head-actions{grid-column:3;grid-row:1;display:flex;justify-self:end;width:auto;margin:0;gap:5px}
  .lifting-head-actions #finishsession{grid-column:auto;width:auto;min-height:38px;padding:5px 7px;font-size:13px;white-space:nowrap}
- .lifting-head-actions .primary{gap:4px}.lifting-head-actions .primary::before{font-size:11px}
  .lifting-layout{display:flex;flex-direction:column;gap:10px}
  .routine-main.lifting-main{display:flex;flex-direction:column;gap:0;min-height:0;padding:0;border:0;box-shadow:none;background:transparent;overflow:visible}
  .lifting-main::before{display:none}
@@ -849,13 +844,12 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
 .week-card.day.work:hover,.week-card.routine-day:hover,.week-card.rest-card:hover{box-shadow:0 16px 36px rgba(0,0,0,.3),0 0 24px color-mix(in srgb,var(--card-accent,var(--carmine)) 15%,transparent)}
 .week-card.day .dmeta,.week-card .week-action{color:var(--training-card-ink)}
 .week-card .week-action{box-shadow:none;-webkit-backdrop-filter:blur(10px) saturate(130%);backdrop-filter:blur(10px) saturate(130%)}
-.next-week,.navrow .primary,.lifting-head-actions .primary,.routine-actions .routine-play,.confirm-actions .confirm-accept{border-color:rgba(255,174,181,.56);border-radius:12px;background:linear-gradient(160deg,#ff5964 0%,#df202f 48%,#b20c20 100%);color:#fff;box-shadow:0 9px 23px rgba(173,16,34,.24)}
+.next-week,.navrow .primary,.routine-actions .routine-play,.confirm-actions .confirm-accept{border-color:rgba(255,174,181,.56);border-radius:12px;background:linear-gradient(160deg,#ff5964 0%,#df202f 48%,#b20c20 100%);color:#fff;box-shadow:0 9px 23px rgba(173,16,34,.24)}
 .ghost,.playbtn,.navrow button:not(.primary),.routine-actions button:not(.routine-play),.confirm-actions .confirm-cancel{border-color:var(--glass-edge);border-radius:12px;background:var(--glass-fill);color:var(--ink-2);box-shadow:var(--glass-shadow)}
 .ghost:hover,.playbtn:hover,.navrow button:not(.primary):hover:not(:disabled){border-color:rgba(255,255,255,.43);color:var(--ink);background-color:rgba(49,60,80,.72)}
 .seg{border-color:var(--glass-edge);border-radius:12px;background:var(--glass-fill);box-shadow:var(--glass-shadow)}
 .seg button[aria-pressed="true"],.equipment-switch button[aria-pressed="true"]{border-radius:10px;background:linear-gradient(155deg,#ff4c59,#c81426);box-shadow:none}
 .routine-head .lab{border-color:color-mix(in srgb,var(--routine-accent-bright) 55%,var(--glass-edge));background:color-mix(in srgb,var(--routine-accent) 13%,rgba(37,46,63,.7));box-shadow:none}
-.lifting-toolbar #backbtn{border-radius:12px}
 .lifting-toolbar .session-day-tag,.routine-stretch .routine-head>.lab,.routine-cardio .routine-head>.lab{display:inline-flex;align-items:center;min-height:38px;padding:7px 10px;border:1px solid rgba(255,174,181,.56);border-radius:12px;background:linear-gradient(160deg,#ff5964 0%,#df202f 48%,#b20c20 100%);color:#fff;box-shadow:0 9px 23px rgba(173,16,34,.24);font-size:14px;font-weight:750;line-height:1.2;letter-spacing:0;white-space:nowrap}
 .routine-main,.plate,.homelead,.card,.tracker,.history-entry,.confirm-dialog{border:1px solid var(--glass-edge);border-radius:20px;background:var(--glass-fill);box-shadow:var(--glass-shadow)}
 .homelead{background:linear-gradient(146deg,rgba(78,102,137,.54),rgba(18,29,46,.78) 48%,rgba(10,16,26,.86));color:var(--ink)}
@@ -1256,12 +1250,13 @@ header.top{justify-content:flex-end}
 :is(#app,.edge-back-preview) .ctl svg{flex:none;width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 :is(#app,.edge-back-preview) .ctl:hover:not(:disabled){border-color:#5d6d82;background:#202c3c;color:#fff}
 :is(#app,.edge-back-preview) .ctl:disabled{opacity:.4;cursor:default}
-:is(#app,.edge-back-preview) .ctl.ctl-go{min-width:calc(var(--ctl-h)*2.9);border-color:transparent;background:#e8152a;color:#fff}
+:is(#app,.edge-back-preview) .ctl.ctl-go{border-color:transparent;background:#e8152a;color:#fff}
 :is(#app,.edge-back-preview) .ctl.ctl-go:hover:not(:disabled){border-color:transparent;background:#fa2338}
 :is(#app,.edge-back-preview) .ctl-switch.ctl-switch{box-sizing:border-box;display:flex;align-items:stretch;gap:3px;flex:none;width:auto;height:var(--ctl-h);min-height:0;margin:0;padding:4px;border:1.5px solid var(--training-rule);border-radius:var(--ctl-r);background:#17212e;box-shadow:none;overflow:visible}
 :is(#app,.edge-back-preview) .ctl-switch.ctl-switch button{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:9px;flex:1 1 auto;width:auto;min-width:0;height:auto;min-height:0;padding:0 calc(var(--ctl-pad) - 4px);border:0;border-radius:calc(var(--ctl-r) - 5px);background:transparent;color:#a9b6c6;box-shadow:none;font-size:var(--ctl-font);font-weight:650;line-height:1.35;white-space:nowrap}
 :is(#app,.edge-back-preview) .ctl-switch.ctl-switch button:hover{color:#fff}
 :is(#app,.edge-back-preview) .ctl-switch.ctl-switch button[aria-pressed="true"]{background:#3a495e;color:#fff}
+:is(#app,.edge-back-preview) .ctl#routineplay{min-width:calc(var(--ctl-font)*4.4 + var(--ctl-pad)*2 + 13px)}
 :is(#app,.edge-back-preview) .ctl.mobile-playbtn{display:none}
 .lifting-run .controls{gap:10px}
 .lifting-run .navrow,.guided-run .routine-actions{gap:10px}
@@ -1274,7 +1269,6 @@ header.top{justify-content:flex-end}
  /* The phone keeps pause and previous as icons, which leaves room for bigger buttons. */
  :is(#app,.edge-back-preview) .exercise-intro :is(.mobile-playbtn,#prevbtn){width:var(--ctl-h);padding:0}
  :is(#app,.edge-back-preview) .exercise-intro :is(.mobile-playbtn,#prevbtn) span{display:none}
- :is(#app,.edge-back-preview) .exercise-intro .ctl-go{min-width:0}
  :is(#app,.edge-back-preview) .exercise-intro{gap:6px}
  :is(#app,.edge-back-preview) .exercise-intro .navrow{gap:6px}
  :is(#app,.edge-back-preview) .guided-run .ctl{height:48px;width:100%;font-size:15px}
@@ -1293,6 +1287,17 @@ header.top{justify-content:flex-end}
  :is(#app,.edge-back-preview) .exercise-intro .ctl-go svg{display:none}
  :is(#app,.edge-back-preview) .exercise-intro .icon-dumbbells{width:22px}
  :is(#app,.edge-back-preview) .exercise-intro .icon-barbell{width:26px}
+}
+/* The two header buttons are the same buttons, a little lower to sit beside the title. */
+.routine-head{--ctl-h:46px;--ctl-pad:16px}
+:is(#app,.edge-back-preview) .routine-head .ctl{width:auto}
+@media (max-width:700px), (max-height:500px) and (max-width:950px){
+ .routine-head{--ctl-h:40px;--ctl-font:13px;--ctl-pad:10px;--ctl-r:12px}
+ :is(#app,.edge-back-preview) .routine-head .ctl{gap:6px}
+}
+@media (max-width:389px){
+ .routine-head{--ctl-h:38px;--ctl-font:12px;--ctl-pad:8px}
+ :is(#app,.edge-back-preview) .routine-head .ctl{gap:4px}
 }
 /* Suggested weight: the number in the middle, one step lighter or heavier at its sides.
    Each button is as wide as one of four set cards below, so the two boxes line up. */
@@ -9471,7 +9476,7 @@ function routineView() {
   return '<button class="routine-step" data-rstep="'+i+'" aria-current="'+(i===routine.step)+'">' +
   '<span class="rsn">'+String(i+1).padStart(2,'0')+'</span><span><b>'+esc(name)+'</b>'+(side?'<span class="step-side">'+esc(side)+'</span>':'')+'</span><span class="rtime">'+esc(s.dose)+'</span></button>';
  }).join('');
- const backLabel=routine.id==='cooldown'?'រំលងទៅប្រវត្តិ':planned?'← តារាង':'← ត្រឡប់';
+ const backLabel=routine.id==='cooldown'?'<span>រំលងទៅប្រវត្តិ</span>':ctlLabel('prev',planned?'តារាង':'ត្រឡប់');
  const leftVideo=step.flip&&ROUTINE_MEDIA[step.video+'-left'];
  const video=leftVideo||ROUTINE_MEDIA[step.video]||'';
  const flip=!!step.flip&&!leftVideo;
@@ -9479,7 +9484,7 @@ function routineView() {
   [['treadmill','Indoor'],['outdoor','Outdoor']].map(([id,label])=>'<button type="button" data-cardio-place="'+id+'" aria-pressed="'+(cardioPlace===id)+'">'+label+'</button>').join('')+'</div>':'';
  const [stepName,stepSide]=step.name.split(' · ');
  return '<section class="routine-view guided-view routine-'+esc(routine.id)+(routine.id.startsWith('warm-')?' routine-warmup':'')+'"><header class="routine-head lifting-head">' +
-  '<div class="lifting-toolbar"><button class="ghost" id="routineback">'+backLabel+'</button><div class="lifting-heading-row"><span class="lab session-day-tag"><span class="session-day-main"><span class="session-day-prefix">ថ្ងៃទី</span><span class="session-day-number">'+(planned||[1,2,4,5][dayIdx])+'</span></span></span>' +
+  '<div class="lifting-toolbar"><button class="ctl" id="routineback">'+backLabel+'</button><div class="lifting-heading-row"><span class="lab session-day-tag"><span class="session-day-main"><span class="session-day-prefix">ថ្ងៃទី</span><span class="session-day-number">'+(planned||[1,2,4,5][dayIdx])+'</span></span></span>' +
   '<div class="lifting-title"><h2>'+esc(data.title)+'</h2><p><span class="lifting-session-kind">'+esc(data.kind)+'<i aria-hidden="true">·</i></span><span class="lifting-focus">'+esc(data.focus)+'</span><span aria-hidden="true"> · </span><span class="lifting-exercise-count"><strong>'+data.steps.length+'</strong> ជំហាន</span></p></div></div></div></header>' +
   '<div class="routine-layout"><article class="routine-main guided-main">' +
   '<div class="routine-demo guided-demo"><div class="guided-stage"><video class="routine-video" data-flip="'+(flip?'true':'false')+'" src="'+esc(video)+'" autoplay muted loop playsinline preload="auto"></video></div>' +
@@ -9651,10 +9656,10 @@ function sessionView() {
  const prescribedReps=choice==='barbell' && item.ex==='goblet-squat'?'8–12':item.reps;
 
  return '<section class="routine-view lifting-view"><header class="routine-head lifting-head">' +
-  '<div class="lifting-toolbar"><button class="ghost" id="backbtn">← តារាង</button><div class="lifting-heading-row"><span class="lab session-day-tag"><span class="session-day-main"><span class="session-day-prefix">ថ្ងៃទី</span><span class="session-day-number">' + weekDay + '</span></span><span class="session-day-separator"> · </span><span class="session-day-kind">លើកទម្ងន់</span></span>' +
+  '<div class="lifting-toolbar"><button class="ctl" id="backbtn">'+ctlLabel('prev','តារាង')+'</button><div class="lifting-heading-row"><span class="lab session-day-tag"><span class="session-day-main"><span class="session-day-prefix">ថ្ងៃទី</span><span class="session-day-number">' + weekDay + '</span></span><span class="session-day-separator"> · </span><span class="session-day-kind">លើកទម្ងន់</span></span>' +
   '<div class="lifting-title"><h2>' + esc(day.name_km) + '</h2><p><span class="lifting-session-kind">លើកទម្ងន់<i aria-hidden="true">·</i></span><span class="lifting-focus">' + esc(day.focus_km) + '</span><span aria-hidden="true"> · </span><span class="lifting-exercise-count"><strong>' + day.items.length + '</strong> លំហាត់</span></p></div></div>' +
   '<div class="lifting-head-actions">' +
-   '<button class="primary" id="finishsession">បញ្ចប់វគ្គ</button></div></div></header>' +
+   '<button class="ctl ctl-go" id="finishsession">'+ctlLabel('done','បញ្ចប់វគ្គ')+'</button></div></div></header>' +
   '<div class="routine-layout lifting-layout"><article class="routine-main lifting-main">' +
    '<div class="routine-demo lifting-demo' + (item.ex === 'dead-bug' && (anim.mode !== 'mov' || ex.movKind !== 'generated') ? ' dead-bug-video' : '') + '"><div class="stagehost' + (anim.mode === 'play' ? ' playing' : '') +
     (anim.mode === 'photo' && ex.photo ? ' photo' : '') + (anim.mode === 'mov' && ex.mov ? ' mov' : '') +
@@ -9674,7 +9679,7 @@ function sessionView() {
 }
 
 function equipmentView() {
- return '<section class="equipment-view"><button class="ghost" id="equipmentback">← តារាងហាត់</button><h2>ក្បាច់ Barbell បន្ថែម</h2><p>តារាងប្រចាំសប្ដាហ៍បានប្រើ Barbell RDL និង Barbell Row រួចហើយ។ ក្បាច់ខាងក្រោមទុកជាជម្រើសបន្ថែម; Squat និង Bench Press ជាមួយ barbell ត្រូវការ rack និង safety arms ឬអ្នកជួយមើល។</p><div class="equipment-grid">'+FUTURE.map(e=>'<article class="card"><h3>'+esc(e.name_en||e.name_km)+'</h3><p>'+esc(e.equipment_km)+'</p><video controls muted loop playsinline preload="metadata" src="'+e.mov+'"></video><a href="'+esc(e.source)+'" target="_blank" rel="noopener noreferrer">'+esc(e.credit)+' ↗</a></article>').join('')+'</div></section>';
+ return '<section class="equipment-view"><button class="ctl" id="equipmentback">'+ctlLabel('prev','តារាងហាត់')+'</button><h2>ក្បាច់ Barbell បន្ថែម</h2><p>តារាងប្រចាំសប្ដាហ៍បានប្រើ Barbell RDL និង Barbell Row រួចហើយ។ ក្បាច់ខាងក្រោមទុកជាជម្រើសបន្ថែម; Squat និង Bench Press ជាមួយ barbell ត្រូវការ rack និង safety arms ឬអ្នកជួយមើល។</p><div class="equipment-grid">'+FUTURE.map(e=>'<article class="card"><h3>'+esc(e.name_en||e.name_km)+'</h3><p>'+esc(e.equipment_km)+'</p><video controls muted loop playsinline preload="metadata" src="'+e.mov+'"></video><a href="'+esc(e.source)+'" target="_blank" rel="noopener noreferrer">'+esc(e.credit)+' ↗</a></article>').join('')+'</div></section>';
 }
 
 function historyView() {
@@ -9695,7 +9700,7 @@ function historyView() {
  const firstKey=sessions.flatMap(s=>Object.entries(s.sets)).find(([k,r])=>r.done)?.[0].split('|')[0];
  const firstLogged=PLAN.flatMap(day=>day.items).find(it=>recordKeys(it).includes(firstKey))?.ex || firstKey || PLAN[0].items[0].ex;
  const exerciseOptions=Object.values(EX).map(e=>'<option value="'+esc(e.id)+'"'+(e.id===firstLogged?' selected':'')+'>'+esc(e.name_en||e.name_km)+'</option>').join('');
- return '<section class="history"><button class="ghost" id="historyback">← តារាងហាត់</button><h2>ប្រវត្តិហាត់</h2><p>'+sessions.length+' វគ្គ · បញ្ចប់ '+completed+' វគ្គថ្មី</p><p>ក្បាច់ dumbbell កត់ជា kg ក្នុងមួយដុំ; ក្បាច់ barbell កត់ទម្ងន់សរុបរួមទាំងដង។ Plank កត់ជាវិនាទី។ កំណត់ត្រាក្បាច់ចាស់នៅរក្សាទុក ប៉ុន្តែមិនយកមកប្រៀបធៀបនឹងកំណែថ្មីទេ។</p><label for="progress-ex">ប្រៀបធៀបលំហាត់</label><select id="progress-ex">'+exerciseOptions+'</select><div id="progress-table"></div><div>'+ (rows || '<div class="card">មិនទាន់មានប្រវត្តិ។ ជ្រើសថ្ងៃហាត់ ហើយកត់ set ដំបូងរបស់អ្នក។</div>')+'</div></section>';
+ return '<section class="history"><button class="ctl" id="historyback">'+ctlLabel('prev','តារាងហាត់')+'</button><h2>ប្រវត្តិហាត់</h2><p>'+sessions.length+' វគ្គ · បញ្ចប់ '+completed+' វគ្គថ្មី</p><p>ក្បាច់ dumbbell កត់ជា kg ក្នុងមួយដុំ; ក្បាច់ barbell កត់ទម្ងន់សរុបរួមទាំងដង។ Plank កត់ជាវិនាទី។ កំណត់ត្រាក្បាច់ចាស់នៅរក្សាទុក ប៉ុន្តែមិនយកមកប្រៀបធៀបនឹងកំណែថ្មីទេ។</p><label for="progress-ex">ប្រៀបធៀបលំហាត់</label><select id="progress-ex">'+exerciseOptions+'</select><div id="progress-table"></div><div>'+ (rows || '<div class="card">មិនទាន់មានប្រវត្តិ។ ជ្រើសថ្ងៃហាត់ ហើយកត់ set ដំបូងរបស់អ្នក។</div>')+'</div></section>';
 }
 function paintProgress() {
  const id=document.getElementById('progress-ex').value;
