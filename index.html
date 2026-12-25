@@ -526,7 +526,7 @@ button:not(:disabled):active,.week-card:active{transform:scale(.975)}
 .lifting-main{grid-template-columns:minmax(0,1fr) clamp(260px,20vw,340px);min-height:500px}
 .lifting-main::before{display:none}
 .lifting-demo{min-height:0;align-self:start}
-:is(.lifting-demo,.guided-demo) .video-exercise-title{position:absolute;z-index:5;left:0;bottom:-3px;margin:0;color:#fff;font-size:calc(var(--demo-w,360px)*.056);font-weight:900;font-style:italic;line-height:1;letter-spacing:-.045em;white-space:nowrap;text-shadow:0 2px 10px rgba(0,0,0,.75),0 0 28px rgba(0,0,0,.55);pointer-events:none}
+:is(.lifting-demo,.guided-demo) .video-exercise-title{position:absolute;z-index:5;left:0;top:calc(100% - .14em);margin:0;color:#fff;font-size:var(--name-size);font-weight:900;font-style:italic;line-height:1;letter-spacing:-.045em;white-space:nowrap;text-shadow:0 1px 4px rgba(0,0,0,.7),0 2px 12px rgba(0,0,0,.8),0 0 28px rgba(0,0,0,.55);pointer-events:none}
 .equipment-switch{display:flex;align-items:stretch;gap:0;overflow:hidden;border:1px solid var(--glass-edge);border-radius:12px;background:var(--glass-fill);box-shadow:var(--glass-shadow)}
 .equipment-switch button{min-height:38px;min-width:108px;padding:7px 14px;border:0;border-radius:11px;background:transparent;color:var(--ink-2);font-size:16px;font-weight:700;box-shadow:none}
 .equipment-switch button[aria-pressed="true"]{background:linear-gradient(155deg,#ff4c59,#c81426);color:#fff}
@@ -952,7 +952,7 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
    shorter windows it gets narrower, never cropped, and the side panel takes the
    freed width. --below-demo is the height of the controls, strip and row gaps. */
 @media (min-width:1081px) and (min-height:501px){
- .routine-layout.lifting-layout{--below-demo:190px;--demo-height:calc(100cqh - var(--below-demo));--side:clamp(min(25.6vw,448px),100cqw - var(--demo-height)*16/9 - 18px,max(448px,52cqh));--demo-width:min(100cqw - var(--side) - 18px,var(--demo-height)*16/9 + 68px);container-type:size;grid-template-rows:minmax(0,1fr)}
+ .routine-layout.lifting-layout{--below-demo:190px;--demo-height:calc(100cqh - var(--below-demo) - var(--name-room));--full-width:calc((100cqh - var(--below-demo))*16/9);--side:clamp(min(25.6vw,448px),100cqw - var(--full-width) - 18px,max(448px,52cqh));--demo-width:min(100cqw - var(--side) - 18px,var(--full-width) + 68px);container-type:size;grid-template-rows:minmax(0,1fr)}
  .routine-main.lifting-main{align-self:stretch;align-content:start;justify-content:space-between;grid-template-columns:var(--demo-width) var(--side)}
  .lifting-demo{aspect-ratio:auto;height:min(var(--demo-width)*9/16,var(--demo-height))}
  /* The muscle picture gives up height first when the set log needs it (taller
@@ -972,26 +972,31 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
 }
 /* Full-bleed exercise video. The whole 16:9 picture runs to the window edge, goes
    up behind the header and melts into the page. Its fades are painted into the
-   canvas (see drawCover); --bleed-top, --demo-w come from fitBleed. */
+   canvas (see drawCover); --bleed-top, --bleed-below, --demo-w come from fitBleed. */
 .lifting-view,.guided-view{position:relative;--edge:20px;--bleed-right:40px;margin-inline:calc(-1*var(--edge));padding-inline:var(--edge)}
 .shell{overflow-x:clip}
 .lifting-demo,.guided-demo{overflow:visible;background:transparent}
 .lifting-demo::after,.guided-demo::after{content:none}
-.lifting-demo .stagehost,.guided-demo .guided-stage{position:absolute;inset:auto;left:calc(-1*var(--edge));bottom:0;width:calc(100% + var(--edge) + var(--bleed-right));height:calc(100% + var(--bleed-top,60px))}
+.lifting-demo .stagehost,.guided-demo .guided-stage{position:absolute;inset:auto;left:calc(-1*var(--edge));bottom:calc(-1*var(--bleed-below,60px));width:calc(100% + var(--edge) + var(--bleed-right));height:calc(100% + var(--bleed-top,60px) + var(--bleed-below,60px))}
 .lifting-demo .filmed-frame,.guided-demo .filmed-frame{-webkit-mask-image:none;mask-image:none}
 .held-picture.held-picture{position:absolute;inset:0;z-index:3;width:100%;height:100%;visibility:visible;pointer-events:none}
 .lifting-demo :is(.movwrap){background:transparent;border:0;border-radius:0}
 .routine-head,.lifting-copy,.guided-side,.guided-side>*,.guided-run,.lifting-run,.lifting-main>.lifting-list{position:relative;z-index:3}
-/* Names keep one size on every page, although the videos differ a little in width. */
+/* The exercise name stands on the floor below the picture, clear of the feet.
+   --name-size is one size on every page; --name-room is the space it takes. */
+.lifting-demo,.guided-demo{margin-bottom:var(--name-room)}
+@media (max-width:1080px), (max-height:500px){
+ .lifting-demo,.guided-demo{--name-size:calc(var(--demo-w,360px)*.056);--name-room:calc(var(--name-size)*.82)}
+}
 @media (min-width:1081px) and (min-height:501px){
- :is(.lifting-demo,.guided-demo) .video-exercise-title{font-size:min(3.94vw,calc((100dvh - 270px)*.1))}
+ .routine-layout{--name-size:min(3.4vw,(100dvh - 270px)*.085);--name-room:calc(var(--name-size)*.82)}
 }
 @media (min-width:1500px) and (min-height:501px){
- :is(.lifting-demo,.guided-demo) .video-exercise-title{font-size:min(3.97vw,calc((100dvh - 195px)*.1))}
+ .routine-layout{--name-size:min(3.4vw,(100dvh - 195px)*.085)}
 }
 @media (max-width:700px), (max-height:500px) and (max-width:950px){
  .lifting-view,.guided-view{--edge:12px;--bleed-right:12px;padding-inline:var(--edge)}
- :is(.lifting-demo,.guided-demo) .video-exercise-title{font-size:calc(var(--demo-w,360px)*.0735)}
+ .lifting-demo,.guided-demo{--name-size:calc(var(--demo-w,360px)*.0735)}
 }
 /* Step numbers: the same cut-corner plate on every page and screen size. */
 .routine-view .routine-list .routine-step{--step-number-accent:#8796aa;--plate:40px;--cut:7px}
@@ -1053,6 +1058,8 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
  body:is([data-view="session"],[data-view="routine"]) #app{flex:1;display:flex;flex-direction:column}
  #app>.lifting-view,.lifting-view>.lifting-layout,.lifting-layout>.lifting-main{flex:1 0 auto;display:flex;flex-direction:column}
  .lifting-main>.lifting-demo{flex:none}
+ .lifting-view>.lifting-head{margin-bottom:0}
+ .lifting-view>.lifting-layout{margin-top:-4px}
  .lifting-main>.lifting-copy{flex:1 0 auto;row-gap:8px;padding-top:8px;grid-template-rows:auto auto auto minmax(max-content,1fr)}
  .lifting-view .lifting-copy .lifting-list{margin:0;padding-bottom:3px;scrollbar-width:none}
  .lifting-view .lifting-copy .lifting-list::-webkit-scrollbar{display:none}
@@ -1075,7 +1082,6 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
 }
 /* Guided pages (warm-up, stretching, cardio, cool-down): picture with a big clock
    below it and the whole list of steps beside it, or under it on phones. */
-.video-exercise-title .title-side{display:block;margin-top:.12em;font-size:max(.5em,15px);font-weight:750;font-style:normal;letter-spacing:-.01em;line-height:1.15;color:var(--routine-accent-bright)}
 .lifting-toolbar #routineback{grid-column:1;grid-row:1;align-self:center;border-radius:12px;white-space:nowrap}
 .guided-view .routine-main.guided-main{min-height:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible;-webkit-backdrop-filter:none;backdrop-filter:none}
 .guided-view .guided-run{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 14px;margin:0;padding:0}
@@ -1109,6 +1115,7 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
 @media (min-width:1081px) and (min-height:501px){
  .guided-view .routine-layout{--side:clamp(300px,25.6vw,448px);--below-demo:88px;container-type:size;min-height:0}
  .guided-view .routine-main.guided-main{grid-template-columns:min(100cqw - var(--side) - 18px,(100cqh - var(--below-demo))*16/9) minmax(0,1fr);grid-template-rows:max-content max-content;align-content:start}
+ .guided-main>.guided-demo{max-height:calc(100cqh - var(--below-demo) - var(--name-room))}
  .guided-view .guided-run{grid-template-columns:auto minmax(40px,1fr) auto auto;gap:14px 18px}
  .guided-run .routine-clock{grid-column:1;grid-row:1}
  .guided-run .routine-progress{grid-column:2;grid-row:1}
@@ -1386,6 +1393,8 @@ header.top{justify-content:flex-end}
 }
 /* Short phones: tighter cards, so the page is no longer than it has to be. */
 @media (max-width:700px) and (max-height:720px){
+ .lifting-main>.lifting-copy{row-gap:6px}
+ .lifting-copy .muscle-art-frame{min-height:78px}
  .tracker .thead{padding-top:6px}
  .tracker-sets{padding:5px 7px 7px}
  .setrow{padding:4px 4px 5px;gap:3px}
@@ -9481,13 +9490,13 @@ function routineView() {
  const flip=!!step.flip&&!leftVideo;
  const placeSwitch=step.treadmill?'<div class="equipment-switch place-switch ctl-switch" role="group" aria-label="Indoor ឬ Outdoor">'+
   [['treadmill','Indoor'],['outdoor','Outdoor']].map(([id,label])=>'<button type="button" data-cardio-place="'+id+'" aria-pressed="'+(cardioPlace===id)+'">'+label+'</button>').join('')+'</div>':'';
- const [stepName,stepSide]=step.name.split(' · ');
+ const [stepName]=step.name.split(' · ');
  return '<section class="routine-view guided-view routine-'+esc(routine.id)+(routine.id.startsWith('warm-')?' routine-warmup':'')+'"><header class="routine-head lifting-head">' +
   '<div class="lifting-toolbar"><button class="ctl" id="routineback">'+backLabel+'</button><div class="lifting-heading-row"><span class="lab session-day-tag"><span class="session-day-main"><span class="session-day-prefix">ថ្ងៃទី</span><span class="session-day-number">'+(planned||[1,2,4,5][dayIdx])+'</span></span></span>' +
   '<div class="lifting-title"><h2>'+esc(data.title)+'</h2><p><span class="lifting-session-kind">'+esc(data.kind)+'<i aria-hidden="true">·</i></span><span class="lifting-focus">'+esc(data.focus)+'</span></p></div></div></div></header>' +
   '<div class="routine-layout"><article class="routine-main guided-main">' +
   '<div class="routine-demo guided-demo"><div class="guided-stage"><video class="routine-video" data-flip="'+(flip?'true':'false')+'" src="'+esc(video)+'" autoplay muted loop playsinline preload="auto"></video></div>' +
-  '<h3 class="video-exercise-title">'+esc(stepName)+(stepSide?'<span class="title-side">'+esc(stepSide)+'</span>':'')+'</h3></div>' +
+  '<h3 class="video-exercise-title">'+esc(stepName)+'</h3></div>' +
   '<div class="routine-run guided-run"><div class="routine-clock'+(routine.left?'':' is-text')+'" id="routineclock">'+(routine.left?routineTime(routine.left):'រួចរាល់')+'</div>'+placeSwitch +
   '<div class="routine-progress"><i id="routinebar" style="width:'+progress.toFixed(1)+'%"></i></div>' +
   '<div class="routine-actions"><button class="ctl" id="routineprev"'+(routine.step===0?' disabled':'')+'>'+ctlLabel('up','មុន')+'</button>' +
@@ -10362,6 +10371,8 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
     for (let i = 0; i < 20; i++) { const middle = (low + high) / 2; if (along(middle, .35, .15) < time) low = middle; else high = middle; }
     return along(low, 0, 1);
   };
+  // How far the floor runs on below the video: behind the name and the row of buttons.
+  const floorBelow = demo => 60 + (demo ? parseFloat(getComputedStyle(demo).marginBottom) || 0 : 0);
   const attachVideo = video => {
     if (attached.has(video)) return;
     if (video.id !== 'mov' && !video.classList.contains('routine-video')) return;
@@ -10384,45 +10395,82 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
     host.appendChild(canvas);
     const context = canvas.getContext('2d');
     const demo = host.closest('.lifting-demo,.guided-demo');
-    // Workout video: the full 16:9 picture sits at the bottom of the box, so no
-    // head or foot is ever cropped. The strip behind the header continues the
-    // room as a mirror image, then everything fades towards the page.
-    const drawScene = (context, source, sourceWidth, sourceHeight, width, height) => {
-      const pictureHeight = Math.min(height, Math.round(width * 9 / 16));
+    // Workout video: the full 16:9 picture sits at the bottom of the box, below the
+    // header, so no head or foot is ever cropped or shaded. The room continues as a
+    // mirror image behind the header (and, on wide pages, a little at both sides),
+    // then everything fades towards the page. The floor continues the same way behind
+    // the buttons below. Phones and computers share this look.
+    const phone = matchMedia('(max-width:700px), (max-height:500px) and (max-width:950px)');
+    const picture = document.createElement('canvas');
+    const drawScene = (context, source, sourceWidth, sourceHeight, width, fullHeight) => {
+      const under = Math.round((demo.floorBleed ?? 60) * (window.devicePixelRatio || 1)), height = fullHeight - under;
+      const below = phone.matches ? height : Math.round(demo.clientHeight * (window.devicePixelRatio || 1));
+      const pictureHeight = Math.min(height, below, Math.round(width * 9 / 16));
       const top = height - pictureHeight;
-      const scale = Math.max(width / sourceWidth, pictureHeight / sourceHeight);
-      const cropWidth = width / scale / deadBugZoom, cropHeight = pictureHeight / scale / deadBugZoom;
-      const at = (size, crop, focus, anchor) => Math.max(0, Math.min(size - crop, size * focus - crop * anchor));
+      const side = Math.max(0, Math.floor((width - pictureHeight * 16 / 9) / 2)), pictureWidth = width - side * 2;
+      const scale = Math.max(pictureWidth / sourceWidth, pictureHeight / sourceHeight);
+      const cropWidth = pictureWidth / scale / deadBugZoom, cropHeight = pictureHeight / scale / deadBugZoom;
       const cropX = deadBugZoom > 1 ? at(sourceWidth, cropWidth, .4, .5) : (sourceWidth - cropWidth) / 2;
       const cropY = deadBugZoom > 1 ? at(sourceHeight, cropHeight, video.id === 'mov' ? .77 : .75, video.id === 'mov' ? .62 : .5) : (sourceHeight - cropHeight) / 2;
       context.save();
       // Steps without their own left-side clip show the right-side one mirrored.
       if (video.dataset.flip === 'true') { context.translate(width, 0); context.scale(-1, 1); }
-      if (top > 0) {
-        // Only the bare wall at the very top is used, stretched when the header is
-        // tall, so raised hands and weights never show up twice.
-        const strip = Math.min(top + 1, pictureHeight * .1);
+      // Reading a video frame is the slow part: do it once, then reuse that copy for the
+      // picture and all its mirrored edges.
+      if (picture.width !== pictureWidth || picture.height !== pictureHeight) { picture.width = pictureWidth; picture.height = pictureHeight; }
+      picture.getContext('2d').drawImage(source, cropX, cropY, cropWidth, cropHeight, 0, 0, pictureWidth, pictureHeight);
+      const paintPicture = () => {
+        if (top > 0) {
+          // Only the bare wall at the very top is used, stretched when the header is
+          // tall, so raised hands and weights never show up twice.
+          const strip = Math.min(top + 1, pictureHeight * .1);
+          context.save();
+          context.translate(0, top + 1);
+          context.scale(1, -1);
+          context.drawImage(picture, 0, 0, pictureWidth, strip, 0, 0, pictureWidth, top + 1);
+          context.restore();
+        }
+        // The last bit of floor below the feet, stretched, so shoes never show up twice.
+        const floor = pictureHeight * .04;
         context.save();
-        context.translate(0, top + 1);
+        context.translate(0, height - 1);
         context.scale(1, -1);
-        context.drawImage(source, cropX, cropY, cropWidth, cropHeight * strip / pictureHeight, 0, 0, width, top + 1);
+        context.drawImage(picture, 0, pictureHeight - floor, pictureWidth, floor, 0, -under - 1, pictureWidth, under + 1);
+        context.restore();
+        context.drawImage(picture, 0, top);
+      };
+      if (side) for (const [x, start] of [[side, 0], [width + pictureWidth - side, width - side]]) {
+        context.save();
+        context.beginPath();
+        context.rect(start, 0, side, fullHeight);
+        context.clip();
+        context.translate(x, 0);
+        context.scale(-1, 1);
+        paintPicture();
         context.restore();
       }
-      context.drawImage(source, cropX, cropY, cropWidth, cropHeight, 0, top, width, pictureHeight);
+      context.translate(side, 0);
+      paintPicture();
       context.restore();
     };
     // Next and previous: the new scene pushes the last one out like a strip of film. It
     // moves with the exercise list (same time and curve), under edge fades that stay put.
     let slide = null, lastSource = null;
+    // While sliding, the new scene is composed once per video frame and then only moved.
+    const incoming = document.createElement('canvas');
+    let composed = null, redraw = false;
     const paintScenes = (context, width, height) => {
       const length = slide?.upwards ? height : width;
       const shift = slide ? Math.round(length * slide.direction * (1 - slide.progress)) : 0;
       const move = distance => slide?.upwards ? [0, distance] : [distance, 0];
       if (shift) context.drawImage(slide.scene, ...move(shift - length * slide.direction), width, height);
-      context.save();
-      context.translate(...move(shift));
-      drawScene(context, ...lastSource, width, height);
-      context.restore();
+      if (!slide) { drawScene(context, ...lastSource, width, height); return; }
+      if (composed !== lastSource || incoming.width !== width || incoming.height !== height) {
+        incoming.width = width; incoming.height = height;
+        drawScene(incoming.getContext('2d'), ...lastSource, width, height);
+        composed = lastSource;
+      }
+      context.drawImage(incoming, ...move(shift));
     };
     canvas.scene = () => {
       if (!lastSource || !canvas.width) return null;
@@ -10438,38 +10486,17 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
         start ??= now;
         const time = Math.min(1, (now - start) / 480);
         slide.progress = slideCurve(time);
-        if (time === 1) slide = null;
+        if (time === 1) { slide = null; composed = null; }
+        redraw = true;
         drawCover(...lastSource);
         if (slide) requestAnimationFrame(frame);
       };
       requestAnimationFrame(frame);
     };
-    // On wide pages the header text covers only the left of the picture, so its shade
-    // stops right after the text instead of crossing the person's head.
-    let shade = null, shadeKey = '';
-    const headerShade = (width, height, header, density) => {
-      const key = [width, height, header, document.fonts.status].join();
-      if (key === shadeKey) return shade;
-      shadeKey = key;
-      shade = document.createElement('canvas');
-      shade.width = width; shade.height = Math.ceil(header * 1.04);
-      const ink = shade.getContext('2d'), left = host.getBoundingClientRect().left;
-      const texts = demo.closest('.lifting-view,.guided-view')?.querySelectorAll('.lifting-title h2,.lifting-title p>*') || [];
-      const end = Math.max(0, ...[...texts].map(text => text.getBoundingClientRect().right - left)) * density;
-      const down = ink.createLinearGradient(0, 0, 0, shade.height);
-      for (const [offset, amount] of [[0, .82], [.7, .66], [1, 0]]) down.addColorStop(offset, `rgba(0,0,0,${amount})`);
-      ink.fillStyle = down;
-      ink.fillRect(0, 0, width, shade.height);
-      ink.globalCompositeOperation = 'destination-in';
-      const across = ink.createLinearGradient(end - 30 * density, 0, end + 90 * density, 0);
-      for (const [offset, amount] of [[0, 1], [.25, .85], [.5, .5], [.75, .15], [1, 0]]) across.addColorStop(offset, `rgba(0,0,0,${amount})`);
-      ink.fillStyle = across;
-      ink.fillRect(0, 0, width, shade.height);
-      return shade;
-    };
     const drawBleed = (source, sourceWidth, sourceHeight, width, height, density) => {
-      const stage = host.closest('.stagehost,.guided-stage'), pictureHeight = Math.min(height, Math.round(width * 9 / 16));
-      lastSource = [source, sourceWidth, sourceHeight];
+      const stage = host.closest('.stagehost,.guided-stage'), under = (demo.floorBleed ?? 60) * density;
+      if (!redraw) lastSource = [source, sourceWidth, sourceHeight];
+      redraw = false;
       if (stage?.pictureSlide) {
         slide = {...stage.pictureSlide, progress: 0};
         delete stage.pictureSlide;
@@ -10481,17 +10508,18 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
         const fade = context.createLinearGradient(x0, y0, x1, y1);
         for (const [offset, amount] of stops) fade.addColorStop(offset, `rgba(0,0,0,${amount})`);
         context.fillStyle = fade;
-        context.fillRect(0, 0, width, height);
+        // Only the strip the fade covers, which keeps the slide light on big windows.
+        if (x0 === x1) context.fillRect(0, Math.floor(Math.min(y0, y1)), width, Math.ceil(Math.abs(y1 - y0)) + 1);
+        else context.fillRect(Math.floor(Math.min(x0, x1)), 0, Math.ceil(Math.abs(x1 - x0)) + 1, height);
       };
       context.save();
       context.globalCompositeOperation = 'destination-out';
-      const header = Math.max(1, height - demo.clientHeight * density);
-      // Shade only what sits behind the header text and a thin rim at the edges:
+      const header = Math.max(1, height - under - demo.clientHeight * density);
+      // Shade only the mirrored strip behind the header and a thin rim at the edges:
       // the person, head to feet, keeps the picture's full brightness.
       const beside = width < window.innerWidth * density - 2;
-      if (beside) context.drawImage(headerShade(width, height, header, density), 0, 0);
-      else erase(0, 0, 0, header * 1.04, [[0, .86], [.72, .7], [1, 0]]);
-      erase(0, height - pictureHeight * .09, 0, height, [[0, 0], [.55, .3], [1, 1]]);
+      erase(0, 0, 0, header * 1.04, [[0, .86], [.72, .7], [1, 0]]);
+      erase(0, height - under, 0, height, [[0, 0], [.2, .08], [.45, .42], [.7, .78], [.88, .95], [1, 1]]);
       if (beside) {
         erase(width * .94, 0, width, 0, [[0, 0], [.55, .35], [1, 1]]);
         erase(width * .06, 0, 0, 0, [[0, 0], [.55, .35], [1, 1]]);
@@ -10606,6 +10634,8 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
       for (let node = demo; node && node !== page && page.contains(node); node = node.offsetParent) top += node.offsetTop;
       demo.style.setProperty('--bleed-top', Math.max(0, top) + 'px');
       demo.style.setProperty('--demo-w', demo.offsetWidth + 'px');
+      demo.floorBleed = floorBelow(demo);
+      demo.style.setProperty('--bleed-below', demo.floorBleed + 'px');
       const back = page.querySelector('#routineback'), actions = page.querySelector('.guided-run .routine-actions'), layout = page.querySelector('.routine-layout');
       if (back && actions && layout) {
         const start = back.getBoundingClientRect().top;
