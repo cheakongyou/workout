@@ -425,15 +425,11 @@ body:is([data-view="session"],[data-view="routine"],[data-view="plan"])>.shell{g
  font-family:"Google Sans",system-ui,sans-serif; font-size:11px; color:var(--ink-2)}
 .playbtn:hover{border-color:var(--ink-3); color:var(--ink)}
 .mobile-playbtn{display:none}
-/* Exercise navigation moves only the four pieces that change with the exercise. */
 @keyframes view-enter{from{opacity:.55;transform:translateY(9px)}to{opacity:1;transform:none}}
 .routine-step .keep{white-space:nowrap}
-@keyframes exercise-enter{from{opacity:.5;transform:translateX(10px)}to{opacity:1;transform:none}}
 #app>.view-enter{animation:view-enter .22s cubic-bezier(.2,.7,.2,1) both}
-#app>.exercise-enter:not(.exercise-forward):not(.exercise-backward) .lifting-demo,#app>.exercise-enter:not(.exercise-forward):not(.exercise-backward) .exercise-intro{animation:exercise-enter .2s cubic-bezier(.2,.7,.2,1) both}
-#app.exercise-sliding{position:relative;overflow:hidden}
-#app>.exercise-exit{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;visibility:hidden}
-#app>.exercise-exit .exercise-motion-part{visibility:visible}
+/* Two quick taps count sets; they must not zoom the page. Pinching still zooms. */
+*{touch-action:manipulation}
 button:not(:disabled),.week-card{transition:transform .13s ease}
 button:not(:disabled):active,.week-card:active{transform:scale(.975)}
 .navrow{display:flex; gap:8px}
@@ -1220,8 +1216,9 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
    shorter windows it gets narrower, never cropped, and the side panel takes the
    freed width. --below-demo is the height of the controls, strip and row gaps. */
 @media (min-width:1081px) and (min-height:501px){
- .routine-layout.lifting-layout{--below-demo:190px;--side:clamp(240px,25.6vw,448px);container-type:size;grid-template-rows:minmax(0,1fr)}
- .routine-main.lifting-main{align-self:stretch;align-content:start;grid-template-columns:min(100cqw - var(--side) - 18px,(100cqh - var(--below-demo))*16/9) minmax(0,1fr)}
+ .routine-layout.lifting-layout{--below-demo:190px;--demo-height:calc(100cqh - var(--below-demo));--side:clamp(min(25.6vw,448px),100cqw - var(--demo-height)*16/9 - 18px,max(448px,52cqh));--demo-width:min(100cqw - var(--side) - 18px,var(--demo-height)*16/9 + 68px);container-type:size;grid-template-rows:minmax(0,1fr)}
+ .routine-main.lifting-main{align-self:stretch;align-content:start;justify-content:space-between;grid-template-columns:var(--demo-width) var(--side)}
+ .lifting-demo{aspect-ratio:auto;height:min(var(--demo-width)*9/16,var(--demo-height))}
  /* The muscle picture gives up height first when the set log needs it (taller
     Khmer system font in WebKit, paired side labels), so the panel never scrolls. */
  .lifting-copy .muscle-art-frame{flex:0 1 auto;min-height:100px}
@@ -1233,17 +1230,37 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
  .lifting-main>.lifting-list .routine-step b{white-space:normal;text-wrap:balance}
 }
 @media (min-width:1500px) and (min-height:501px){.routine-layout.lifting-layout{--below-demo:150px}}
+/* Lower windows: a tighter log and weight box leave the muscle picture its height. */
+@media (min-width:1081px) and (min-height:501px) and (max-height:900px){
+ .lifting-copy{gap:14px}
+ .lifting-copy>.weight-guide:not(.bodyweight-guide){min-height:118px;gap:8px;padding:10px 12px}
+ .lifting-copy>.weight-guide:not(.bodyweight-guide) .weight-guide-actions button{min-height:44px;padding:6px 12px}
+ @container (min-width:360px){
+  .lifting-copy .tracker:not(.paired-tracker) .tracker-sets{grid-auto-rows:minmax(96px,1fr);gap:8px;--lone-set:calc(50% - 4px);padding:8px}
+  .lifting-copy .tracker:not(.paired-tracker) .setrow{grid-template-rows:minmax(30px,1fr) 48px;gap:4px 8px;min-height:96px;padding:7px 10px}
+  .lifting-copy .tracker:not(.paired-tracker) .setrow .rep-field{height:48px}
+  .lifting-copy .tracker .setrow:not(.paired-set) .tick-btn{width:46px;height:46px;min-height:46px}
+ }
+ @container (min-width:360px) and (max-width:429px){
+  .lifting-copy .tracker.paired-tracker .tracker-sets{grid-auto-rows:minmax(70px,1fr);gap:6px;padding:8px}
+  .lifting-copy .tracker.paired-tracker .paired-set{grid-template-rows:minmax(56px,1fr);min-height:70px;padding:5px 10px}
+ }
+ @container (max-width:359px){
+  .lifting-copy .tracker .tracker-sets{grid-auto-rows:minmax(62px,1fr);gap:6px;padding:8px}
+  .lifting-copy .tracker .setrow{grid-template-rows:minmax(48px,1fr);min-height:62px;padding:5px 10px}
+  .lifting-copy .tracker .setrow .rep-field{height:48px}
+ }
+}
 /* Full-bleed exercise video. The whole 16:9 picture runs to the window edge, goes
    up behind the header and melts into the page. Its fades are painted into the
    canvas (see drawCover); --bleed-top, --demo-w come from fitBleed. */
 .lifting-view,.guided-view{position:relative;--edge:20px;--bleed-right:40px;margin-inline:calc(-1*var(--edge));padding-inline:var(--edge)}
 .shell{overflow-x:clip}
-#app.exercise-sliding{overflow:visible}
 .lifting-demo,.guided-demo{overflow:visible;background:transparent}
 .lifting-demo::after,.guided-demo::after{content:none}
-.exercise-exit .video-exercise-title{display:none}
 .lifting-demo .stagehost,.guided-demo .guided-stage{position:absolute;inset:auto;left:calc(-1*var(--edge));bottom:0;width:calc(100% + var(--edge) + var(--bleed-right));height:calc(100% + var(--bleed-top,60px))}
 .lifting-demo .filmed-frame,.guided-demo .filmed-frame{-webkit-mask-image:none;mask-image:none}
+.held-picture.held-picture{position:absolute;inset:0;z-index:3;width:100%;height:100%;visibility:visible;pointer-events:none}
 .lifting-demo :is(.movwrap,.tutorialwrap){background:transparent;border:0;border-radius:0}
 .lifting-demo .form-lesson{top:calc(var(--bleed-top,60px) + 8px);right:calc(var(--bleed-right) + 10px)}
 .routine-head,.lifting-copy,.guided-side,.guided-side>*,.guided-run,.lifting-run,.lifting-main>.lifting-list{position:relative;z-index:3}
@@ -1469,118 +1486,90 @@ header.top{justify-content:flex-end}
  .week-plan .week-head .top-actions>.ghost{width:auto;white-space:nowrap}
  .week-plan .week-head .top-actions>.ghost,.week-plan .week-head-actions .next-week{width:auto;min-width:0;height:38px;min-height:38px;padding:3px 7px;font-size:clamp(12px,3.3vw,13px)}
 }
-/* Home: today's session is the big card, the other six days sit beside or under it.
-   The same cards serve every size; only measures and places change. */
-.week-plan .week-grid{display:grid;grid-template-columns:minmax(0,1.9fr) repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(150px,1fr));gap:11px;padding:0;overflow:hidden auto;scroll-snap-type:none}
-.week-grid .week-card.week-card.week-card{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0;height:auto;min-height:0;padding:15px 17px}
-.week-grid .week-card.week-card .dnum{font-size:clamp(26px,1.95vw,34px)}
-.week-grid .week-card.week-card :is(.dname,.restname){max-width:54%;margin-top:7px;font-size:clamp(18px,1.36vw,25px);line-height:1.22}
-.week-grid .week-card.week-card :is(.dfocus,.note){max-width:50%;margin-top:5px;font-size:clamp(14px,1vw,17px);line-height:1.32}
-.week-grid .week-card .week-list{width:48%;margin-top:10px}
-.week-grid .week-card .week-list li{margin-bottom:4px}
-.week-grid .week-card.week-card :is(.dmeta,.week-action){flex-direction:column;width:auto;min-width:104px;min-height:36px;margin-top:auto;padding:4px 14px;border-radius:12px;font-size:14px;line-height:1.3}
-.week-grid .week-card.week-card .done{display:block;margin:0;color:#67C99A;font-size:12.5px;font-weight:600}
-.week-grid .week-card.rest-card .week-action{display:none}
-.week-grid .week-card.week-card .muscleart-frame{right:0;top:0;bottom:0;width:100%;border:0;background:transparent}
-.week-grid .week-card.week-card .muscleart-frame::after{background:linear-gradient(90deg,rgba(12,13,16,.82) 0%,rgba(12,13,16,.6) 32%,transparent 54%)}
-.week-grid .muscleart-backdrop{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
-/* The person keeps clear of every edge of the card. */
-.week-grid .week-card.week-card.week-card .muscleart-card{inset:auto -3% 0 auto;width:auto;height:90%;object-fit:fill;transform:none;filter:none;mix-blend-mode:lighten;-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 88%,transparent),linear-gradient(transparent,#000 9%);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 88%,transparent),linear-gradient(transparent,#000 9%);-webkit-mask-composite:source-in;mask-composite:intersect}
-.week-grid .week-card.week-card.week-card.stretch-card .muscleart-card{right:3%}
-.week-grid :is(.dfocus,.note) span{display:inline-block}
-/* The big card */
-.week-grid .week-card.week-card.week-card.today{grid-column:1;grid-row:1/-1;padding:24px 26px}
-.week-grid .week-card.week-card.today .dnum{font-size:clamp(36px,2.9vw,52px)}
-.week-grid .week-card.week-card.today :is(.dname,.restname){max-width:none;margin-top:11px;font-size:clamp(28px,2.2vw,40px)}
-.week-grid .week-card.week-card.today :is(.dfocus,.note){max-width:none;margin-top:8px;font-size:clamp(16px,1.2vw,21px)}
-.week-grid .today .week-list{width:46%;margin-top:20px;font-size:clamp(14px,1.02vw,17px)}
-.week-grid .today .week-list li{margin-bottom:8px}
-.week-grid .week-card.week-card.week-card.today .muscleart-card{inset:auto -12% 0 auto;height:103%}
-.week-grid .week-card.week-card.week-card.stretch-card.today .muscleart-card{right:-3%}
-.week-grid .stretch-card.today .week-list{width:34%}
-.today-progress{position:relative;z-index:4;margin-top:auto;color:#8ff0bd;font-size:16px;font-weight:650;line-height:1.3}
-.today-progress b{display:block;width:clamp(130px,13vw,230px);height:6px;margin-top:7px;border-radius:9px;background:rgba(255,255,255,.16);overflow:hidden}
-.today-progress i{display:block;height:100%;border-radius:9px;background:#3fe293}
-.today-go{position:relative;z-index:4;display:flex;align-items:center;gap:9px;min-height:54px;margin-top:14px;padding:6px 24px;border:1px solid rgba(255,174,181,.56);border-radius:14px;background:linear-gradient(160deg,#ff5964 0%,#df202f 48%,#b20c20 100%);color:#fff;font-size:20px;font-weight:700;line-height:1.3;white-space:nowrap}
-.today-go svg{flex:none;width:17px;height:17px;fill:currentColor;stroke:none}
-@media (min-width:701px) and (max-height:819px){.week-grid .week-card:not(.today) .week-list{display:none}}
-@media (min-width:1001px) and (max-width:1320px){.week-grid .week-card.week-card.week-card:not(.today) .muscleart-card{right:-8%}.week-grid .week-card.week-card.week-card.stretch-card:not(.today) .muscleart-card{right:-1%}}
-@media (min-width:701px) and (max-width:1320px){.week-grid .week-card.week-card:not(.today) :is(.dfocus,.note){display:none}}
-@media (min-width:701px) and (max-height:639px){.week-grid .today .week-list{display:none}}
-/* Under 1081px the page is no longer a fixed frame, so the grid takes its height from the window. */
-@media (min-width:701px) and (max-width:1080px) and (min-height:501px){.week-plan .week-grid{height:calc(100dvh - 112px)}}
-/* Narrow windows: big card on top, three by two under it. */
-@media (min-width:701px) and (max-width:1000px) and (min-height:501px){
- .week-plan .week-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(240px,1.3fr) repeat(2,minmax(120px,1fr))}
- .today-progress{font-size:14px}.today-go{min-height:46px;margin-top:11px;font-size:18px}
- .week-grid .week-card.week-card.week-card:not(.today) .muscleart-card{right:3%}
- .week-grid .week-card.week-card.week-card.stretch-card:not(.today) .muscleart-card{right:8%}
- .week-grid .week-card.week-card.week-card.today{grid-column:1/-1;grid-row:1;padding:18px 22px}
- .week-grid .week-card.week-card.week-card.today .muscleart-card{inset:-6% 6% auto auto;height:172%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 88%,transparent),linear-gradient(#000 50%,transparent 61%);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 88%,transparent),linear-gradient(#000 50%,transparent 61%);-webkit-mask-composite:source-in;mask-composite:intersect}
- .week-grid .week-card .week-list{display:none}
+/* Home: the day to train now is lit, the other days step back a little. */
+@media (min-width:701px) and (min-height:501px), (min-width:951px){
+ .week-card.day.work .muscleart-card,.week-card.restday .muscleart-card{inset:auto 0 0;height:93%;-webkit-mask-image:linear-gradient(transparent,#000 9%);mask-image:linear-gradient(transparent,#000 9%)}
+ .week-card.restday.stretch-card .muscleart-card{height:86%}
 }
-@media (min-width:701px) and (max-width:1000px) and (min-height:501px) and (max-height:660px){.week-grid .week-card.week-card.week-card:not(.today){padding:9px 12px}}
-/* Phones on their side: the same places as on the Mac, at phone sizes. */
-@media (min-width:701px) and (max-width:950px) and (max-height:500px){
- body[data-view="plan"]>.shell{padding-bottom:8px}
- .week-plan .week-grid{height:calc(100svh - 74px);min-height:270px;grid-template-rows:repeat(2,minmax(0,1fr));gap:8px}
- .week-grid .week-card.week-card.week-card{padding:9px 11px;border-radius:16px}
- .week-grid .week-card.week-card .dnum{font-size:20px}
- .week-grid .week-card.week-card.week-card:not(.today) .muscleart-card{height:100%}
- .week-grid .week-card.week-card :is(.dname,.restname){max-width:92px;margin-top:4px;font-size:14px;line-height:1.2}
- .week-grid .week-card.week-card:not(.today) :is(.dfocus,.note){display:none}
- .week-grid .week-card.week-card :is(.dmeta,.week-action){min-width:78px;min-height:26px;padding:2px 8px;font-size:12px}
- .week-grid .week-card.week-card .done{font-size:11px}
- .week-grid .week-card.week-card.week-card.today{padding:14px 16px}
- .week-grid .week-card.week-card.today .dnum{font-size:28px}
- .week-grid .week-card.week-card.today :is(.dname,.restname){font-size:22px;margin-top:7px}
- .week-grid .week-card.week-card.today :is(.dfocus,.note){font-size:14px;margin-top:4px}
- .week-grid .week-card.week-card.week-card.today .muscleart-card{inset:-4% -9% auto auto;height:150%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 88%,transparent),linear-gradient(#000 57%,transparent 69%);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 88%,transparent),linear-gradient(#000 57%,transparent 69%);-webkit-mask-composite:source-in;mask-composite:intersect}
- .today-progress{font-size:13px}.today-progress b{height:5px;margin-top:5px;width:130px}
- .today-go{min-height:42px;margin-top:9px;padding:4px 16px;font-size:16px}
+.week-grid .week-card:not(.today) .muscleart-frame{opacity:.66}
+.week-grid .week-card.week-card.week-card.today{border-color:#ff5361;box-shadow:0 0 0 1px #ff5361}
+.week-card .dmeta,.week-card .week-action{flex-direction:column}
+.week-card .done{display:block;margin-top:1px;color:#67C99A;font-size:11px;font-weight:600}
+.today-go{position:relative;z-index:4;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:43px;margin-top:14px;padding:5px 10px;border:1px solid rgba(255,174,181,.56);border-radius:12px;background:linear-gradient(160deg,#ff5964 0%,#df202f 48%,#b20c20 100%);color:#fff;font-size:15.5px;font-weight:700;line-height:1.3;white-space:nowrap}
+.today-go svg{flex:none;width:14px;height:14px;fill:currentColor;stroke:none}
+.today-count{position:relative;z-index:4;margin-top:9px;color:#8ff0bd;font-size:13px;font-weight:650;line-height:1.3}
+.today-bar{position:absolute;left:0;right:0;bottom:0;z-index:5;height:5px;background:rgba(255,255,255,.14)}
+.today-bar i{display:block;height:100%;background:#3fe293}
+@media (max-width:700px), (max-height:500px) and (max-width:950px){
+ .today-go{width:max-content;margin-top:auto;padding:5px 16px;align-self:flex-start}
+ .today-count{margin-top:auto}.today-count+.today-go{margin-top:5px}
 }
-/* Upright phones: one screenful, big card on top and two by three under it. */
-@media (max-width:700px){
+/* Phone home is one screenful: days 1-6 two by two, the rest day as a low row. */
+@media (max-width:700px), (max-height:500px) and (max-width:950px){
  body[data-view="plan"]>.shell{display:flex;flex-direction:column;min-height:100svh;padding-bottom:8px}
  body[data-view="plan"] #app{flex:1;display:flex;flex-direction:column}
  .week-plan.plan{flex:1;display:flex;flex-direction:column;gap:0;padding-top:10px}
  .edge-back-preview[data-view="plan"] .edge-back-preview-main{display:flex;flex-direction:column;min-height:calc(100svh - 8px)}
  .week-plan .week-head{flex:none;margin-bottom:10px}
- .week-plan .week-grid{flex:1;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:clamp(190px,31.5svh,280px) repeat(3,minmax(112px,1fr));gap:8px;overflow:visible}
- .week-grid .week-card.week-card.week-card{padding:10px 12px;border-radius:18px}
- .week-grid .week-card.week-card .dnum{font-size:clamp(20px,calc(20px + (100svh - 664px)*.11),26px)}
- .week-grid .week-card.week-card.week-card:not(.today) .muscleart-card{right:-1%;height:100%}
- .week-grid .week-card.week-card.week-card.stretch-card:not(.today) .muscleart-card{right:6%}
- .week-grid .week-card.week-card :is(.dname,.restname){max-width:108px;margin-top:5px;font-size:16px;line-height:1.25}
- .week-grid .week-card.week-card:not(.today):not(.rest-card) :is(.dfocus,.note){display:none}
- .week-grid .rest-card:not(.today) .note span{display:block}
- .week-grid .rest-card:not(.today) .note i{display:none}
- .week-grid .week-card.week-card.rest-card:not(.today) .note{margin-top:4px;font-size:13.5px;line-height:1.3}
- .week-grid .week-card.week-card :is(.dmeta,.week-action){min-width:84px;min-height:30px;padding:3px 10px;border-radius:10px;font-size:13px}
- .week-grid .week-card.week-card .done{font-size:11.5px}
- .week-grid .week-card.week-card.week-card.today{grid-column:1/-1;grid-row:1;padding:16px 18px}
- .week-grid .week-card.week-card.today .dnum{font-size:32px}
- .week-grid .week-card.week-card.today :is(.dname,.restname){margin-top:9px;font-size:clamp(23px,6.3vw,27px)}
- .week-grid .week-card.week-card.today :is(.dfocus,.note){margin-top:6px;font-size:16px}
- .week-grid .week-card.week-card.week-card.today .muscleart-card{inset:-6% 2% auto auto;height:172%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 88%,transparent),linear-gradient(#000 50%,transparent 61%);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 88%,transparent),linear-gradient(#000 50%,transparent 61%);-webkit-mask-composite:source-in;mask-composite:intersect}
- .today-progress{font-size:13.5px}.today-progress b{width:150px;height:5px;margin-top:6px}
- .today-go{min-height:48px;margin-top:12px;padding:6px 20px;gap:8px;font-size:18px}
- .today-go svg{width:15px;height:15px}
+ .week-plan .week-grid{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(150px,1fr)) 52px;gap:8px}
+ .week-grid .week-card,.week-grid .week-card.day.work,.week-grid .week-card.restday{height:auto;min-height:0;padding:10px 12px;border-radius:18px}
+ .week-grid .week-card.day .dnum,.week-grid .week-card.restday .dnum{font-size:clamp(20px,calc(20px + (100svh - 664px)*.11),26px)}
+ .week-grid .week-card.day .dname,.week-grid .week-card.restday .restname{max-width:108px;margin-top:5px;font-size:16px;line-height:1.25}
+ .week-grid .week-card.day .dfocus,.week-grid .week-card.restday .note{max-width:60%;margin-top:3px;font-size:14.5px;line-height:1.24}
+ .week-grid .week-card :is(.dfocus,.note) span{display:block}
+ .week-grid .week-card :is(.dfocus,.note) i{display:none}
+ .week-grid .week-card.day .dmeta,.week-grid .week-card .week-action{width:auto;min-width:84px;min-height:30px;padding:3px 10px;font-size:13px;line-height:1.3}
+ .week-grid .week-card .muscleart-card,.week-grid .week-card.day.work:hover .muscleart-card,.week-grid .week-card.restday:hover .muscleart-card{inset:auto -3% 0 auto;width:auto;height:94%;object-fit:fill;transform:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 88%,transparent),linear-gradient(transparent,#000 9%);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 88%,transparent),linear-gradient(transparent,#000 9%);-webkit-mask-composite:source-in;mask-composite:intersect}
+ .week-grid .week-card.stretch-card .muscleart-card,.week-grid .week-card.stretch-card:hover .muscleart-card{right:4%}
+ .week-grid .week-card.day.work .muscleart-frame::after,.week-grid .week-card.restday .muscleart-frame::after{background:linear-gradient(90deg,rgba(12,13,16,.82) 0%,rgba(12,13,16,.6) 32%,transparent 54%)}
+ .week-grid .week-card .today-go{min-height:36px;padding:3px 13px;border-radius:11px;font-size:14px}
+ .week-grid .today-count{font-size:12px;line-height:1.15}
+ .week-grid .week-card.rest-card{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px;padding:0 14px}
+ .week-grid .week-card.rest-card .restname,.week-grid .week-card.rest-card .note{max-width:none;margin:0;white-space:nowrap}
+ .week-grid .week-card.rest-card .note{margin-left:auto;font-size:15.5px}
+ .week-grid .week-card.rest-card :is(.week-action,.muscleart-frame){display:none}
 }
 @media (max-width:700px) and (max-height:715px){
- .week-plan .week-grid{gap:7px}
- .week-grid .week-card.week-card.week-card{padding:8px 10px}
- .week-grid .week-card.week-card :is(.dname,.restname){max-width:104px;margin-top:3px;font-size:15px;line-height:1.2}
- .week-grid .week-card.week-card :is(.dmeta,.week-action){min-width:78px;min-height:26px;padding:2px 8px;font-size:12px}
- .week-grid .week-card.has-done :is(.dmeta,.week-action) .count{display:none}
- .week-grid .week-card.week-card.week-card.today{padding:12px 16px}
- .week-grid .week-card.week-card.today .dnum{font-size:27px}
- .week-grid .week-card.week-card.today :is(.dname,.restname){margin-top:6px;font-size:22px}
- .week-grid .week-card.week-card.today :is(.dfocus,.note){margin-top:3px;font-size:14.5px}
- .today-go{min-height:42px;margin-top:9px;font-size:16.5px}
+ .week-grid .today-count{display:none}
+ .week-grid .week-card .today-go{min-height:30px;padding:2px 10px;font-size:13px}
+ .week-grid .today-count+.today-go{margin-top:auto}
+ .week-grid .week-card.day .dfocus,.week-grid .week-card.restday:not(.rest-card) .note{font-size:14px;line-height:1.2}
+ .week-grid .week-card.day .dmeta{flex-direction:row;gap:6px;white-space:nowrap}
+ .week-grid .week-card.day .done{margin:0}
 }
 /* A touch leaves its hover behind; without this the last card tapped kept another edge. */
-@media (hover:none){.week-grid .week-card.week-card.week-card:hover{border-color:var(--card-edge);outline:none;filter:none;box-shadow:var(--training-card-shadow)}}
+@media (hover:none){.week-grid .week-card.week-card.week-card:not(.today):hover{border-color:var(--card-edge);outline:none;filter:none;box-shadow:var(--training-card-shadow)}}
+/* Short phones: smaller type and one-line progress keep the same single screen. */
+@media (max-width:700px) and (max-height:663px){
+ .week-plan .week-grid{grid-template-rows:repeat(3,minmax(134px,1fr)) 42px;gap:7px}
+ .week-grid .week-card,.week-grid .week-card.day.work,.week-grid .week-card.restday{padding:9px 10px}
+ .week-grid .week-card.day .dnum,.week-grid .week-card.restday .dnum{font-size:20px}
+ .week-grid .week-card.day .dname,.week-grid .week-card.restday .restname{max-width:100px;margin-top:4px;font-size:15px;line-height:1.2}
+ .week-grid .week-card.day .dfocus,.week-grid .week-card.restday .note{margin-top:2px;font-size:13.5px;line-height:1.22}
+ .week-grid .week-card.day .dmeta,.week-grid .week-card .week-action{flex-direction:row;gap:6px;min-width:78px;min-height:26px;padding:2px 8px;font-size:12px;white-space:nowrap}
+ .week-grid .week-card.day .done{margin:0}
+ .week-grid .week-card.rest-card{padding:0 12px}
+ .week-grid .week-card.rest-card .note{font-size:14.5px}
+}
+/* Under 610px there is no room for a line per area, so the dots come back. */
+@media (max-width:700px) and (max-height:610px){
+ .week-grid .week-card :is(.dfocus,.note) :is(span,i){display:inline}
+ .week-grid .week-card.day .dfocus,.week-grid .week-card.restday:not(.rest-card) .note{font-size:12.5px}
+}
+@media (max-width:374px){.week-grid .week-card .count{display:none}}
+/* Phones on their side: four across, two down, the rest day filling the last two places. */
+@media (min-width:560px) and (max-width:950px) and (max-height:500px){
+ .week-plan .week-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(128px,1fr));gap:8px}
+ .week-grid .week-card,.week-grid .week-card.day.work,.week-grid .week-card.restday{padding:8px 11px;border-radius:16px}
+ .week-grid .week-card.day .dnum,.week-grid .week-card.restday .dnum{font-size:20px}
+ .week-grid .week-card.day .dname,.week-grid .week-card.restday .restname{max-width:96px;margin-top:4px;font-size:14.5px;line-height:1.2}
+ .week-grid .week-card.day .dfocus,.week-grid .week-card.routine-day .note,.week-grid .today-count{display:none}
+ .week-grid .week-card.day .dmeta,.week-grid .week-card .week-action{min-width:78px;min-height:26px;padding:2px 8px;font-size:12px}
+ .week-grid .week-card .count{display:none}
+ .week-grid .week-card .today-go,.week-grid .today-count+.today-go{min-height:32px;margin-top:auto;padding:2px 11px;font-size:13px}
+ .week-grid .week-card.rest-card{grid-column:span 2}
+ .week-grid .week-card.rest-card .restname{margin:0;font-size:16px}
+}
 </style>
 
 <div class="shell">
@@ -8945,12 +8934,12 @@ const EX = {"bent-over-row":{"id":"bent-over-row","name_en":"Barbell Bent-Over R
 const FORM_LESSONS = {"floor-press":[["រៀបចំ","ដេកលើកៅអីរាប បាតជើងជាប់ដី។ កាន់ dumbbell នៅសងខាងទ្រូង។"],["បន្ទាប","បន្ទាបដុំដែកយឺតៗ កែងដៃបញ្ឆៀងប្រហែល ៤៥° និងកដៃនៅលើកែងដៃ។"],["រុញឡើង","រុញដៃទាំងពីរឡើងស្មើគ្នា។ រក្សាស្មា និងគូទជាប់កៅអី។"]],"barbell-bench-press":[["រៀបចំ","ប្រើ rack មាន safety arms ឬអ្នកជួយមើល។ ដេកលើកៅអី បាតជើងជាប់ដី។"],["បន្ទាប","កាន់ដងឲ្យមាំ បន្ទាប barbell យឺតៗទៅកម្រិតទ្រូង។"],["រុញឡើង","រុញដងឡើងវិញដោយគ្រប់គ្រង។ រក្សាកដៃត្រង់ និងគូទជាប់កៅអី។"]],"incline-dumbbell-press":[["រៀបចំ","ដំឡើងខ្នងកៅអីផ្អៀងប្រហែល ៣០°។ អង្គុយផ្អែកខ្នង បាតជើងជាប់ដី កាន់ dumbbell នៅទ្រូងលើ។"],["បន្ទាប","បន្ទាបដុំដែកយឺតៗមកក្រោមឆ្អឹងដងកាំបិតបន្តិច កែងដៃបញ្ឆៀងប្រហែល ៤៥–៦០°។"],["រុញឡើង","រុញឡើងត្រង់ពីលើទ្រូងលើ ដៃទាំងពីរស្មើគ្នា។ រក្សាគូទ និងខ្នងជាប់កៅអី។"]],"shoulder-press":[["រៀបចំ","អង្គុយឲ្យនឹង បាតជើងជាប់ដី។ លើក dumbbell ទាំងពីរត្រឹមស្មា។"],["រុញឡើង","រុញដុំដែកឡើងពីលើស្មា ខណៈរឹតពោះ និងមិនបន្ទោរចង្កេះ។"],["បន្ទាប","បន្ទាបយឺតៗមកកម្រិតស្មា ក្នុងជម្រៅដែលអាចគ្រប់គ្រងបាន។"]],"one-arm-row":[["រៀបចំ","ដាក់ដៃ និងជង្គង់ម្ខាងលើកៅអី។ រក្សាខ្នងរាប និងត្រគាកស្មើគ្នា។"],["ទាញឡើង","ទាញកែងដៃកាន់ dumbbell ទៅក្រោយ ក្បែរត្រគាក។"],["បន្ទាប","បន្ទាបដុំដែកយឺតៗ។ កុំបង្វិលដងខ្លួនតាមការទាញ។"]],"lateral-raise":[["រៀបចំ","ឈរឲ្យនឹង កាន់ dumbbell សងខាងភ្លៅ និងទម្លាក់ស្មាចុះ។"],["លើកចំហៀង","នាំដោយកែងដៃ លើកដៃចេញចំហៀងត្រឹមកម្រិតស្មា។"],["បន្ទាប","បន្ទាបយឺតៗ កុំលើកស្មា ឬយោលខ្លួនជួយ។"]],"overhead-triceps-ext":[["រៀបចំ","ឈរឲ្យនឹង រឹតពោះ ហើយកាន់ dumbbell ទាំងពីរពីលើក្បាល។"],["បន្ទាប","រក្សាដើមដៃនៅនឹង បត់កែងដៃបន្ទាបដុំដែកទៅក្រោយក្បាល។"],["លើកឡើង","តម្រង់កែងដៃឡើងវិញ។ កុំបន្ទោរខ្នងក្រោយ។"]],"bulgarian-split-squat":[["រៀបចំ","ដាក់ជើងក្រោយលើកៅអីមាំ ជើងមុខជាន់ដីពេញបាត។"],["បន្ទាប","បន្ទាបខ្លួនត្រង់ចុះ ជង្គង់មុខទៅតាមទិសចុងជើង។"],["ឈរឡើង","ចុចបាតជើងមុខដើម្បីឈរឡើងវិញ។ កុំឲ្យកែងជើងមុខលើក។"]],"rdl":[["រៀបចំ","ឈរញែកជើងទទឹងត្រគាក កាន់ barbell ជិតភ្លៅ និងពត់ជង្គង់បន្តិច។"],["ឱនត្រគាក","រុញត្រគាកទៅក្រោយ រក្សាដងជិតជើង និងខ្នងរាប។"],["ឈរឡើង","ពេលភ្លៅក្រោយតឹង សង្កត់ជើង ហើយរុញត្រគាកមកមុខវិញ។"]],"goblet-squat":[["រៀបចំ","កាន់ dumbbell មួយជិតទ្រូង ឈរបើកជើងធំជាងស្មាបន្តិច។"],["អង្គុយចុះ","បន្ទាបត្រគាកចុះក្រោយ ជង្គង់តាមទិសចុងជើង និងកែងជើងជាប់ដី។"],["ឈរឡើង","ចុចបាតជើងដើម្បីឈរឡើង រក្សាទ្រូងបើក និងខ្នងរាប។"]],"barbell-squat":[["រៀបចំ","ប្រើ squat rack និង safety arms។ ដាក់ barbell លើខ្នងផ្នែកលើ ហើយឈរឲ្យនឹង។"],["អង្គុយចុះ","បត់ត្រគាក និងជង្គង់ចុះ រក្សាទ្រូងបើក ខ្នងរាប។"],["ឈរឡើង","ចុចបាតជើងទាំងមូលដើម្បីឈរឡើង ជង្គង់តាមទិសចុងជើង។"]],"calf-raise":[["រៀបចំ","ឈរលើដីរាប ជង្គង់ត្រង់ កាន់ dumbbell សងខាងខ្លួន។"],["លើកកែងជើង","រុញបាតជើងផ្នែកមុខលើកកែងជើង ហើយឈប់បន្តិចនៅកំពូល។"],["បន្ទាប","បន្ទាបកែងជើងយឺតៗដល់ប៉ះដីស្រាល។ កុំលោតជួយ។"]],"plank":[["រៀបចំ","ដាក់កែងដៃក្រោមស្មា និងចុងជើងលើកម្រាល។"],["លើកខ្លួន","លើកខ្លួនឲ្យត្រង់ពីក្បាលដល់កែងជើង រឹតពោះ និងគូទ។"],["រក្សាទម្រង់","ត្រគាកកុំសំយុង កុំងើបក ហើយដកដង្ហើមធម្មតា។"]],"weighted-crunch":[["រៀបចំ","ផ្អែកខ្នងលើកៅអីទ្រេត ទប់ជើងឲ្យមាំ និងកាន់ dumbbell ជិតទ្រូង។"],["រមូរឡើង","រឹតពោះ រមូរស្មាឡើងបន្តិច។ កុំទាញក្បាល ឬបោះខ្លួនឡើង។"],["បន្ទាប","ឈប់បន្តិចនៅកំពូល រួចបន្ទាបខ្នងយឺតៗមកកៅអីវិញ។"]],"bent-over-row":[["រៀបចំ","ពត់ជង្គង់បន្តិច រុញត្រគាកក្រោយ និងកាន់ barbell ជិតជើង។"],["ទាញឡើង","ទាញដងទៅពោះផ្នែកក្រោម ដោយដឹកកែងដៃទៅក្រោយ។"],["បន្ទាប","បន្ទាបយឺតៗ រក្សាមុំឱន និងខ្នងរាបដដែល។"]],"dumbbell-bent-over-row":[["រៀបចំ","កាន់ dumbbell មួយក្នុងដៃនីមួយៗ ពត់ជង្គង់បន្តិច និងឱនត្រគាក។"],["ទាញឡើង","ទាញដុំដែកទាំងពីរក្បែរខ្លួន ដោយនាំកែងដៃទៅក្រោយ។"],["បន្ទាប","បន្ទាបដុំដែកយឺតៗ រក្សាខ្នងរាប និងដងខ្លួននៅនឹង។"]],"db-pullover":[["រៀបចំ","ដេកលើកៅអីរាប កាន់ dumbbell មួយពីលើទ្រូង និងរឹតពោះ។"],["បន្ទាប","បន្ទាបដុំដែកជាធ្នូទៅក្រោយក្បាល ក្នុងជម្រៅដែលស្មាស្រួល។"],["ទាញត្រឡប់","ទាញដុំដែកមកលើទ្រូងវិញ ដោយរក្សាឆ្អឹងជំនីចុះ។"]],"floor-fly":[["រៀបចំ","ដេកលើកៅអីរាប កាន់ dumbbell ពីរលើទ្រូង និងពត់កែងដៃបន្តិច។"],["បើកដៃ","បើកដៃជាធ្នូយឺតៗ ត្រឹមជម្រៅដែលទ្រូងតឹងស្រាល និងស្មាស្រួល។"],["ឱបឡើង","រក្សាមុំកែងដៃដដែល ហើយឱបដុំដែកឡើងលើទ្រូងវិញ។"]],"rear-delt-fly":[["រៀបចំ","ផ្អែកទ្រូងលើកៅអីទ្រេត កាន់ dumbbell ព្យួរក្រោមស្មា។"],["លើកដៃ","លើកដៃចេញសងខាងដូចអក្សរ T កែងដៃពត់បន្តិច។"],["បន្ទាប","បន្ទាបយឺតៗ ទ្រូងនៅជាប់កៅអី និងកតាមខ្នង។"]],"biceps-curl":[["រៀបចំ","ឈរឲ្យនឹង បាតដៃបែរទៅមុខ និងកែងដៃនៅជិតខ្លួន។"],["លើកឡើង","បត់កែងដៃលើក dumbbell មករកស្មា ដោយមិនយោលខ្លួន។"],["បន្ទាប","បន្ទាបយឺតៗរហូតដៃជិតត្រង់ មុនចាប់ rep ថ្មី។"]],"hammer-curl":[["រៀបចំ","ឈរឲ្យនឹង កាន់ dumbbell ឲ្យបាតដៃបែរចូលរកគ្នា។"],["លើកឡើង","បត់កែងដៃលើកដុំដែកមករកស្មា កែងដៃនៅជិតខ្លួន។"],["បន្ទាប","បន្ទាបដៃយឺតៗ ហើយរក្សាបាតដៃបែរចូលគ្នាដដែល។"]],"single-leg-rdl":[["រៀបចំ","ឈរលើជើងម្ខាង ពត់ជង្គង់បន្តិច កាន់ dumbbell ជិតភ្លៅ។"],["ឱនត្រគាក","រុញត្រគាកក្រោយ លើកជើងម្ខាងទៀត ហើយរក្សាខ្នងរាប។"],["ឈរឡើង","ច្របាច់គូទឈរឡើងវិញ។ រក្សាត្រគាកទាំងពីរស្មើគ្នា។"]],"reverse-lunge":[["រៀបចំ","ឈរត្រង់ កាន់ dumbbell សងខាងខ្លួន និងរឹតពោះ។"],["ថយជើង","បោះជំហានថយក្រោយ បន្ទាបជង្គង់ក្រោយជិតដី។"],["ឈរឡើង","រុញបាតជើងមុខឈរឡើងវិញ ជង្គង់មុខតាមទិសចុងជើង។"]],"lying-leg-raise":[["រៀបចំ","ដេកផ្ងារលើកៅអី ចាប់គែមកៅអី និងរក្សាចង្កេះជាប់កៅអី។"],["លើកជើង","រឹតពោះ លើកជើងឡើងរហូតត្រគាកបានប្រហែល ៩០°។"],["បន្ទាប","បន្ទាបជើងយឺតៗ ហើយឈប់មុនចង្កេះលើកពីកៅអី។"]],"dead-bug":[["រៀបចំ","កាន់ dumbbell ១ ឲ្យត្រង់លើទ្រូង។ ជង្គង់បត់ ៩០°។"],["រឹតពោះ","ឲ្យខ្នងក្រោមប៉ះកម្រាល។ កុំឲ្យចង្កេះហើប។"],["លាតជើង","លាតជើងឆ្លាស់គ្នាយឺតៗ ហើយដកដង្ហើមចេញ។ បើខ្នងហើប លាតខ្លីជាងមុន។"]]};
 const FUTURE = [];
 const PLAN = [{"id":"upperA","name_km":"ដងខ្លួនលើ មុខ","focus_km":"ទ្រូង · ស្មា · triceps","warmup":"warm-upper-a","warm_km":"វិលស្មាមុខ-ក្រោយ ១០ជុំ · រុញជញ្ជាំង ១៥ដង · លើក dumbbell ស្រាល ១set ១៥ដង មុនsetធ្ងន់","items":[{"ex":"floor-press","equipment":{"dumbbell":"floor-press","barbell":"barbell-bench-press"},"sets":4,"reps":"8–12","rest":120},{"ex":"incline-dumbbell-press","legacyIndex":false,"sets":3,"reps":"8–12","rest":90},{"ex":"shoulder-press","legacyIndex":1,"sets":3,"reps":"10–12","rest":90},{"ex":"one-arm-row","sides":{"right":"one-arm-row-right","left":"one-arm-row-left"},"legacyIndex":2,"legacySideIndex":3,"sets":3,"reps":"10–12","rest":90},{"ex":"lateral-raise","legacyIndex":4,"sets":3,"reps":"15–20","rest":60},{"ex":"overhead-triceps-ext","legacyIndex":5,"sets":3,"reps":"12–15","rest":60}]},{"id":"lowerA","name_km":"ដងខ្លួនក្រោម មុខ","focus_km":"ភ្លៅមុខ · គូទ · កំភួនជើង · ពោះ","warmup":"warm-lower-a","warm_km":"ដើរនឹងកន្លែង ២នាទី · អង្គុយចុះឡើងទទេ ១៥ដង · យោលជើងមុខ-ក្រោយ ១០ដង/ម្ខាង","items":[{"ex":"bulgarian-split-squat","sides":{"right":"bulgarian-split-squat-right","left":"bulgarian-split-squat-left"},"legacyIndex":0,"legacySideIndex":1,"sets":4,"reps":"10–12","rest":120},{"ex":"rdl","legacyIndex":2,"sets":4,"reps":"10–12","rest":120},{"ex":"goblet-squat","legacyIndex":3,"equipment":{"dumbbell":"goblet-squat","barbell":"barbell-squat"},"sets":3,"reps":"15–20","rest":90},{"ex":"calf-raise","legacyIndex":4,"sets":3,"reps":"15–20","rest":60},{"ex":"plank","legacyIndex":5,"sets":3,"reps":"45 វិនាទី","rest":60},{"ex":"weighted-crunch","legacyIndex":6,"sets":3,"reps":"10–15","rest":60}]},{"id":"upperB","name_km":"ដងខ្លួនលើ ក្រោយ","focus_km":"ខ្នង · ក្រោយស្មា · biceps","warmup":"warm-upper-b","warm_km":"វិលស្មា ១០ជុំ · ច្របាច់ស្មាចូលគ្នា ១៥ដង · ទាញដុំដែកស្រាលដោយឱនខ្លួន ១set ១៥ដង","items":[{"ex":"bent-over-row","equipment":{"dumbbell":"dumbbell-bent-over-row","barbell":"bent-over-row"},"defaultEquipment":"barbell","sets":4,"reps":"8–12","rest":120},{"ex":"db-pullover","sets":3,"reps":"12–15","rest":90},{"ex":"floor-fly","sets":3,"reps":"12–15","rest":90},{"ex":"rear-delt-fly","sets":3,"reps":"15–20","rest":60},{"ex":"biceps-curl","sets":3,"reps":"10–12","rest":60},{"ex":"hammer-curl","sets":3,"reps":"10–12","rest":60}]},{"id":"lowerB","name_km":"ដងខ្លួនក្រោម ក្រោយ","focus_km":"ភ្លៅក្រោយ · គូទ · ពោះ","warmup":"warm-lower-b","warm_km":"ដើរនឹងកន្លែង ២នាទី · លាតភ្លៅក្រោយស្រាល · ជើងម្ខាងឈរឲ្យនឹង ៣០វិ/ម្ខាង","items":[{"ex":"single-leg-rdl","sides":{"right":"single-leg-rdl-right","left":"single-leg-rdl-left"},"legacyIndex":0,"legacySideIndex":1,"sets":3,"reps":"10–12","rest":90},{"ex":"reverse-lunge","sides":{"right":"reverse-lunge-right","left":"reverse-lunge-left"},"legacyIndex":2,"legacySideIndex":3,"sets":4,"reps":"10–12","rest":120},{"ex":"goblet-squat","legacyIndex":4,"equipment":{"dumbbell":"goblet-squat","barbell":"barbell-squat"},"sets":3,"reps":"12 · ចុះយឺត 3វិ","rest":90},{"ex":"calf-raise","legacyIndex":5,"sets":3,"reps":"20","rest":60},{"ex":"lying-leg-raise","legacyIndex":6,"sets":3,"reps":"15","rest":60},{"ex":"dead-bug","legacyIndex":7,"sets":3,"reps":"16 (8/ម្ខាង)","rest":60}]}];
-const WEEK = [{"day":0},{"day":1},{"routine":"stretch","name_km":"លាតសាច់ដុំ","note":"១០នាទី · ស្ដារកម្លាំង"},{"day":2},{"day":3},{"routine":"cardio","name_km":"Cardio ស្រាល","note":"២០នាទី · មិនលោត"},{"rest":true,"name_km":"សម្រាកពេញ","note":"គេងឲ្យគ្រប់ · ដើរស្រាលៗ"}];
+const WEEK = [{"day":0},{"day":1},{"routine":"stretch","name_km":"លាតសាច់ដុំ","note":"១០នាទី · ស្ដារកម្លាំង"},{"day":2},{"day":3},{"routine":"cardio","name_km":"Cardio ស្រាល","note":"២០នាទី · មិនលោត"},{"rest":true,"name_km":"សម្រាកពេញ","note":"គេងឲ្យគ្រប់ និងដើរស្រាលៗ"}];
 const ROUTINE_MEDIA = {"arm-circles":"routine/home-gym/arm-circles.mp4","walk":"routine/home-gym/walk.mp4","walk-outdoor":"routine/home-gym/walk-outdoor.mp4","walk-treadmill":"routine/home-gym/walk-treadmill.mp4","jog-outdoor":"routine/home-gym/jog-outdoor.mp4","jog-treadmill":"routine/home-gym/jog-treadmill.mp4","knee-lifts":"routine/home-gym/knee-lifts.mp4","bodyweight-squat":"routine/home-gym/bodyweight-squat.mp4","bodyweight-lunge":"routine/home-gym/bodyweight-lunge.mp4","upper-mobility":"routine/home-gym/upper-mobility.mp4","cross-body-stretch":"routine/home-gym/cross-body-stretch.mp4","side-bend":"routine/home-gym/side-bend.mp4","yoga-lunge":"routine/home-gym/yoga-lunge.mp4","downward-dog":"routine/home-gym/downward-dog.mp4","breathing":"routine/home-gym/breathing.mp4","floor-press":"video/home-gym/floor-press.mp4","shoulder-press":"video/home-gym/shoulder-press.mp4","rdl":"video/home-gym/rdl.mp4","bent-over-row":"video/home-gym/bent-over-row.mp4","dumbbell-bent-over-row":"video/home-gym/dumbbell-bent-over-row.mp4","single-leg-rdl":"video/home-gym/single-leg-rdl.mp4","bodyweight-hip-hinge":"routine/home-gym/bodyweight-hip-hinge.mp4","bodyweight-lunge-left":"routine/home-gym/bodyweight-lunge-left.mp4","cross-body-stretch-left":"routine/home-gym/cross-body-stretch-left.mp4","side-bend-left":"routine/home-gym/side-bend-left.mp4","single-leg-rdl-left":"routine/home-gym/single-leg-rdl-left.mp4","yoga-lunge-left":"routine/home-gym/yoga-lunge-left.mp4","lunge-to-downward-dog":"routine/home-gym/lunge-to-downward-dog.mp4","lunge-to-downward-dog-left":"routine/home-gym/lunge-to-downward-dog-left.mp4"};
 
 const ROUTINES = {
  'warm-upper-a': {
-  kind:'កម្ដៅខ្លួន', focus:'៥នាទី', title:'ត្រៀមទ្រូង និងស្មា',
+  kind:'Warm-Up', focus:'៥នាទី', title:'ត្រៀមទ្រូង និងស្មា',
   safety:'ប្រើទម្ងន់ស្រាលណាស់ក្នុង warm-up set។ បើឈឺចាក់នៅស្មា កែងដៃ ឬទ្រូង សូមឈប់ និងកុំបង្ខំជម្រៅ។',
   steps:[
    {name:'Warm-up Walk',seconds:60,dose:'១នាទី',how:'ដើរលើផ្លូវរាបស្មើ ខ្នងត្រង់ យោលដៃធម្មតា។ ចាប់ផ្ដើមយឺត ហើយបង្កើនល្បឿនបន្តិចៗ។',video:'walk-outdoor',
@@ -8962,7 +8951,7 @@ const ROUTINES = {
    {name:'Heavy Set Warm-up',seconds:60,dose:'១set × ៦–៨ដង',how:'ឡើងទម្ងន់មធ្យម ហើយពិនិត្យស្មា កដៃ និងជម្រៅមុនចាប់ផ្ដើម។',video:'floor-press'} ]
  },
  'warm-lower-a': {
-  kind:'កម្ដៅខ្លួន', focus:'៥–៦នាទី', title:'ត្រៀមជង្គង់ និងត្រគាក',
+  kind:'Warm-Up', focus:'៥–៦នាទី', title:'ត្រៀមជង្គង់ និងត្រគាក',
   safety:'ចលនាទាំងអស់ត្រូវគ្មានការឈឺចាក់។ ពេលយោលជើង កាន់ជញ្ជាំង ឬកៅអីឲ្យនឹង។',
   steps:[
    {name:'Knee Lifts',seconds:75,dose:'១នាទី ១៥វិនាទី',how:'ដើរនឹងកន្លែង លើកជង្គង់មធ្យម និងយោលដៃតាមធម្មជាតិ។',video:'knee-lifts'},
@@ -8975,7 +8964,7 @@ const ROUTINES = {
    {name:'RDL Test Set',seconds:60,dose:'១set × ៦–៨ដង',how:'បន្ថែមទម្ងន់បន្តិច ហើយឈប់បើខ្នងចាប់ផ្ដើមកោង។',video:'rdl'} ]
  },
  'warm-upper-b': {
-  kind:'កម្ដៅខ្លួន', focus:'៥នាទី', title:'ត្រៀមខ្នង និងដៃ',
+  kind:'Warm-Up', focus:'៥នាទី', title:'ត្រៀមខ្នង និងដៃ',
   safety:'កុំបង្វិល ឬកោងខ្នងដើម្បីទាញ។ Warm-up set ត្រូវស្រាល និងអាចគ្រប់គ្រងបានពេញចលនា។',
   steps:[
    {name:'Warm-up Walk',seconds:60,dose:'១នាទី',how:'ដើរលើផ្លូវរាបស្មើ ខ្នងត្រង់ យោលដៃធម្មតា។ ចាប់ផ្ដើមយឺត ហើយបង្កើនល្បឿនបន្តិចៗ។',video:'walk-outdoor',
@@ -8987,7 +8976,7 @@ const ROUTINES = {
    {name:'Moderate-Weight Test Set',seconds:60,dose:'១set × ៦–៨ដង',how:'បន្ថែមទម្ងន់បន្តិច ហើយពិនិត្យថាខ្នងមិនកោង និងដងមិនគ្រវី។',video:'bent-over-row'} ]
  },
  'warm-lower-b': {
-  kind:'កម្ដៅខ្លួន', focus:'៥–៦នាទី', title:'ត្រៀមភ្លៅក្រោយ និងគូទ',
+  kind:'Warm-Up', focus:'៥–៦នាទី', title:'ត្រៀមភ្លៅក្រោយ និងគូទ',
   safety:'កាន់កៅអីពេលធ្វើលើជើងម្ខាង។ បន្ថយជម្រៅបើខ្នងក្រោម ឬជង្គង់មិនស្រួល។',
   steps:[
    {name:'Knee Lifts',seconds:75,dose:'១នាទី ១៥វិនាទី',how:'ចាប់ផ្ដើមយឺត ហើយបង្កើនល្បឿនដល់ដង្ហើមកក់ក្ដៅ។',video:'knee-lifts'},
@@ -9336,42 +9325,6 @@ addEventListener('resize', () => {
 
 /* ═══ VIEW STATE ═══ */
 let view = 'plan', renderedView = null, renderedExercise = null, renderedMode = null, dayIdx = 0, exIdx = 0, cleanupView=()=>{};
-let exerciseDirection=0,outgoingExercise=null,outgoingExerciseTimer=0,exerciseSlideAnimations=[];
-function clearOutgoingExercise(){
- clearTimeout(outgoingExerciseTimer);
- for(const animation of exerciseSlideAnimations){animation.onfinish=null;animation.cancel();}
- exerciseSlideAnimations=[];
- outgoingExercise?.remove();outgoingExercise=null;
- document.getElementById('app')?.classList.remove('exercise-sliding');
-}
-// Next/previous: the old boxes slip away a little, the new ones follow the same way.
-// Everything runs on transform and opacity, so the new page's work cannot stutter it.
-function startExerciseSlide(){
- const app=document.getElementById('app'),outgoing=outgoingExercise,incoming=app?.firstElementChild;
- if(!incoming?.animate){clearOutgoingExercise();return;}
- const shift=(outgoing.classList.contains('exercise-exit-forward')?1:-1)*36;
- const run=(element,frames,options)=>{const animation=element.animate(frames,{fill:'both',...options});exerciseSlideAnimations.push(animation);};
- const demo=outgoing.querySelector('.lifting-demo');
- if(demo){demo.classList.add('exercise-motion-part');run(demo,[{opacity:1},{opacity:0}],{duration:340,easing:'ease-in-out'});}
- for(const selector of ['.muscle-art-frame','.weight-guide','.tracker']){
-  const previous=outgoing.querySelector(selector),next=incoming.querySelector(selector);
-  if(previous){previous.classList.add('exercise-motion-part');run(previous,[{opacity:1,transform:'translate3d(0,0,0)'},{opacity:0,transform:`translate3d(${-shift}px,0,0)`}],{duration:140,easing:'cubic-bezier(.4,0,1,1)'});}
-  if(next)run(next,[{opacity:0,transform:`translate3d(${shift}px,0,0)`},{opacity:1,transform:'translate3d(0,0,0)'}],{duration:300,delay:80,easing:'cubic-bezier(.2,.7,.2,1)'});
- }
- outgoingExerciseTimer=setTimeout(()=>{if(outgoingExercise===outgoing)clearOutgoingExercise();},420);
-}
-// Where the list appears to be, counting a move that is still running.
-function railPosition(list){
- const card=list?.firstElementChild;
- return card?list.scrollLeft-new DOMMatrix(getComputedStyle(card).transform).m41:null;
-}
-// The list is put at its new place at once and the cards glide there from the old one.
-function moveExerciseRail(list,from,to){
- list.scrollLeft=to;
- const distance=list.scrollLeft-from;
- if(Math.abs(distance)<1||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- for(const card of list.children)card.animate([{transform:`translate3d(${distance}px,0,0)`},{transform:'translate3d(0,0,0)'}],{duration:380,easing:'cubic-bezier(.2,.7,.2,1)'});
-}
 const routine = { id:'', step:0, left:0, running:false, returnView:'plan', timer:0 };
 const KHMER_DIGITS='០១២៣៤៥៦៧៨៩';
 const latinDigits=s=>String(s).replace(/[០-៩]/g,d=>String(KHMER_DIGITS.indexOf(d)));
@@ -9529,7 +9482,7 @@ function weekMuscleArt(art) {
  const card=MUSCLE_ART[art]||MUSCLE_ART['upper-a'];
  const mobile=MUSCLE_ART[art+'-mobile']||card;
  const backdrop=MUSCLE_ART[art+'-backdrop']||card;
- return '<span class="muscleart-frame"><img class="muscleart-backdrop" src="'+backdrop+'" alt="" aria-hidden="true"><img class="muscleart-card" src="'+mobile+'" alt="" aria-hidden="true"></span>';
+ return '<span class="muscleart-frame"><img class="muscleart-backdrop" src="'+backdrop+'" alt="" aria-hidden="true"><picture><source media="(max-width: 700px), (max-height: 500px) and (max-width: 950px)" srcset="'+mobile+'"><img class="muscleart-card" src="'+card+'" alt="" aria-hidden="true"></picture></span>';
 }
 
 // A hyphenated word such as Cool-down or One-Arm stays on one line.
@@ -9553,36 +9506,28 @@ function currentWeekDay() {
 }
 const TODAY_PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>';
 function planView() {
- const mapKinds = ['upper-a','lower-a','upper-b','lower-b'];
- const cards = [],today=currentWeekDay();
- const go=started=>'<span class="today-go">'+TODAY_PLAY+(started?'បន្តហាត់':'ចាប់ផ្ដើមហាត់')+'</span>';
- WEEK.forEach((w, i) => {
-  const big=i===today,week=' data-week="'+String(i+1).padStart(2,'0')+'"',num='<span class="dnum">ថ្ងៃ '+(i+1)+'</span>',mark=big?' today':'';
+ const mapKinds = ['upper-a','lower-a','upper-b','lower-b'],today=currentWeekDay();
+ const go=started=>'<span class="today-go">'+TODAY_PLAY+(started?'បន្តហាត់':'ចាប់ផ្ដើម')+'</span>';
+ const cards=WEEK.map((w,i)=>{
+  const lit=i===today,mark=lit?' today':'',week=' data-week="'+String(i+1).padStart(2,'0')+'"',num='<span class="dnum">ថ្ងៃ '+(i+1)+'</span>';
   if (w.routine) {
-   const stretch=w.routine==='stretch',art=stretch?'stretch':'cardio',done=store.routineFinished(w.routine);
-   const routineNames=compactSideNames((ROUTINES[w.routine]?.steps||[]).map(step=>step.name));
-   cards.push('<button class="week-card restday routine-day '+(stretch?'stretch-card':'cardio-card')+mark+(done?' has-done':'')+'"'+week+' data-routine="' + esc(w.routine) + '">' +
-    num+'<span class="restname">' + esc(w.name_km) + '</span><span class="note">' + focusWords(w.note) + '</span>' + weekExerciseList(routineNames) +
-    (big?'<span class="today-progress">'+routineNames.length+' លំហាត់</span>'+go(false):
-     '<span class="week-action"><span class="count">'+routineNames.length+' លំហាត់</span>'+(done?'<span class="done">ធ្វើរួច</span>':'')+'</span>')+weekMuscleArt(art)+'</button>');
-   return;
+   const stretch=w.routine==='stretch',done=store.routineFinished(w.routine);
+   const names=compactSideNames((ROUTINES[w.routine]?.steps||[]).map(step=>step.name));
+   return '<button class="week-card restday routine-day '+(stretch?'stretch-card':'cardio-card')+mark+'"'+week+' data-routine="'+esc(w.routine)+'">'+
+    num+'<span class="restname">'+esc(w.name_km)+'</span><span class="note">'+focusWords(w.note)+'</span>'+
+    (lit?go(false):'<span class="week-action">'+(done?'ធ្វើរួច':names.length+' លំហាត់')+'</span>')+weekExerciseList(names)+weekMuscleArt(stretch?'stretch':'cardio')+'</button>';
   }
-  if (w.rest) {
-   cards.push('<div class="week-card restday rest-card'+mark+'"'+week+'>'+num+'<span class="restname">' + esc(w.name_km || 'សម្រាក') + '</span>' +
-    '<span class="note">' + focusWords(w.note) + '</span>' +
-    weekExerciseList(['គេងឲ្យគ្រប់','ដើរស្រាលៗ','ផឹកទឹកឲ្យគ្រប់','សម្រាកពីការលើកទម្ងន់'])+weekMuscleArt('rest')+'</div>');
-   return;
-  }
-  const day = PLAN[w.day], p = {n:store.weekDone(day.id),t:tally(w.day).t};
-  const displayNames=compactSideNames(day.items.map(it=>exerciseDisplayName(exerciseFor(day,it))+sideName(it)));
-  cards.push('<button class="week-card day work'+mark+(p.n?' has-done':'')+'"'+week+' data-day="' + w.day + '"><span class="day-copy">' +
-   num+'<span class="dname">' + esc(day.name_km) + '</span><span class="dfocus">' + focusWords(day.focus_km) + '</span>' + weekExerciseList(displayNames) +
-   (big?'<span class="today-progress">បានធ្វើ '+p.n+'/'+p.t+' set<b><i style="width:'+Math.min(100,p.n/p.t*100).toFixed(1)+'%"></i></b></span>'+go(p.n>0):
-    '<span class="dmeta"><span class="count">' + displayNames.length + ' លំហាត់</span>' +
-    (p.n ? '<span class="done">បានធ្វើ ' + p.n + '/' + p.t + ' set</span>' : '') + '</span>')+'</span>' +
-   weekMuscleArt(mapKinds[w.day] || 'upper-a')+'</button>');
+  if (w.rest) return '<div class="week-card restday rest-card'+mark+'"'+week+'>'+num+'<span class="restname">'+esc(w.name_km||'សម្រាក')+'</span>'+
+    '<span class="note">'+esc(w.note)+'</span><span class="week-action">ស្ដារកម្លាំង</span>'+
+    weekExerciseList(['គេងឲ្យគ្រប់','ដើរស្រាលៗ','ផឹកទឹកឲ្យគ្រប់','សម្រាកពីការលើកទម្ងន់'])+weekMuscleArt('rest')+'</div>';
+  const day=PLAN[w.day],p={n:store.weekDone(day.id),t:tally(w.day).t};
+  const names=compactSideNames(day.items.map(it=>exerciseDisplayName(exerciseFor(day,it))+sideName(it)));
+  return '<button class="week-card day work'+mark+'"'+week+' data-day="'+w.day+'"><span class="day-copy">'+
+   num+'<span class="dname">'+esc(day.name_km)+'</span><span class="dfocus">'+focusWords(day.focus_km)+'</span>'+
+   (lit?(p.n?'<span class="today-count">បានធ្វើ '+p.n+'/'+p.t+' set</span>':'')+go(p.n>0):
+    '<span class="dmeta"><span'+(p.n?' class="count"':'')+'>'+names.length+' លំហាត់</span>'+(p.n?'<span class="done">បានធ្វើ '+p.n+'/'+p.t+' set</span>':'')+'</span>')+weekExerciseList(names)+'</span>'+
+   weekMuscleArt(mapKinds[w.day]||'upper-a')+(lit&&p.n?'<span class="today-bar"><i style="width:'+Math.min(100,p.n/p.t*100).toFixed(1)+'%"></i></span>':'')+'</button>';
  });
- cards.unshift(...cards.splice(today,1));
  return '<div class="plan week-plan" data-progress="'+planProgress()+'"><section class="week-head"><h2>កម្មវិធីប្រចាំសប្ដាហ៍</h2><div class="week-head-actions"><button class="next-week" id="nextweekbtn" aria-label="សប្ដាហ៍បន្ទាប់">សប្ដាហ៍បន្ទាប់</button></div></section>' +
   '<div class="week-grid">' + cards.join('') + '</div></div>';
 }
@@ -9749,7 +9694,7 @@ function sessionView() {
 
  const warmRoutine=ROUTINES[day.warmup],coolRoutine=ROUTINES.cooldown;
  const warmupEntry=warmRoutine?'<button class="routine-step lifting-step lifting-guide warmup-step" data-session-routine="warmup" aria-current="false">' +
-  '<span class="rsn">00</span><span><b>កម្ដៅខ្លួនមុនលើក</b></span>' +
+  '<span class="rsn">00</span><span><b>'+keepHyphens('Warm-Up')+'</b></span>' +
   '<span class="rtime">'+esc(warmRoutine.focus)+' →</span></button>':'';
  const exerciseEntries = day.items.map((it, i) => {
  const e = exerciseFor(day,it);
@@ -9826,7 +9771,7 @@ function sessionView() {
     (formVideo ? '<div class="tutorialwrap"><video id="tutorial" src="' + formVideo + '"'+(repeatedForm?' muted loop':'')+' playsinline preload="metadata"></video>' + formLesson + '</div>' : '') +
     '<div class="poslab b"><b>ចប់</b><span>end</span></div></div><h3 class="video-exercise-title" style="--title-len:' + (exerciseDisplayName(ex) + sideName(item)).length + '">' + esc(exerciseDisplayName(ex) + sideName(item)) + '</h3></div>' +
    '<div class="routine-copy lifting-copy' + (item.sides?' paired-copy':'') + '">' +
-    '<div class="exercise-intro">'+mobilePlay+'</div><div class="muscle-art-frame"><img class="exercise-muscle-art muscle-' + muscleVisual[1] + ' muscle-art-' + muscleVisual[0] + '" src="' + esc(MUSCLE_ART[muscleVisual[0]] || '') + '" alt="សាច់ដុំគោលដៅ: ' + esc(ex.target_km || '') + '"><span class="muscle-art-label">' + esc(ex.target_km || '') + '</span></div>' + weightGuide +
+    '<div class="exercise-intro">'+mobilePlay+'</div><div class="muscle-art-frame"><img decoding="sync" class="exercise-muscle-art muscle-' + muscleVisual[1] + ' muscle-art-' + muscleVisual[0] + '" src="' + esc(MUSCLE_ART[muscleVisual[0]] || '') + '" alt="សាច់ដុំគោលដៅ: ' + esc(ex.target_km || '') + '"><span class="muscle-art-label">' + esc(ex.target_km || '') + '</span></div>' + weightGuide +
     '<div class="tracker'+(item.sides?' paired-tracker':'')+'"><div class="thead"><span class="lab">កត់ត្រា</span><span class="prescribe">' + item.sets + ' × ' + esc(prescribedReps) + (item.sides?' /ម្ខាង':'') + '</span></div><div class="tracker-sets">' + rows +
     '</div></div></div>' +
    '<div class="routine-run lifting-run"><div class="controls">' + videoMode + '<div class="sp sp-before-equipment"></div>' + equipmentSwitch + '<div class="sp"></div><div class="navrow">' +
@@ -9955,12 +9900,20 @@ addEventListener('resize',placeSessionNavigation);
 // (hidden there) while #app is replaced, so the nodes and their handlers survive renders.
 function parkTopActions(){document.querySelector('.shell>header.top').append(document.querySelector('.top-actions'));}
 function placeTopActions(){document.querySelector('#app .week-head-actions')?.prepend(document.querySelector('.top-actions'));}
+// Fetch the day's muscle pictures and video stills early, so changing exercise is instant.
+const preloaded=new Set();
+function preloadDay(day) {
+ for(const item of day.items){
+  const visual=EXERCISE_MUSCLE_VISUAL[item.key]||EXERCISE_MUSCLE_VISUAL[item.ex],ex=exerciseFor(day,item);
+  for(const src of [visual&&MUSCLE_ART[visual[0]],ex.mov?.replace(/\.mp4$/,'.jpg')])if(src&&!preloaded.has(src)){
+   preloaded.add(src);const picture=new Image();picture.src=src;
+  }
+ }
+}
 function render() {
  const app = document.getElementById('app');
  const railScroll=renderedView===view&&view==='session'?app.firstElementChild?.querySelector('.lifting-list')?.scrollLeft:null;
- const railSeen=railScroll==null?null:railPosition(app.querySelector('.lifting-list'));
  const stepScroll=renderedView===view&&view==='routine'?app.querySelector('.step-list')?.scrollTop:null;
- clearOutgoingExercise();
  const viewChanged=view!==renderedView;
  if(viewChanged&&app.firstElementChild){
   edgeBackSnapshot={view:renderedView,panel:app.firstElementChild,scrollTop:Math.max(document.scrollingElement?.scrollTop||0,document.querySelector('.shell')?.scrollTop||0)};
@@ -9969,36 +9922,19 @@ function render() {
  const exerciseKey=view==='session'?`${dayIdx}:${exIdx}:${exerciseFor(PLAN[dayIdx],PLAN[dayIdx].items[exIdx]).id}`:null;
  const exerciseChanged=!viewChanged&&exerciseKey!==null&&renderedExercise!==null&&(exerciseKey!==renderedExercise||anim.mode!==renderedMode);
  const selectionChanged=exerciseChanged&&exerciseKey!==renderedExercise;
- const slideDirection=selectionChanged&&!matchMedia('(prefers-reduced-motion: reduce)').matches?exerciseDirection:0;
- exerciseDirection=0;
  renderedView=view;
  renderedExercise=exerciseKey;
  renderedMode=view==='session'?anim.mode:null;
  const mount=html=>{
-  const previous=slideDirection?app.firstElementChild:null;
-  const lastPicture=!viewChanged&&view==='routine'&&!matchMedia('(prefers-reduced-motion: reduce)').matches?app.querySelector('.guided-stage .filmed-frame'):null;
-  if(previous)previous.remove();
+  // The last picture stays up until the next video has painted, so nothing flashes between them.
+  const heldPicture=viewChanged?null:[...app.querySelectorAll('.lifting-demo .filmed-frame,.guided-demo .filmed-frame')].find(picture=>picture.getClientRects().length);
   parkTopActions();app.innerHTML=html;normalizeDigits(document.body);placeTopActions();
-  if(lastPicture?.animate){
-   lastPicture.style.zIndex=3;app.querySelector('.guided-stage')?.append(lastPicture);
-   lastPicture.animate([{opacity:1},{opacity:0}],{duration:360,delay:80,easing:'ease',fill:'both'});
-   setTimeout(()=>lastPicture.remove(),500);
+  const nextStage=heldPicture&&app.querySelector('.lifting-demo .stagehost,.guided-stage');
+  if(nextStage){
+   heldPicture.classList.add('held-picture');nextStage.append(heldPicture);
+   setTimeout(()=>heldPicture.remove(),1500);
   }
   if(viewChanged&&!edgeBackSkipEnter)app.firstElementChild?.classList.add('view-enter');
-  else if(exerciseChanged){
-   const incoming=app.firstElementChild;
-   incoming?.classList.add('exercise-enter');
-   if(previous&&incoming){
-    const forward=slideDirection>0;
-    incoming.classList.add(forward?'exercise-forward':'exercise-backward');
-    previous.classList.remove('view-enter','exercise-enter','exercise-forward','exercise-backward');
-    previous.classList.add('exercise-exit',forward?'exercise-exit-forward':'exercise-exit-backward');
-    previous.setAttribute('aria-hidden','true');previous.inert=true;
-    previous.querySelectorAll('video').forEach(video=>video.pause());
-    app.classList.add('exercise-sliding');app.append(previous);
-    outgoingExercise=previous;
-   }
-  }
   if(viewChanged){
    document.scrollingElement.scrollTop=0;
    document.querySelector('.shell').scrollTop=0;
@@ -10017,7 +9953,7 @@ function render() {
    if(!list.isConnected)return;
    list.scrollTop=stepScroll??0;
    const top=list.scrollTop+selected.getBoundingClientRect().top-list.getBoundingClientRect().top-(list.clientHeight-selected.clientHeight)/2;
-   list.scrollTo({top,behavior:stepScroll==null||matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+   list.scrollTop=top;
   });
   bindRoutine();return;
  }
@@ -10025,7 +9961,9 @@ function render() {
  anim.on = false;
  mount(planView());
  app.querySelectorAll('.day.work').forEach(b => {
- b.onclick = () => { dayIdx = +b.dataset.day; exIdx = b.classList.contains('today')?Math.max(0,PLAN[dayIdx].items.findIndex((_,i)=>{const p=itemProgress(dayIdx,i);return p.n<p.t;})):0; view = 'session'; anim.mode='mov';anim.playing=true;store.ensure(PLAN[dayIdx].id);render(); };
+ b.onclick = () => { dayIdx = +b.dataset.day; exIdx = b.classList.contains('today')?Math.max(0,PLAN[dayIdx].items.findIndex((_,i)=>{const p=itemProgress(dayIdx,i);return p.n<p.t;})):0; view = 'session'; anim.mode='mov';anim.playing=true;store.ensure(PLAN[dayIdx].id);
+  // A day not begun yet opens on its Warm-Up; one already under way goes straight on.
+  if(PLAN[dayIdx].warmup&&!store.weekDone(PLAN[dayIdx].id))openRoutine(PLAN[dayIdx].warmup,'session');else render(); };
  });
  app.querySelectorAll('[data-routine]').forEach(b=>b.onclick=()=>openRoutine(b.dataset.routine,'plan'));
  const advanceWeek=async()=>{
@@ -10037,9 +9975,9 @@ function render() {
  }
 
  store.ensure(PLAN[dayIdx].id);
+ preloadDay(PLAN[dayIdx]);
  mount(sessionView());
  placeSessionNavigation();
- if(outgoingExercise)startExerciseSlide();
  {
   const list=app.querySelector('.lifting-list'),selected=list?.querySelector('.lifting-step[aria-current="true"]');
   if(selected){
@@ -10048,8 +9986,7 @@ function render() {
    const left=list.scrollLeft+selected.getBoundingClientRect().left-list.getBoundingClientRect().left;
    // The last exercise shows as much of Cool-down as fits without being cut itself.
    const target=Math.max(0,Math.min(max,exIdx===PLAN[dayIdx].items.length-1?left-3:left-(list.clientWidth-selected.clientWidth)/2));
-   if(slideDirection&&railScroll!=null)moveExerciseRail(list,railSeen,target);
-   else if(selectionChanged||railScroll==null)list.scrollLeft=target;
+   if(selectionChanged||railScroll==null)list.scrollLeft=target;
   }
  }
  app.querySelectorAll('.lifting-step.partial').forEach(rail=>paintPartialProgress(rail,itemProgress(dayIdx,+rail.dataset.ex)));
@@ -10198,7 +10135,7 @@ function render() {
  paint();
 
  document.getElementById('backbtn').onclick = () => { view = 'plan'; render(); };
- const switchExercise=index=>{const next=Math.max(0,Math.min(day.items.length-1,index));exerciseDirection=Math.sign(next-exIdx);exIdx=next;anim.mode='mov';anim.playing=true;render();if(matchMedia('(max-width:700px), (max-height:500px) and (max-width:950px)').matches){document.querySelector('.shell').scrollTo(0,0);window.scrollTo(0,0);}};
+ const switchExercise=index=>{const next=Math.max(0,Math.min(day.items.length-1,index));exIdx=next;anim.mode='mov';anim.playing=true;render();if(matchMedia('(max-width:700px), (max-height:500px) and (max-width:950px)').matches){document.querySelector('.shell').scrollTo(0,0);window.scrollTo(0,0);}};
  app.querySelectorAll('[data-ex]').forEach(b => { b.onclick = () => switchExercise(+b.dataset.ex); });
  document.querySelectorAll('[data-equipment]').forEach(b => {
   b.onclick = () => {
@@ -10344,7 +10281,7 @@ function edgeBackPreview(){
  main.className='edge-back-preview-main';
  const saved=edgeBackSnapshot?.view===target&&(target!=='plan'||edgeBackSnapshot.panel.dataset.progress===planProgress())?edgeBackSnapshot:null;
  if(saved){
-  saved.panel.classList.remove('view-enter','exercise-enter');
+  saved.panel.classList.remove('view-enter');
   main.append(saved.panel);
  }else{
   main.innerHTML=target==='session'?sessionView():target==='history'?historyView():target==='equipment'?equipmentView():planView();
@@ -10604,7 +10541,11 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
       if (canvas.width !== width || canvas.height !== height) {
         canvas.width = width; canvas.height = height;
       }
-      if (demo) { drawBleed(source, sourceWidth, sourceHeight, width, height, density); return; }
+      if (demo) {
+        drawBleed(source, sourceWidth, sourceHeight, width, height, density);
+        demo.querySelectorAll('.held-picture').forEach(picture => { if (picture !== canvas) picture.remove(); });
+        return;
+      }
       const scale = Math.max(width / sourceWidth, height / sourceHeight);
       const cropWidth = width / scale / deadBugZoom;
       const cropHeight = height / scale / deadBugZoom;
