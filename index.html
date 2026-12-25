@@ -1155,7 +1155,7 @@ header.top{justify-content:flex-end}
 @media (max-width:700px), (max-height:500px) and (max-width:950px){
  /* Title and the three buttons share one row; the title takes what is left. */
  .week-plan .week-head{grid-template-columns:minmax(0,1fr) auto;gap:8px}
- .week-plan .week-head h2{font-size:clamp(14px,calc((100vw - 222px)/7.6),26px);white-space:nowrap}
+ .week-plan .week-head h2{font-size:clamp(14px,calc((100vw - 176px)/7.6),26px);white-space:nowrap}
  .week-plan .week-head-actions{justify-content:flex-end;gap:5px}
  .week-plan .week-head .top-actions{display:flex;width:auto;gap:5px}
  .week-plan .week-head .top-actions>.ghost{width:auto;white-space:nowrap}
@@ -1395,6 +1395,18 @@ header.top{justify-content:flex-end}
  .rep-field{min-height:0}
  .tick-btn{height:39px}
 }
+/* History, data and next week are square icon buttons; their names stay as tooltips. */
+:is(.shell,.edge-back-preview) :is(.top-actions>.ghost.ghost.ghost,.week-head-actions .next-week.next-week.next-week){flex:none;display:grid;place-items:center;width:48px;min-width:0;height:48px;min-height:0;padding:0;border-radius:14px}
+:is(.top-actions>.ghost,.next-week)>svg{display:block;width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:700px), (max-height:500px) and (max-width:950px){
+ :is(.shell,.edge-back-preview) :is(.top-actions>.ghost.ghost.ghost,.week-head-actions .next-week.next-week.next-week){width:42px;height:42px;border-radius:12px}
+ :is(.top-actions>.ghost,.next-week)>svg{width:23px;height:23px}
+ .week-plan .week-head-actions,.week-plan .week-head .top-actions{gap:7px}
+}
+@media (max-width:700px){
+ /* Together they are as wide as the card column below them. */
+ :is(.shell,.edge-back-preview) .week-head-actions :is(.top-actions>.ghost.ghost.ghost,.next-week.next-week.next-week){flex:1 1 0;width:auto}
+}
 /* Side column: the picture takes what the two boxes do not need, and the boxes share the
    rest evenly up to a height that still looks compact. */
 @media (min-width:1081px) and (min-height:501px){
@@ -1426,8 +1438,8 @@ header.top{justify-content:flex-end}
 <div class="shell">
  <header class="top">
  <div class="top-actions">
- <button class="ghost" id="historybtn">ប្រវត្តិហាត់</button>
- <button class="ghost" id="databtn" aria-haspopup="dialog">ទិន្នន័យ</button></div>
+ <button class="ghost" id="historybtn" aria-label="ប្រវត្តិហាត់" title="ប្រវត្តិហាត់"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 12.6A8.5 8.5 0 1 0 6.1 6"/><path d="M3.6 4.2v4.6h4.6"/><path d="M12 7.6V12l3.1 2"/></svg></button>
+ <button class="ghost" id="databtn" aria-haspopup="dialog" aria-label="ទិន្នន័យ" title="ទិន្នន័យ"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.8" rx="7.2" ry="2.8"/><path d="M4.8 5.8v12.4c0 1.55 3.2 2.8 7.2 2.8s7.2-1.25 7.2-2.8V5.8"/><path d="M4.8 12c0 1.55 3.2 2.8 7.2 2.8s7.2-1.25 7.2-2.8"/></svg></button></div>
  <input type="file" id="importfile" accept="application/json,.json" hidden>
  </header>
  <main id="app"></main>
@@ -9421,7 +9433,7 @@ function planView() {
    (p.n ? '<span class="done">បានធ្វើ ' + p.n + '/' + p.t + ' set</span>' : '') + '</span>'+weekExerciseList(displayNames)+'</span>' +
    weekMuscleArt(mapKinds[w.day] || 'upper-a')+'</button>');
  });
- return '<div class="plan week-plan"><section class="week-head"><h2>កម្មវិធីប្រចាំសប្ដាហ៍</h2><div class="week-head-actions"><button class="next-week" id="nextweekbtn" aria-label="សប្ដាហ៍បន្ទាប់">សប្ដាហ៍បន្ទាប់</button></div></section>' +
+ return '<div class="plan week-plan"><section class="week-head"><h2>កម្មវិធីប្រចាំសប្ដាហ៍</h2><div class="week-head-actions"><button class="next-week" id="nextweekbtn" aria-label="សប្ដាហ៍បន្ទាប់" title="សប្ដាហ៍បន្ទាប់"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="5" width="16.8" height="15.6" rx="2.8"/><path d="M8 3v3.8M16 3v3.8M3.6 9.8h16.8"/><path d="M8.6 15.2h6.6M12.7 12.7l2.6 2.5-2.6 2.5"/></svg></button></div></section>' +
   '<div class="week-grid">' + cards.join('') + '</div></div>';
 }
 
