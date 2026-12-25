@@ -569,7 +569,7 @@ button:not(:disabled):active,.week-card:active{transform:scale(.975)}
 .lifting-main{grid-template-columns:minmax(0,1fr) clamp(260px,20vw,340px);min-height:500px}
 .lifting-main::before{display:none}
 .lifting-demo{min-height:0;align-self:start}
-.lifting-demo .video-exercise-title{position:absolute;z-index:5;left:0;bottom:-3px;margin:0;color:#fff;font-size:min(calc(var(--demo-w,360px)*.08),calc(var(--demo-w,360px)*.95/var(--title-len,12)));font-weight:900;font-style:italic;line-height:1;letter-spacing:-.045em;white-space:nowrap;text-shadow:0 2px 10px rgba(0,0,0,.75),0 0 28px rgba(0,0,0,.55);pointer-events:none}
+:is(.lifting-demo,.guided-demo) .video-exercise-title{position:absolute;z-index:5;left:0;bottom:-3px;margin:0;color:#fff;font-size:min(calc(var(--demo-w,360px)*.08),calc(var(--demo-w,360px)*.95/var(--title-len,12)));font-weight:900;font-style:italic;line-height:1;letter-spacing:-.045em;white-space:nowrap;text-shadow:0 2px 10px rgba(0,0,0,.75),0 0 28px rgba(0,0,0,.55);pointer-events:none}
 .equipment-switch{display:flex;align-items:stretch;gap:0;overflow:hidden;border:1px solid var(--glass-edge);border-radius:12px;background:var(--glass-fill);box-shadow:var(--glass-shadow)}
 .equipment-switch button{min-height:38px;min-width:108px;padding:7px 14px;border:0;border-radius:11px;background:transparent;color:var(--ink-2);font-size:16px;font-weight:700;box-shadow:none}
 .equipment-switch button[aria-pressed="true"]{background:linear-gradient(155deg,#ff4c59,#c81426);color:#fff}
@@ -833,8 +833,7 @@ input[aria-invalid="true"]{outline:2px solid var(--carmine)}
  .week-card .week-list{display:none}
  .week-card.day .dname,.week-card.restday .restname{max-width:58%;font-size:22px;margin-top:11px}
  .week-card.day .dfocus,.week-card.restday .note{max-width:58%;font-size:16px;line-height:1.35;margin-top:6px}
- .week-card.day .dmeta,.week-card .week-action{width:56%;min-height:0;margin-top:auto;padding:0;border:0;border-radius:0;background:none;backdrop-filter:none;align-items:flex-start;font-size:17px;line-height:1.25;text-align:left}
- .week-card .week-action{justify-content:flex-start}
+ .week-card.day .dmeta,.week-card .week-action{width:46%;min-height:42px;margin-top:auto;padding:5px 10px;line-height:1.25}
  .week-card.day.work .muscleart-frame,.week-card.restday .muscleart-frame{right:0;top:0;bottom:0;width:100%;border:0;background:transparent}
  .week-card .muscleart-backdrop{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
  .week-card.day.work .muscleart-frame::after,.week-card.restday .muscleart-frame::after{background:linear-gradient(90deg,rgba(12,13,16,.9) 0%,rgba(12,13,16,.78) 43%,rgba(12,13,16,.04) 76%)}
@@ -842,7 +841,6 @@ input[aria-invalid="true"]{outline:2px solid var(--carmine)}
  .week-card .muscleart-card,.week-card.day.work:hover .muscleart-card,.week-card.restday:hover .muscleart-card{inset:10px 0 0 auto;width:55%;object-fit:contain;object-position:center bottom;transform:scale(1.12);transform-origin:right bottom;filter:none;mix-blend-mode:lighten;-webkit-mask-image:radial-gradient(ellipse 53% 64% at 51% 43%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 53% 64% at 51% 43%,#000 58%,transparent 100%)}
  .week-card.stretch-card .muscleart-card,.week-card.rest-card .muscleart-card{-webkit-mask-image:radial-gradient(ellipse 70% 74% at 55% 34%,#000 48%,transparent 89%);mask-image:radial-gradient(ellipse 70% 74% at 55% 34%,#000 48%,transparent 89%)}
  .week-card.rest-card .muscleart-card{left:69.2%;right:auto;width:auto;transform:translateX(-50%) scale(1.12);transform-origin:center bottom;-webkit-mask-image:radial-gradient(ellipse 53% 64% at 51% 43%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 53% 64% at 51% 43%,#000 58%,transparent 100%)}
- .week-card.routine-day .week-action,.week-card.rest-card .week-action{border:0;background:none;color:var(--card-accent)}
  .week-card.day.work::before,.week-card.restday::before{display:none}
  .week-card.day.work:hover,.week-card.routine-day:hover,.week-card.rest-card:hover{outline:none;box-shadow:var(--training-card-shadow);filter:none;border-color:#34363D}
  .routine-view{display:block;overflow:visible;min-height:0;padding:10px 0}
@@ -975,7 +973,6 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
 .routine-main,.plate,.homelead,.card,.tracker,.history-entry,.data-menu>div,.confirm-dialog{border:1px solid var(--glass-edge);border-radius:20px;background:var(--glass-fill);box-shadow:var(--glass-shadow)}
 .homelead{background:linear-gradient(146deg,rgba(78,102,137,.54),rgba(18,29,46,.78) 48%,rgba(10,16,26,.86));color:var(--ink)}
 .plate{background:var(--plate)}
-.routine-demo:not(.lifting-demo){border:2px solid var(--routine-accent-bright);border-left-width:5px;border-radius:15px;box-shadow:none}
 .muscle-art-frame,.exercise-muscle-art{border-color:var(--glass-edge);border-radius:14px}
 .muscle-art-frame{border-color:var(--carmine-bright);border-left:5px solid var(--carmine-bright);box-shadow:0 10px 28px rgba(0,0,0,.22)}
 .routine-step{border-color:var(--glass-edge);border-radius:14px;background:var(--glass-fill)}
@@ -1108,28 +1105,37 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
  .lifting-copy .tracker.paired-tracker .paired-set .pair-check .tick-btn{width:34px;height:34px;min-height:34px}
  .lifting-copy .tracker.paired-tracker .paired-set .pair-label{font-size:11px}
 }
-/* Desktop set tiles use the available sidebar space without stretching each
-   input into a sparse full-width row. Mobile keeps its existing row layout. */
+/* One design for phone and desktop: day label, panel frames and set badges.
+   The size blocks below only change measurements, never the look. */
+.lifting-toolbar .session-day-tag{display:inline-flex;align-items:baseline;min-height:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;color:var(--training-ink)}
+.session-day-main{display:inline-flex;align-items:baseline;gap:6px}
+.session-day-prefix{font-size:24px;font-weight:600;line-height:1.2;color:var(--training-muted)}
+.session-day-number{font-size:32px;font-weight:900;font-style:italic;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--carmine-bright)}
+.session-day-kind,.session-day-separator{display:none}
+.lifting-title h2{font-size:26px;font-weight:750;line-height:1.2}
+.lifting-session-kind{display:inline-flex;align-items:baseline;gap:9px;font-size:16px;font-weight:650;color:var(--carmine-bright);white-space:nowrap}
+.lifting-session-kind i{font-size:16px;font-weight:400;font-style:normal;color:var(--training-muted)}
+.lifting-focus{white-space:nowrap}
+.lifting-exercise-count{font-size:16px;font-weight:600;color:var(--training-muted);white-space:nowrap}
+.lifting-exercise-count strong{font-size:17px;font-weight:750;color:inherit}
+.lifting-copy .muscle-art-frame,.lifting-copy>.weight-guide,.lifting-copy .tracker{position:relative;isolation:isolate;overflow:hidden;border:1.5px solid var(--training-rule);border-radius:26px;box-shadow:none}
+.lifting-copy>.weight-guide{background:linear-gradient(150deg,rgba(255,48,56,.06),transparent 48%),#17212e}
+.lifting-copy .tracker{background:#17212e}
+.lifting-copy .tracker .thead{background:#1d2837;border-bottom-color:#364657}
+.lifting-copy .tracker .setrow .sn{grid-column:1/-1;grid-row:1;display:flex;align-items:center;justify-self:start;gap:7px;padding:2px 8px;border:1px solid rgba(255,73,91,.44);border-left:3px solid var(--carmine-bright);border-radius:8px;background:linear-gradient(115deg,rgba(255,49,66,.22),rgba(255,49,66,.08) 65%,rgba(23,33,48,.9) 66%);font-size:32px;font-weight:900;font-style:italic;line-height:1;letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:#f7f9fc}
+.lifting-copy .tracker .setrow .sn::before{content:"SET";font-size:18px;font-weight:750;font-style:normal;line-height:1;letter-spacing:.025em;color:#ff7180}
+.lifting-copy .tracker .setrow.done .sn,.lifting-copy .tracker .paired-set.complete .sn{border-color:rgba(114,242,178,.48);border-left-color:#72f2b2;background:linear-gradient(115deg,rgba(32,207,120,.24),rgba(32,207,120,.08) 65%,rgba(23,43,36,.9) 66%);color:#91f6c0}
+.lifting-copy .tracker .setrow.done .sn::before,.lifting-copy .tracker .paired-set.complete .sn::before{color:inherit}
+/* Desktop measurements. */
 @media (min-width:701px) and (min-height:501px), (min-width:951px){
  body[data-view="session"]>.shell{padding-bottom:8px}
  .routine-view.lifting-view{padding-bottom:0;gap:12px}
  .lifting-toolbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;min-height:50px}
  .lifting-toolbar #backbtn{grid-column:1;grid-row:1;align-self:center}
  .lifting-heading-row{grid-column:2;grid-row:1;display:flex;align-items:baseline;gap:12px;min-width:0;transform:translateY(-2px)}
- .lifting-toolbar .session-day-tag{display:inline-flex;align-items:baseline;min-height:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;color:var(--training-ink)}
- .session-day-main{display:inline-flex;align-items:baseline;gap:6px}
- .session-day-prefix{font-size:24px;font-weight:600;line-height:1.2;color:var(--training-muted)}
- .session-day-number{font-size:32px;font-weight:900;font-style:italic;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--carmine-bright)}
- .session-day-kind,.session-day-separator{display:none}
  .lifting-head-actions{grid-column:3;grid-row:1;align-self:center;margin-left:0}
  .lifting-title{display:flex;flex:1;order:initial;width:auto;flex-direction:row;flex-wrap:wrap;align-items:baseline;justify-content:flex-start;gap:6px 16px;margin-left:0}
- .lifting-title h2{font-size:26px;font-weight:750;line-height:1.2}
  .lifting-title p{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 9px;max-width:100%;font-size:17px;line-height:1.35;color:var(--training-muted);white-space:normal}
- .lifting-session-kind{display:inline-flex;align-items:baseline;gap:9px;font-size:16px;font-weight:650;color:var(--carmine-bright);white-space:nowrap}
- .lifting-session-kind i{font-size:16px;font-weight:400;font-style:normal;color:var(--training-muted)}
- .lifting-focus{white-space:nowrap}
- .lifting-exercise-count{font-size:16px;font-weight:600;color:var(--training-muted);white-space:nowrap}
- .lifting-exercise-count strong{font-size:17px;font-weight:750;color:inherit}
  .routine-layout.lifting-layout{display:grid;grid-template-columns:minmax(0,1fr)}
  .routine-main.lifting-main{display:grid;container-type:inline-size;width:100%;height:auto;align-self:start;justify-self:stretch;min-height:0;padding:0;border:0;background:transparent;box-shadow:none;overflow:visible;grid-template-columns:minmax(0,1fr) clamp(240px,25.6vw,448px);grid-template-rows:max-content max-content auto;gap:12px 18px}
  /* Same video presentation as the phone: full 16:9 frame, name at the bottom
@@ -1147,22 +1153,11 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
  .lifting-copy>.weight-guide:not(.bodyweight-guide) .weight-guide-actions button{min-height:54px;padding:10px 12px}
  /* Use the original tracker's quiet border on all three sidebar panels.
     Outer corners follow the nested corners plus the inset around controls. */
- .lifting-copy .muscle-art-frame,.lifting-copy>.weight-guide,.lifting-copy .tracker{position:relative;isolation:isolate;overflow:hidden;border:1.5px solid var(--training-rule);border-radius:26px;box-shadow:none}
- .lifting-copy>.weight-guide{background:linear-gradient(150deg,rgba(255,48,56,.06),transparent 48%),#17212e}
- .lifting-copy .tracker{background:#17212e}
- .lifting-copy .tracker .thead{background:#1d2837;border-bottom-color:#364657}
  .lifting-run{grid-column:1;grid-row:2;align-self:start;position:relative;margin:0;padding:0;container:run/inline-size}
  @container run (max-width:739px){.lifting-run .equipment-switch button[data-equipment]{min-width:56px;padding:0 6px}}
  @container run (min-width:740px){.lifting-run .equipment-label{display:inline}.lifting-run .equipment-switch button[data-equipment]{padding:0 16px}}
  .lifting-main>.lifting-list{grid-column:1/-1;grid-row:3;align-self:start;display:flex;flex-direction:row;flex-wrap:nowrap;justify-content:flex-start;gap:20px;min-width:0;min-height:0;overflow-x:auto;overflow-y:hidden;margin:0;padding:3px 0 8px;scroll-padding-inline:0;scroll-snap-type:none}
- .lifting-main>.lifting-list .routine-step{--step-number-accent:#8796aa;flex:1 0 auto;width:max-content;max-width:100%;min-width:0;min-height:64px;grid-template-columns:40px max-content;grid-template-rows:auto;align-content:center;justify-content:center;gap:3px 14px;padding:8px 18px;scroll-snap-align:start}
- .lifting-main>.lifting-list .routine-step[aria-current="true"]{--step-number-accent:var(--carmine-bright)}
- .lifting-main>.lifting-list .lifting-guide{--step-number-accent:var(--entry-accent)}
- .lifting-main>.lifting-list .routine-step.partial{--step-number-accent:var(--partial-accent)}
- .lifting-main>.lifting-list .routine-step.complete{--step-number-accent:var(--routine-green-bright)}
- .lifting-main>.lifting-list .routine-step .rsn{grid-column:1;grid-row:1;display:grid;place-items:center;width:40px;height:40px;border:0;border-left:3px solid var(--step-number-accent);border-radius:0;clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,7px 100%,0 calc(100% - 7px));background:linear-gradient(135deg,color-mix(in srgb,var(--step-number-accent) 30%,#182333),#182333 70%);color:#eaf0f8;font-size:22px;font-weight:900;font-style:italic;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
- .lifting-main>.lifting-list .routine-step[aria-current="true"]:not(.partial):not(.complete) .rsn{background:linear-gradient(135deg,#ff4c59,#c81426);color:#fff}
- .lifting-main>.lifting-list .lifting-guide .rsn{color:var(--step-number-accent)}
+ .lifting-main>.lifting-list .routine-step{flex:1 0 auto;width:max-content;max-width:100%;min-width:0;min-height:64px;grid-template-columns:40px max-content;grid-template-rows:auto;align-content:center;justify-content:center;gap:3px 14px;padding:8px 18px;scroll-snap-align:start}
  .lifting-main>.lifting-list .routine-step b{white-space:nowrap;font-size:20px;line-height:1.2}
  .lifting-main>.lifting-list .routine-step .rtime{display:none}
  .lifting-copy .tracker,.lifting-copy .tracker.paired-tracker{display:flex;flex-direction:column;flex:1 0 auto;min-height:300px;gap:0;padding:0;margin:0}
@@ -1171,10 +1166,6 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
  .lifting-copy .tracker .prescribe{font-size:17px;font-weight:650;white-space:nowrap}
  .lifting-copy .tracker-sets{display:grid;flex:1;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(116px,1fr);gap:12px;padding:12px;min-width:0}
  .lifting-copy .tracker .setrow{grid-template-columns:minmax(0,1fr) 48px;grid-template-rows:minmax(38px,1fr) 56px;gap:8px;min-width:0;min-height:116px;padding:10px 12px;border:1px solid var(--glass-edge);border-radius:14px;background:rgba(13,20,32,.5)}
- .lifting-copy .tracker .setrow .sn{grid-column:1/-1;grid-row:1;display:flex;align-items:center;justify-self:start;gap:7px;padding:2px 8px;border:1px solid rgba(255,73,91,.44);border-left:3px solid var(--carmine-bright);border-radius:8px;background:linear-gradient(115deg,rgba(255,49,66,.22),rgba(255,49,66,.08) 65%,rgba(23,33,48,.9) 66%);font-size:32px;font-weight:900;font-style:italic;line-height:1;letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:#f7f9fc}
- .lifting-copy .tracker .setrow .sn::before{content:"SET";font-size:18px;font-weight:750;font-style:normal;line-height:1;letter-spacing:.025em;color:#ff7180}
- .lifting-copy .tracker .setrow.done .sn,.lifting-copy .tracker .paired-set.complete .sn{border-color:rgba(114,242,178,.48);border-left-color:#72f2b2;background:linear-gradient(115deg,rgba(32,207,120,.24),rgba(32,207,120,.08) 65%,rgba(23,43,36,.9) 66%);color:#91f6c0}
- .lifting-copy .tracker .setrow.done .sn::before,.lifting-copy .tracker .paired-set.complete .sn::before{color:inherit}
  .lifting-copy .tracker .setrow .rep-field{grid-column:1;grid-row:2;min-width:0;width:100%;height:56px;background:rgba(25,35,49,.82)}
  .lifting-copy .tracker .setrow .rep-field input{height:100%;min-height:0;padding-inline:6px;font-size:30px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums}
  .lifting-copy .tracker .setrow .rep-field span{padding-right:9px;font-size:13px}
@@ -1240,20 +1231,161 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
 /* Full-bleed exercise video. The whole 16:9 picture runs to the window edge, goes
    up behind the header and melts into the page. Its fades are painted into the
    canvas (see drawCover); --bleed-top, --demo-w come from fitBleed. */
-.lifting-view{position:relative;--edge:20px;--bleed-right:40px;margin-inline:calc(-1*var(--edge));padding-inline:var(--edge)}
+.lifting-view,.guided-view{position:relative;--edge:20px;--bleed-right:40px;margin-inline:calc(-1*var(--edge));padding-inline:var(--edge)}
 .shell{overflow-x:clip}
 #app.exercise-sliding{overflow:visible}
-.lifting-demo{overflow:visible;background:transparent}
-.lifting-demo::after{content:none}
+.lifting-demo,.guided-demo{overflow:visible;background:transparent}
+.lifting-demo::after,.guided-demo::after{content:none}
 .exercise-exit .video-exercise-title{display:none}
-.lifting-demo .stagehost{inset:auto;left:calc(-1*var(--edge));bottom:0;width:calc(100% + var(--edge) + var(--bleed-right));height:calc(100% + var(--bleed-top,60px))}
-.lifting-demo .filmed-frame{-webkit-mask-image:none;mask-image:none}
+.lifting-demo .stagehost,.guided-demo .guided-stage{position:absolute;inset:auto;left:calc(-1*var(--edge));bottom:0;width:calc(100% + var(--edge) + var(--bleed-right));height:calc(100% + var(--bleed-top,60px))}
+.lifting-demo .filmed-frame,.guided-demo .filmed-frame{-webkit-mask-image:none;mask-image:none}
 .lifting-demo :is(.movwrap,.tutorialwrap){background:transparent;border:0;border-radius:0}
 .lifting-demo .form-lesson{top:calc(var(--bleed-top,60px) + 8px);right:calc(var(--bleed-right) + 10px)}
-.lifting-head,.lifting-copy,.lifting-run,.lifting-main>.lifting-list{position:relative;z-index:3}
+.routine-head,.lifting-copy,.guided-side,.guided-side>*,.guided-run,.lifting-run,.lifting-main>.lifting-list{position:relative;z-index:3}
 @media (max-width:700px), (max-height:500px) and (max-width:950px){
- .lifting-view{--edge:12px;--bleed-right:12px;padding-inline:var(--edge)}
- .lifting-demo .video-exercise-title{font-size:min(calc(var(--demo-w,360px)*.098),calc(var(--demo-w,360px)*1.25/var(--title-len,12)))}
+ .lifting-view,.guided-view{--edge:12px;--bleed-right:12px;padding-inline:var(--edge)}
+ :is(.lifting-demo,.guided-demo) .video-exercise-title{font-size:min(calc(var(--demo-w,360px)*.098),calc(var(--demo-w,360px)*1.25/var(--title-len,12)))}
+}
+/* Step numbers: the same cut-corner plate on every page and screen size. */
+.routine-view .routine-list .routine-step{--step-number-accent:#8796aa;--plate:40px;--cut:7px}
+.routine-view .routine-list .routine-step[aria-current="true"]{--step-number-accent:var(--routine-accent-bright)}
+.routine-view .routine-list .routine-step.lifting-guide{--step-number-accent:var(--entry-accent)}
+.routine-view .routine-list .routine-step.partial{--step-number-accent:var(--partial-accent)}
+.routine-view .routine-list .routine-step.complete{--step-number-accent:var(--routine-green-bright)}
+.routine-view .routine-list .routine-step .rsn{display:grid;place-items:center;width:var(--plate);height:var(--plate);border:0;border-left:3px solid var(--step-number-accent);border-radius:0;clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)));background:linear-gradient(135deg,color-mix(in srgb,var(--step-number-accent) 30%,#182333),#182333 70%);color:#eaf0f8;font-size:calc(var(--plate)*.55);font-weight:900;font-style:italic;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.routine-view .routine-list .routine-step[aria-current="true"]:not(.partial):not(.complete) .rsn{background:linear-gradient(135deg,color-mix(in srgb,var(--routine-accent-bright) 88%,#fff),var(--routine-accent-bright));color:var(--routine-accent-ink)}
+.lifting-view .routine-list .routine-step[aria-current="true"]:not(.partial):not(.complete) .rsn{background:linear-gradient(135deg,#ff4c59,#c81426);color:#fff}
+.routine-view .routine-list .routine-step.lifting-guide .rsn{color:var(--step-number-accent)}
+.guided-view .routine-list .routine-step{grid-template-columns:var(--plate) minmax(0,1fr) auto}
+@media (max-width:700px), (max-height:500px) and (max-width:950px){
+ .routine-view .routine-list .routine-step{--plate:32px;--cut:6px;grid-template-columns:var(--plate) minmax(0,1fr);column-gap:9px}
+}
+@media (min-width:701px) and (min-height:501px), (min-width:951px){
+ .lifting-main>.lifting-list .routine-step .rsn{grid-column:1;grid-row:1}
+}
+/* Guided pages (warm-up, stretching, cardio, cool-down) use the same video. */
+.guided-demo .video-exercise-title{max-width:none;font-size:clamp(var(--demo-w,360px)*.034,var(--demo-w,360px)*.74/var(--title-len,12),var(--demo-w,360px)*.08)}
+.video-exercise-title .title-side{display:block;margin-top:.12em;font-size:max(.5em,15px);font-weight:750;font-style:normal;letter-spacing:-.01em;line-height:1.15;color:var(--routine-accent-bright)}
+.routine-main.guided-main{min-height:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible;-webkit-backdrop-filter:none;backdrop-filter:none}
+.guided-view .routine-head h2{font-weight:750}
+.guided-view .routine-head p{color:#c4c8ce;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.guided-view #routineback{white-space:nowrap}
+.guided-side .routine-copy{padding:14px;border:1.5px solid var(--training-rule);border-radius:20px;background:#17212e}
+.guided-side .routine-dose{margin:0}
+.guided-side .routine-instruction{margin:0}
+.guided-side .place-switch{margin:0}
+.guided-run{padding:0}
+@media (max-width:700px), (max-height:500px) and (max-width:950px){
+ .routine-main.guided-main{gap:14px}
+ .guided-demo .video-exercise-title{font-size:clamp(var(--demo-w,360px)*.054,var(--demo-w,360px)*.95/var(--title-len,12),var(--demo-w,360px)*.098)}
+ .guided-side{display:contents}
+ .guided-run{order:1;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px 12px}
+ .guided-run .routine-progress{margin:0}
+ .guided-run .routine-actions{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:8px}
+ .guided-run .routine-actions button,.guided-run .routine-actions .routine-play,.guided-run .routine-actions #routineprev,.guided-run .routine-actions #routinenext{order:0;grid-column:auto;grid-row:1;width:100%;min-width:0;min-height:44px;padding-inline:6px;white-space:nowrap}
+ .guided-side .routine-list{order:2;margin:0}
+ .guided-side .routine-copy{order:3;gap:10px}
+}
+@media (min-width:701px) and (min-height:501px), (min-width:951px){
+ .routine-view.guided-view{padding-bottom:0;gap:12px}
+ .guided-view .routine-head{min-height:50px}
+ .guided-view .routine-layout{display:block}
+ .routine-main.guided-main{display:grid;grid-template-columns:minmax(0,1fr) clamp(250px,32vw,340px);grid-template-rows:max-content max-content auto;gap:14px 18px}
+ .guided-demo{grid-column:1;grid-row:1;align-self:start}
+ .guided-run{grid-column:1;grid-row:2;align-self:start}
+ .guided-side{display:contents}
+ .guided-side .routine-copy{grid-column:2;grid-row:1/3;align-self:start;gap:14px;padding:18px;border-radius:26px}
+ .guided-side .routine-list{grid-column:1/-1;grid-row:3;overflow:visible}
+}
+@media (min-width:701px) and (max-width:1080px) and (min-height:501px), (min-width:951px) and (max-width:1080px){
+ .guided-view .routine-head p{white-space:normal;line-height:1.35}
+ .guided-run{grid-template-columns:auto minmax(0,1fr);gap:10px 12px}
+ .guided-run .routine-actions{grid-column:2;grid-row:1;justify-content:flex-end;flex-wrap:nowrap;gap:8px}
+ .guided-run .routine-actions button{min-width:0;padding-inline:12px;white-space:nowrap}
+ .guided-run .routine-progress{grid-column:1/-1;grid-row:2}
+}
+@media (min-width:1081px) and (min-height:501px){
+ .guided-view .routine-layout{--side:clamp(300px,25.6vw,448px);--below-demo:88px;container-type:size;min-height:0}
+ .routine-main.guided-main{grid-template-columns:min(100cqw - var(--side) - 18px,(100cqh - var(--below-demo))*16/9) minmax(0,1fr);grid-template-rows:max-content max-content;align-content:start}
+ .guided-side{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3;height:100cqh;min-height:0}
+ .guided-side .routine-copy{flex:none;align-self:stretch}
+ .guided-side .routine-list{flex:1 1 0;min-height:0;overflow:auto}
+}
+/* Phone measurements for the shared design. */
+.lifting-copy .weight-guide.bodyweight-guide .weight-guide-head{justify-content:center;gap:4px 10px}
+.lifting-copy .weight-guide.bodyweight-guide .weight-amount{margin-left:0}
+.lifting-view .routine-list.lifting-list .routine-step .rtime{display:none}
+@media (max-width:700px), (max-height:500px) and (max-width:950px){
+ .lifting-toolbar{gap:8px 6px}
+ .lifting-heading-row{grid-column:1/-1;grid-row:2;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 9px;min-width:0}
+ .lifting-toolbar .session-day-tag{order:0}
+ .session-day-main{gap:5px}
+ .session-day-prefix{font-size:20px}
+ .session-day-number{font-size:27px}
+ .lifting-title{display:contents}
+ .lifting-title h2{order:1;margin:0;font-size:22px}
+ .lifting-title p{order:2;flex:1 0 100%;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;margin:0;font-size:13.5px;line-height:1.35;color:#c4c8ce;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+ .lifting-session-kind,.lifting-session-kind i,.lifting-exercise-count,.lifting-exercise-count strong{font-size:13.5px}
+ .lifting-session-kind{gap:6px}
+ .lifting-view .navrow .primary{background:linear-gradient(160deg,#ff5964 0%,#df202f 48%,#b20c20 100%);border-color:rgba(255,174,181,.56)}
+ .lifting-view .routine-list.lifting-list .routine-step{grid-template-columns:var(--plate) max-content;grid-template-rows:auto;min-height:52px;padding:7px 14px 7px 10px}
+ .lifting-view .routine-list.lifting-list .routine-step .rsn{grid-row:1}
+ .lifting-view .routine-list.lifting-list .routine-step b{font-size:15px;line-height:1.3}
+ .lifting-copy .muscle-art-frame,.lifting-copy>.weight-guide,.lifting-copy .tracker{border-radius:20px}
+ .lifting-copy .muscle-art-frame{align-self:stretch;aspect-ratio:auto;min-height:100px}
+ .lifting-copy .weight-guide.bodyweight-guide .weight-guide-head{justify-items:center;text-align:center}
+ .lifting-run{display:none}
+ .lifting-copy .exercise-intro #side{display:flex;flex:none;width:auto;height:34px;margin:0;gap:0;border:1px solid var(--glass-edge);border-radius:11px;overflow:hidden;background:var(--glass-fill);box-shadow:var(--glass-shadow)}
+ .lifting-copy .exercise-intro #side button{min-width:38px;height:32px;min-height:32px;padding:4px 6px;border:0;border-radius:10px;background:transparent;color:var(--ink-2);font-size:12px;font-weight:650;line-height:1.2;box-shadow:none}
+ .lifting-copy .exercise-intro #side button[aria-pressed="true"]{background:linear-gradient(155deg,#ff4c59,#c81426);color:#fff}
+ .lifting-copy .muscle-art-label{left:12px;bottom:9px;max-width:calc(100% - 24px)}
+ .lifting-copy>.weight-guide:not(.bodyweight-guide){grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:6px;padding:8px}
+ .lifting-copy>.weight-guide:not(.bodyweight-guide) .weight-guide-head{grid-column:1;grid-row:1;display:flex;flex-wrap:nowrap;align-items:baseline;align-self:center;justify-content:center;gap:5px}
+ .lifting-copy>.weight-guide:not(.bodyweight-guide) .weight-amount{gap:3px}
+ .lifting-copy>.weight-guide:not(.bodyweight-guide) .weight-guide-label{font-size:clamp(15px,9.5cqw,20px)}
+ .lifting-copy>.weight-guide:not(.bodyweight-guide) .weight-unit{font-size:clamp(13px,8cqw,20px)}
+ .lifting-copy>.weight-guide:not(.bodyweight-guide) .weight-number{font-size:clamp(30px,20cqw,40px);font-weight:900;font-style:italic;letter-spacing:-.045em;line-height:1}
+ .lifting-copy>.weight-guide:not(.bodyweight-guide) .weight-number:is([data-digits="3"],[data-digits="4"],[data-digits="5"]){font-size:clamp(20px,14cqw,34px)}
+ .lifting-copy>.weight-guide:not(.bodyweight-guide) .weight-guide-actions{grid-column:1;grid-row:2;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;height:auto;gap:6px}
+ .lifting-copy>.weight-guide:not(.bodyweight-guide) .weight-guide-actions button{order:0;height:44px;min-height:44px;padding:0 3px;font-size:clamp(12px,7.4cqw,18px)}
+ .lifting-copy .tracker,.lifting-copy .tracker.paired-tracker{display:flex;flex-direction:column;gap:0;padding:0}
+ .lifting-copy .tracker .thead,.lifting-copy .tracker.paired-tracker .thead{margin:0;padding:10px 14px}
+ .lifting-copy .tracker-sets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px}
+ .lifting-copy .tracker .setrow{grid-template-columns:minmax(0,1fr) 44px;grid-template-rows:auto 46px;gap:7px;padding:8px;border-radius:14px;background:rgba(13,20,32,.5)}
+ .lifting-copy .tracker .setrow .sn{grid-column:1/-1;grid-row:1;gap:6px;padding:2px 8px;font-size:23px}
+ .lifting-copy .tracker .setrow .sn::before{font-size:14px}
+ .lifting-copy .tracker .setrow .rep-field{grid-column:1;grid-row:2;height:46px;background:rgba(25,35,49,.82)}
+ .lifting-copy .tracker .setrow .rep-field input{padding-inline:6px;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+ .lifting-copy .tracker .setrow:not(.paired-set) .tick-btn{grid-column:2;grid-row:2;justify-self:end;width:44px;height:44px;min-height:44px}
+ .lifting-copy .tracker .setrow .equipment-record{grid-row:3}
+ .lifting-copy .tracker.paired-tracker .paired-set{grid-template-columns:minmax(0,1fr) 78px;grid-template-rows:auto 52px;align-items:center;gap:7px 6px;padding:8px}
+ .lifting-copy .tracker.paired-tracker .paired-set .sn{grid-column:1/-1;grid-row:1}
+ .lifting-copy .tracker.paired-tracker .paired-set .rep-field{grid-column:1;grid-row:2}
+ .lifting-copy .tracker.paired-tracker .paired-set .rep-field input{padding-inline:3px;font-size:21px}
+ .lifting-copy .tracker.paired-tracker .paired-set[data-mixed="true"] .rep-field input{font-size:15px}
+ .lifting-copy .tracker.paired-tracker .paired-set .rep-field span{padding-right:5px;font-size:11px}
+ .lifting-copy .tracker.paired-tracker .paired-set .pair-checks{grid-column:2;grid-row:2;grid-template-columns:repeat(2,36px);gap:6px}
+ .lifting-copy .tracker.paired-tracker .paired-set .pair-check .tick-btn{width:36px;height:36px;min-height:36px}
+ .lifting-copy .tracker .setrow:last-child:nth-child(odd){grid-column:1/-1;grid-template-columns:auto minmax(0,1fr) 44px;grid-template-rows:46px;align-items:center}
+ .lifting-copy .tracker.paired-tracker .paired-set:last-child:nth-child(odd){grid-template-columns:auto minmax(0,1fr) 78px;grid-template-rows:52px}
+ .lifting-copy .tracker .setrow:last-child:nth-child(odd) .sn{grid-column:1;grid-row:1}
+ .lifting-copy .tracker .setrow:last-child:nth-child(odd) .rep-field{grid-column:2;grid-row:1}
+ .lifting-copy .tracker .setrow:last-child:nth-child(odd) .tick-btn,.lifting-copy .tracker.paired-tracker .paired-set:last-child:nth-child(odd) .pair-checks{grid-column:3;grid-row:1}
+ .lifting-copy .tracker.paired-tracker .paired-set:last-child:nth-child(odd) .pair-check .tick-btn{grid-column:auto;grid-row:auto}
+}
+/* Mid-size windows: the panel takes its full height instead of hiding the log. */
+@media (min-width:701px) and (max-width:1080px) and (min-height:501px), (min-width:951px) and (max-width:1080px){
+ .lifting-copy,.lifting-copy.paired-copy{container-type:inline-size;grid-row:1/4;align-self:start}
+ .routine-main.lifting-main{grid-template-rows:max-content max-content 1fr}
+ .lifting-main>.lifting-list{grid-column:1}
+ .lifting-copy>.weight-guide:not(.bodyweight-guide) .weight-guide-actions button{padding-inline:4px;font-size:15px;white-space:nowrap}
+}
+@media (max-width:359px){
+ .lifting-copy .tracker.paired-tracker .tracker-sets{grid-template-columns:minmax(0,1fr)}
+ .lifting-copy .tracker.paired-tracker .paired-set{grid-template-columns:auto minmax(0,1fr) 78px;grid-template-rows:52px}
+ .lifting-copy .tracker.paired-tracker .paired-set .sn{grid-column:1;grid-row:1}
+ .lifting-copy .tracker.paired-tracker .paired-set .rep-field{grid-column:2;grid-row:1}
+ .lifting-copy .tracker.paired-tracker .paired-set .pair-checks{grid-column:3;grid-row:1}
 }
 /* End Liquid Glass */
 /* Week page: no app header; history and data sit beside «សប្ដាហ៍បន្ទាប់». Other pages that
@@ -9303,18 +9435,20 @@ function routineView() {
  const flip=!!step.flip&&!leftVideo;
  const placeSwitch=step.treadmill?'<div class="equipment-switch place-switch" role="group" aria-label="Outdoor ឬ ម៉ាស៊ីនរត់">'+
   [['outdoor','Outdoor'],['treadmill','ម៉ាស៊ីន']].map(([id,label])=>'<button type="button" data-cardio-place="'+id+'" aria-pressed="'+(cardioPlace===id)+'">'+label+'</button>').join('')+'</div>':'';
- return '<section class="routine-view routine-'+esc(routine.id)+themeClass+'"><header class="routine-head"><button class="ghost" id="routineback">'+backLabel+'</button>' +
+ const [stepName,stepSide]=step.name.split(' · ');
+ return '<section class="routine-view guided-view routine-'+esc(routine.id)+themeClass+'"><header class="routine-head"><button class="ghost" id="routineback">'+backLabel+'</button>' +
   '<span class="lab">'+esc(data.kind)+'</span><div class="routine-head-copy"><h2>'+esc(data.title)+'</h2><p>'+esc(data.subtitle)+'</p></div></header>' +
- '<div class="routine-layout"><article class="routine-main"><div class="routine-demo"><video class="routine-video" data-flip="'+(flip?'true':'false')+'" src="'+esc(video)+'" autoplay muted loop playsinline preload="auto"></video></div>' +
-  '<div class="routine-copy"><span class="routine-kicker">ជំហាន '+(routine.step+1)+' / '+data.steps.length+'</span>' +
-  placeSwitch+'<h3>'+esc(step.name)+'</h3><p class="routine-instruction">'+esc(step.how)+'</p><div class="routine-dose">'+esc(step.dose)+'</div></div>' +
-  '<div class="routine-run">' +
+ '<div class="routine-layout"><article class="routine-main guided-main"><div class="routine-demo guided-demo"><div class="guided-stage"><video class="routine-video" data-flip="'+(flip?'true':'false')+'" src="'+esc(video)+'" autoplay muted loop playsinline preload="auto"></video></div>' +
+  '<h3 class="video-exercise-title" style="--title-len:'+Math.max(9,stepName.length)+'">'+esc(stepName)+(stepSide?'<span class="title-side">'+esc(stepSide)+'</span>':'')+'</h3></div>' +
+  '<div class="guided-side"><div class="routine-copy"><span class="routine-kicker">ជំហាន '+(routine.step+1)+' / '+data.steps.length+'</span>' +
+  placeSwitch+'<p class="routine-instruction">'+esc(step.how)+'</p><div class="routine-dose">'+esc(step.dose)+'</div></div>' +
+  '<div class="routine-list">'+list+'</div></div>' +
+  '<div class="routine-run guided-run">' +
   '<div class="routine-clock" id="routineclock">'+(routine.left?routineTime(routine.left):'រួចរាល់')+'</div>' +
   '<div class="routine-progress"><i id="routinebar" style="width:'+progress.toFixed(1)+'%"></i></div>' +
   '<div class="routine-actions"><button id="routineprev"'+(routine.step===0?' disabled':'')+'>← មុន</button>' +
   '<button class="routine-play" id="routineplay" aria-pressed="'+routine.running+'">'+(routine.running?'❙❙ ផ្អាក':'▶ ចាប់ផ្ដើម')+'</button>' +
-  '<button id="routinenext">'+(routine.step===data.steps.length-1?'បញ្ចប់':'បន្ទាប់ →')+'</button></div></div></article>' +
-  '<div class="routine-list">'+list+'</div></div></section>';
+  '<button id="routinenext">'+(routine.step===data.steps.length-1?'បញ្ចប់':'បន្ទាប់ →')+'</button></div></div></article></div></section>';
 }
 function bindRoutine() {
  const boundId=routine.id,boundStep=routine.step;
@@ -9566,23 +9700,20 @@ function placeSessionNavigation(){
  const controls=session?.querySelector('.lifting-run .controls'),layout=session?.querySelector('.lifting-layout');
  const nav=session?.querySelector('.navrow'),list=session?.querySelector('.lifting-list');
  const intro=copy?.querySelector('.exercise-intro'),mode=session?.querySelector('#videomode');
- const equipment=session?.querySelector('.equipment-switch');
+ const equipment=session?.querySelector('.equipment-switch'),side=session?.querySelector('#side');
  if(!copy||!art||!controls||!layout||!nav||!list)return;
- const weightActions=copy.querySelector('.weight-guide-actions');
- if(weightActions){
-  const lastButton=weightActions.querySelector(compactLiftingMedia.matches?'#heavyweightbtn':'#lightweightbtn');
-  if(lastButton)weightActions.append(lastButton);
- }
  if(compactLiftingMedia.matches){
   if(intro){
    if(mode)intro.insertBefore(mode,intro.querySelector('.mobile-playbtn'));
    intro.classList.toggle('has-equipment',!!equipment);
+   if(side)intro.append(side);
    if(equipment)intro.append(equipment);
    intro.append(nav);
   }
   copy.insertBefore(list,art);
  }else{
   if(mode)controls.prepend(mode);
+  if(side)controls.insertBefore(side,controls.querySelector('.sp-before-equipment'));
   if(equipment)controls.insertBefore(equipment,controls.querySelector('.sp:not(.sp-before-equipment)'));
   controls.append(nav);
   controls.closest('.lifting-main').append(list);
@@ -9614,8 +9745,14 @@ function render() {
  renderedMode=view==='session'?anim.mode:null;
  const mount=html=>{
   const previous=slideDirection?app.firstElementChild:null;
+  const lastPicture=!viewChanged&&view==='routine'&&!matchMedia('(prefers-reduced-motion: reduce)').matches?app.querySelector('.guided-stage .filmed-frame'):null;
   if(previous)previous.remove();
   parkTopActions();app.innerHTML=html;normalizeDigits(document.body);placeTopActions();
+  if(lastPicture?.animate){
+   lastPicture.style.zIndex=3;app.querySelector('.guided-stage')?.append(lastPicture);
+   lastPicture.animate([{opacity:1},{opacity:0}],{duration:360,delay:80,easing:'ease',fill:'both'});
+   setTimeout(()=>lastPicture.remove(),500);
+  }
   if(viewChanged&&!edgeBackSkipEnter)app.firstElementChild?.classList.add('view-enter');
   else if(exerciseChanged){
    const incoming=app.firstElementChild;
@@ -10186,7 +10323,7 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
     host.style.overflow = 'hidden';
     host.appendChild(canvas);
     const context = canvas.getContext('2d');
-    const demo = host.closest('.lifting-demo');
+    const demo = host.closest('.lifting-demo,.guided-demo');
     // Workout video: the full 16:9 picture sits at the bottom of the box, so no
     // head or foot is ever cropped. The strip behind the header continues the
     // room as a mirror image, then everything fades towards the page.
@@ -10199,6 +10336,9 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
       const cropX = deadBugZoom > 1 ? at(sourceWidth, cropWidth, .4, .5) : (sourceWidth - cropWidth) / 2;
       const cropY = deadBugZoom > 1 ? at(sourceHeight, cropHeight, video.id === 'mov' ? .77 : .75, video.id === 'mov' ? .62 : .5) : (sourceHeight - cropHeight) / 2;
       context.clearRect(0, 0, width, height);
+      context.save();
+      // Steps without their own left-side clip show the right-side one mirrored.
+      if (video.dataset.flip === 'true') { context.translate(width, 0); context.scale(-1, 1); }
       if (top > 0) {
         // Only the bare wall at the very top is used, stretched when the header is
         // tall, so raised hands and weights never show up twice.
@@ -10210,6 +10350,7 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
         context.restore();
       }
       context.drawImage(source, cropX, cropY, cropWidth, cropHeight, 0, top, width, pictureHeight);
+      context.restore();
       const erase = (x0, y0, x1, y1, stops) => {
         const fade = context.createLinearGradient(x0, y0, x1, y1);
         for (const [offset, amount] of stops) fade.addColorStop(offset, `rgba(0,0,0,${amount})`);
@@ -10220,7 +10361,7 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
       context.globalCompositeOperation = 'destination-out';
       const header = Math.max(1, height - demo.clientHeight * density);
       const clear = Math.min(height, header + pictureHeight * .16);
-      erase(0, 0, 0, clear, [[0, .9], [header * .8 / clear, .72], [(header + (clear - header) * .5) / clear, .22], [1, 0]]);
+      erase(0, 0, 0, clear, [[0, .9], [header * .8 / clear, .76], [(header + (clear - header) * .5) / clear, .22], [1, 0]]);
       erase(0, height - pictureHeight * .17, 0, height, [[0, 0], [.5, .25], [1, 1]]);
       if (width < window.innerWidth * density - 2) erase(width * .86, 0, width, 0, [[0, 0], [.5, .4], [1, 1]]);
       context.restore();
@@ -10316,7 +10457,7 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
   const fitBleed = demo => {
     if (fitted.has(demo)) return;
     fitted.add(demo);
-    const page = demo.closest('.lifting-view'), head = page?.querySelector('.lifting-head');
+    const page = demo.closest('.lifting-view,.guided-view'), head = page?.querySelector('.routine-head');
     if (!page) return;
     const measure = () => {
       if (!demo.offsetWidth) return;
@@ -10331,7 +10472,7 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
     if (head) observer.observe(head);
   };
   const attach = () => {
-    document.querySelectorAll('.lifting-demo').forEach(fitBleed);
+    document.querySelectorAll('.lifting-demo,.guided-demo').forEach(fitBleed);
     document.querySelectorAll('video').forEach(attachVideo);
   };
   new MutationObserver(attach).observe(document.body, {childList:true, subtree:true});
