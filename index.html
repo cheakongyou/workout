@@ -1182,13 +1182,27 @@ header.top{justify-content:flex-end}
  .week-plan .week-head .top-actions>.ghost{width:auto;white-space:nowrap}
  .week-plan .week-head .top-actions>.ghost,.week-plan .week-head-actions .next-week{width:auto;min-width:0;height:38px;min-height:38px;padding:3px 7px;font-size:clamp(12px,3.3vw,13px)}
 }
+/* History, data and next week wear the same look as the buttons on the workout pages. */
+:is(.shell,.edge-back-preview) :is(.top-actions>.ghost.ghost,.week-head-actions .next-week.next-week){box-sizing:border-box;border:1.5px solid var(--training-rule);border-radius:12px;background:#17212e;color:#e3e9f1;box-shadow:none;font-weight:650;line-height:1.35;transform:none}
+:is(.shell,.edge-back-preview) .top-actions>.ghost.ghost:hover{border-color:#5d6d82;background:#202c3c;color:#fff}
+:is(.shell,.edge-back-preview) .week-head-actions .next-week.next-week{border-color:transparent;background:#e8152a;color:#fff}
+:is(.shell,.edge-back-preview) .week-head-actions .next-week.next-week:hover{background:#fa2338}
+@media (min-width:701px) and (min-height:501px), (min-width:951px){
+ :is(.shell,.edge-back-preview) :is(.top-actions>.ghost.ghost,.week-head-actions .next-week.next-week){height:46px;padding:0 16px;border-radius:14px;font-size:16px}
+ .top-actions{width:auto}
+}
 /* Phone home is one screenful: days 1-6 two by two, the rest day as a low row. */
 @media (max-width:700px){
  body[data-view="plan"]>.shell{display:flex;flex-direction:column;min-height:100svh;padding-bottom:8px}
  body[data-view="plan"] #app{flex:1;display:flex;flex-direction:column}
  .week-plan.plan{flex:1;display:flex;flex-direction:column;gap:0;padding-top:10px}
  .edge-back-preview[data-view="plan"] .edge-back-preview-main{display:flex;flex-direction:column;min-height:calc(100svh - 8px)}
- .week-plan .week-head{flex:none;margin-bottom:10px}
+ /* The header follows the two card columns: title over the left one, buttons filling the right one. */
+ .week-plan .week-head{flex:none;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:10px}
+ .week-plan .week-head h2{font-size:clamp(17px,calc((50vw - 20px)/7.6),26px)}
+ .week-plan .week-head-actions{gap:4px;min-width:0}
+ .week-plan .week-head .top-actions{display:contents}
+ .week-plan .week-head .top-actions>.ghost,.week-plan .week-head-actions .next-week{flex:1 1 auto;height:40px;padding:3px clamp(2px,calc((100vw - 280px)/30),5px);font-size:clamp(10px,calc(2.88vw + 1.2px),13px)}
  .week-plan .week-grid{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(150px,1fr)) 52px;gap:8px}
  .week-grid .week-card,.week-grid .week-card.day.work,.week-grid .week-card.restday{height:auto;min-height:0;padding:10px 12px;border-radius:18px}
  .week-grid .week-card.day .dnum,.week-grid .week-card.restday .dnum{font-size:clamp(20px,calc(20px + (100svh - 664px)*.11),26px)}
@@ -1215,6 +1229,7 @@ header.top{justify-content:flex-end}
 @media (hover:none){.week-grid .week-card.week-card.week-card:hover{border-color:var(--card-edge);outline:none;filter:none;box-shadow:var(--training-card-shadow)}}
 /* Short phones: smaller type and one-line progress keep the same single screen. */
 @media (max-width:700px) and (max-height:663px){
+ .week-plan .week-head{gap:7px}
  .week-plan .week-grid{grid-template-rows:repeat(3,minmax(134px,1fr)) 42px;gap:7px}
  .week-grid .week-card,.week-grid .week-card.day.work,.week-grid .week-card.restday{padding:9px 10px}
  .week-grid .week-card.day .dnum,.week-grid .week-card.restday .dnum{font-size:20px}
@@ -1304,8 +1319,10 @@ header.top{justify-content:flex-end}
 .lifting-copy>.weight-guide.weight-stepper{container-type:normal;display:grid;grid-template-columns:calc((100% - 24px)/4) minmax(0,1fr) calc((100% - 24px)/4);grid-template-rows:minmax(0,1fr);align-items:stretch;gap:8px;flex:none;min-height:150px;padding:12px;background:#17212e}
 .lifting-copy>.weight-stepper .weight-guide-head{grid-column:2;grid-row:1;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:0;padding:0;text-align:center;white-space:nowrap}
 .lifting-copy>.weight-stepper .weight-guide-label{color:#a9b6c6;font-size:15px;font-weight:600;line-height:1.35}
+/* The slanted digits lean out of their own box. Safari cuts a moving element at its box,
+   so the number carries padding all round, and sits a touch left to look centred. */
 .weight-stepper .weight-amount.weight-amount{display:flex;flex-direction:column;align-items:center;gap:4px;margin:0;color:#fff;text-align:center}
-.weight-stepper .weight-number{display:block;font-size:68px;font-weight:900;font-style:italic;font-variant-numeric:tabular-nums;letter-spacing:-.045em;line-height:.95}
+.weight-stepper .weight-number{display:block;font-size:68px;font-weight:900;font-style:italic;font-variant-numeric:tabular-nums;letter-spacing:-.045em;line-height:.95;position:relative;left:-.11em;padding:.12em .2em;margin:-.12em -.2em}
 .weight-stepper .weight-unit{color:#a9b6c6;font-size:15px;font-weight:600;line-height:1.35}
 .weight-stepper .weight-step{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;grid-row:1;min-width:0;min-height:0;padding:6px 4px;border:1px solid var(--glass-edge);border-radius:16px;background:rgba(13,20,32,.5);color:#fff;box-shadow:none;font-size:16px;font-weight:650;line-height:1.35;white-space:nowrap}
 .weight-stepper .weight-step svg{flex:none;width:32px;height:32px;fill:none;stroke:#ff1f2f;stroke-width:3.6;stroke-linecap:round}
@@ -1334,7 +1351,7 @@ header.top{justify-content:flex-end}
  .weight-stepper .weight-number:is([data-digits="4"],[data-digits="5"]){font-size:34px}
  .weight-stepper .weight-step{font-size:13.5px}
 }
-@media (max-width:359px){.lifting-copy>.weight-guide.weight-stepper{gap:2px;padding:5px 4px}}
+@media (max-width:359px){.lifting-copy>.weight-guide.weight-stepper{gap:2px;padding:5px 4px}.weight-stepper .weight-number{left:-.05em;font-size:32px}}
 /* Set log: every set is one upright card in a single row, built like the weight box:
    its name, the reps in the middle, the tick along the bottom. */
 .tracker .thead{flex:none;display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:13px 18px 0}
@@ -9916,12 +9933,12 @@ function render() {
    number.dataset.digits=String(Math.min(String(updated.value).length,5));
    weightValueMotion?.cancel();
    if(number.animate&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    const travel=direction==='next'?12:-12;
+    // Always fully visible: the new number only settles into place from the tapped side.
+    const travel=direction==='next'?6:-6;
     weightValueMotion=number.animate([
-     {transform:`translateY(${travel}px) scale(.9)`,opacity:.35},
-     {transform:`translateY(${-travel/4}px) scale(1.1)`,opacity:1,offset:.62},
-     {transform:'translateY(0) scale(1)',opacity:1}
-    ],{duration:420,easing:'cubic-bezier(.16,1,.3,1)'});
+     {transform:`translateY(${travel}px) scale(.95)`},
+     {transform:'none'}
+    ],{duration:220,easing:'cubic-bezier(.2,.8,.3,1)'});
    }
   }
   weightDown.disabled=updated.previous==null;weightUp.disabled=updated.next==null;
