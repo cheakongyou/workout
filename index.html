@@ -1139,9 +1139,10 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
  .guided-view .guided-run .routine-actions{grid-column:4;grid-row:1;display:flex}
  .guided-view .guided-run .routine-actions button{width:auto;padding-inline:16px}
  /* The list sits at the middle of the video's height. A list too long for that
-    fills the space between the back and play buttons; fitBleed measures it all. The header lets clicks through to it. */
- .guided-view .routine-list.step-list{position:absolute;top:calc(-1*var(--list-rise,58px));left:0;right:0;width:auto;height:var(--list-height,100cqh);gap:6px;padding:var(--list-offset,0px) 2px 0;overflow-y:auto;scrollbar-width:thin}
- .guided-view .routine-list.step-list .routine-step{flex:0 1 58px;min-height:auto;overflow:visible;padding-block:4px}
+    fills the space between the back and play buttons; fitBleed measures it all.
+    It is only as wide as its longest name needs, and keeps to the page's right edge. The header lets clicks through to it. */
+ .guided-view .routine-list.step-list{position:absolute;top:calc(-1*var(--list-rise,58px));left:auto;right:0;width:min(100%,392px);height:var(--list-height,100cqh);gap:6px;padding:var(--list-offset,0px) 2px 0;overflow-y:auto;scrollbar-width:thin}
+ .guided-view .routine-list.step-list .routine-step{flex:0 1 clamp(58px,7dvh,66px);min-height:auto;overflow:visible;padding-block:4px}
  .guided-view .routine-main.guided-main{position:relative}
  .guided-view .routine-head{pointer-events:none}
  .guided-view .routine-head button{pointer-events:auto}
@@ -9190,7 +9191,7 @@ addEventListener('resize', () => {
 });
 
 /* ═══ VIEW STATE ═══ */
-let view = 'plan', renderedView = null, renderedExercise = null, renderedMode = null, dayIdx = 0, exIdx = 0, cleanupView=()=>{};
+let view = 'plan', renderedView = null, renderedExercise = null, renderedMode = null, renderedPlace = null, dayIdx = 0, exIdx = 0, cleanupView=()=>{};
 // Where the list appears to be, counting a move that is still running.
 function railPosition(list){
  const card=list?.firstElementChild;
@@ -9202,7 +9203,7 @@ function moveExerciseRail(list,from,to){
  const distance=list.scrollLeft-from;
  if(Math.abs(distance)<1||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  // Held until the new page has painted, so its first frame starts from the old place.
- const moves=[...list.children].map(card=>card.animate([{transform:`translate3d(${distance}px,0,0)`},{transform:'translate3d(0,0,0)'}],{duration:420,easing:'cubic-bezier(.35,0,.15,1)'}));
+ const moves=[...list.children].map(card=>card.animate([{transform:`translate3d(${distance}px,0,0)`},{transform:'translate3d(0,0,0)'}],{duration:480,easing:'cubic-bezier(.35,0,.15,1)'}));
  moves.forEach(move=>move.pause());
  requestAnimationFrame(()=>requestAnimationFrame(()=>moves.forEach(move=>move.play())));
 }
@@ -9819,12 +9820,16 @@ function parkTopActions(){document.querySelector('.shell>header.top').append(doc
 function placeTopActions(){document.querySelector('#app .week-head-actions')?.prepend(document.querySelector('.top-actions'));}
 // Fetch the day's muscle pictures and video stills early, so changing exercise is instant.
 const preloaded=new Set();
+function preloadPictures(sources){
+ for(const src of sources)if(src&&!preloaded.has(src)){
+  preloaded.add(src);const picture=new Image();picture.src=src;
+ }
+}
+const videoStill=src=>src?.replace(/\.mp4$/,'.jpg');
 function preloadDay(day) {
  for(const item of day.items){
   const visual=EXERCISE_MUSCLE_VISUAL[item.key]||EXERCISE_MUSCLE_VISUAL[item.ex],ex=exerciseFor(day,item);
-  for(const src of [visual&&MUSCLE_ART[visual[0]],ex.mov?.replace(/\.mp4$/,'.jpg')])if(src&&!preloaded.has(src)){
-   preloaded.add(src);const picture=new Image();picture.src=src;
-  }
+  preloadPictures([visual&&MUSCLE_ART[visual[0]],videoStill(ex.mov)]);
  }
 }
 function render() {
@@ -9840,16 +9845,24 @@ function render() {
  const exerciseKey=view==='session'?`${dayIdx}:${exIdx}:${exerciseFor(PLAN[dayIdx],PLAN[dayIdx].items[exIdx]).id}`:null;
  const exerciseChanged=!viewChanged&&exerciseKey!==null&&renderedExercise!==null&&(exerciseKey!==renderedExercise||anim.mode!==renderedMode);
  const selectionChanged=exerciseChanged&&exerciseKey!==renderedExercise;
+ // 1 when moving on in the same list, -1 when going back, 0 for every other change.
+ const place=view==='session'?['session'+dayIdx,exIdx]:view==='routine'?[routine.id,routine.step]:null;
+ const direction=!viewChanged&&place&&renderedPlace?.[0]===place[0]?Math.sign(place[1]-renderedPlace[1]):0;
+ renderedPlace=place;
  renderedView=view;
  renderedExercise=exerciseKey;
  renderedMode=view==='session'?anim.mode:null;
  const mount=html=>{
   // The last picture stays up until the next video has painted, so nothing flashes between them.
   const heldPicture=viewChanged?null:[...app.querySelectorAll('.lifting-demo .filmed-frame,.guided-demo .filmed-frame')].find(picture=>picture.getClientRects().length);
+  const lastScene=direction&&!matchMedia('(prefers-reduced-motion: reduce)').matches?heldPicture?.scene?.():null;
   parkTopActions();app.innerHTML=html;normalizeDigits(document.body);placeTopActions();
   const nextStage=heldPicture&&app.querySelector('.lifting-demo .stagehost,.guided-stage');
   if(nextStage){
    heldPicture.classList.add('held-picture');nextStage.append(heldPicture);
+   // The next video pushes this scene out the way its list runs: sideways along the
+   // exercise row, upwards beside a list of steps. See paintScenes.
+   if(lastScene)nextStage.pictureSlide={scene:lastScene,direction,upwards:view==='routine'};
    setTimeout(()=>heldPicture.remove(),1500);
   }
   if(viewChanged&&!edgeBackSkipEnter)app.firstElementChild?.classList.add('view-enter');
@@ -9865,6 +9878,7 @@ function render() {
  if(view==='history'){anim.on=false;mount(historyView());paintProgress();document.getElementById('progress-ex').onchange=paintProgress;document.getElementById('historyback').onclick=()=>{view='plan';render();};return;}
  if(view==='routine'){
   anim.on=false;mount(routineView());
+  preloadPictures(routineData(routine.id).steps.map(step=>videoStill((step.flip&&ROUTINE_MEDIA[step.video+'-left'])||ROUTINE_MEDIA[step.video])));
   const list=app.querySelector('.step-list'),selected=list?.querySelector('.routine-step[aria-current="true"]');
   // Runs after fitBleed's mutation callback has set the list height, still before paint.
   if(selected)queueMicrotask(()=>{
@@ -10413,6 +10427,13 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
 // The source video still owns playback, pause, looping, and speed.
 (() => {
   const attached = new WeakSet();
+  // cubic-bezier(.35,0,.15,1), the curve of the exercise list.
+  const slideCurve = time => {
+    const along = (t, a, b) => 3 * a * t * (1 - t) ** 2 + 3 * b * t * t * (1 - t) + t ** 3;
+    let low = 0, high = 1;
+    for (let i = 0; i < 20; i++) { const middle = (low + high) / 2; if (along(middle, .35, .15) < time) low = middle; else high = middle; }
+    return along(low, 0, 1);
+  };
   const attachVideo = video => {
     if (attached.has(video)) return;
     if (!['mov', 'tutorial'].includes(video.id) && !video.classList.contains('routine-video')) return;
@@ -10438,7 +10459,7 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
     // Workout video: the full 16:9 picture sits at the bottom of the box, so no
     // head or foot is ever cropped. The strip behind the header continues the
     // room as a mirror image, then everything fades towards the page.
-    const drawBleed = (source, sourceWidth, sourceHeight, width, height, density) => {
+    const drawScene = (context, source, sourceWidth, sourceHeight, width, height) => {
       const pictureHeight = Math.min(height, Math.round(width * 9 / 16));
       const top = height - pictureHeight;
       const scale = Math.max(width / sourceWidth, pictureHeight / sourceHeight);
@@ -10446,7 +10467,6 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
       const at = (size, crop, focus, anchor) => Math.max(0, Math.min(size - crop, size * focus - crop * anchor));
       const cropX = deadBugZoom > 1 ? at(sourceWidth, cropWidth, .4, .5) : (sourceWidth - cropWidth) / 2;
       const cropY = deadBugZoom > 1 ? at(sourceHeight, cropHeight, video.id === 'mov' ? .77 : .75, video.id === 'mov' ? .62 : .5) : (sourceHeight - cropHeight) / 2;
-      context.clearRect(0, 0, width, height);
       context.save();
       // Steps without their own left-side clip show the right-side one mirrored.
       if (video.dataset.flip === 'true') { context.translate(width, 0); context.scale(-1, 1); }
@@ -10462,6 +10482,50 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
       }
       context.drawImage(source, cropX, cropY, cropWidth, cropHeight, 0, top, width, pictureHeight);
       context.restore();
+    };
+    // Next and previous: the new scene pushes the last one out like a strip of film. It
+    // moves with the exercise list (same time and curve), under edge fades that stay put.
+    let slide = null, lastSource = null;
+    const paintScenes = (context, width, height) => {
+      const length = slide?.upwards ? height : width;
+      const shift = slide ? Math.round(length * slide.direction * (1 - slide.progress)) : 0;
+      const move = distance => slide?.upwards ? [0, distance] : [distance, 0];
+      if (shift) context.drawImage(slide.scene, ...move(shift - length * slide.direction), width, height);
+      context.save();
+      context.translate(...move(shift));
+      drawScene(context, ...lastSource, width, height);
+      context.restore();
+    };
+    canvas.scene = () => {
+      if (!lastSource || !canvas.width) return null;
+      const scene = document.createElement('canvas');
+      scene.width = canvas.width; scene.height = canvas.height;
+      paintScenes(scene.getContext('2d'), scene.width, scene.height);
+      return scene;
+    };
+    const runSlide = () => {
+      let start = null;
+      const frame = now => {
+        if (!canvas.isConnected || canvas.classList.contains('held-picture')) return;
+        start ??= now;
+        const time = Math.min(1, (now - start) / 480);
+        slide.progress = slideCurve(time);
+        if (time === 1) slide = null;
+        drawCover(...lastSource);
+        if (slide) requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    };
+    const drawBleed = (source, sourceWidth, sourceHeight, width, height, density) => {
+      const stage = host.closest('.stagehost,.guided-stage'), pictureHeight = Math.min(height, Math.round(width * 9 / 16));
+      lastSource = [source, sourceWidth, sourceHeight];
+      if (stage?.pictureSlide) {
+        slide = {...stage.pictureSlide, progress: 0};
+        delete stage.pictureSlide;
+        runSlide();
+      }
+      context.clearRect(0, 0, width, height);
+      paintScenes(context, width, height);
       const erase = (x0, y0, x1, y1, stops) => {
         const fade = context.createLinearGradient(x0, y0, x1, y1);
         for (const [offset, amount] of stops) fade.addColorStop(offset, `rgba(0,0,0,${amount})`);
@@ -10540,16 +10604,21 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
       context.fillRect(0, 0, width, height);
       context.restore();
     };
+    // While the scenes slide, new video frames wait for the slide's own next drawing.
+    const show = (source, width, height) => {
+      if (slide) lastSource = [source, width, height];
+      else drawCover(source, width, height);
+    };
     const preview = new Image();
     preview.onload = () => {
       if (video.readyState < 2) {
-        drawCover(preview, preview.naturalWidth, preview.naturalHeight);
+        show(preview, preview.naturalWidth, preview.naturalHeight);
       }
     };
     preview.src = video.src.replace(/\.mp4$/, '.jpg');
     const drawCurrentFrame = () => {
       if (video.readyState >= 2 && video.videoWidth) {
-        drawCover(video, video.videoWidth, video.videoHeight);
+        show(video, video.videoWidth, video.videoHeight);
       }
     };
     new ResizeObserver(drawCurrentFrame).observe(host);
