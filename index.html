@@ -8820,7 +8820,8 @@ const ROUTINES = {
   kind:'ថ្ងៃទី៣ · ស្ដារកម្លាំង', title:'លាតសាច់ដុំទាំងខ្លួន', subtitle:'ប្រហែល ៨នាទី · មើលវីដេអូ ហើយធ្វើតាមដោយស្ងប់ មិនលោត។',
   safety:'អារម្មណ៍តឹងស្រាលគឺធម្មតា ប៉ុន្តែមិនត្រូវឈឺចាក់ ស្ពឹក ឬវិលមុខ។ បើមានអាការៈទាំងនេះ សូមឈប់។',
   steps:[
-   {name:'Light March in Place',seconds:60,dose:'១នាទី',how:'ឈរនឹងកន្លែង លើកជើងទាបៗឆ្លាស់គ្នា និងដាក់ជើងចុះទន់ៗ ដើម្បីកម្ដៅខ្លួនបន្តិចមុនលាត។',video:'walk'},
+   {name:'Light Walk',seconds:60,dose:'១នាទី',how:'ដើរយឺតៗនៅខាងក្រៅលើផ្លូវរាបស្មើ ខ្នងត្រង់ យោលដៃធម្មតា ដើម្បីកម្ដៅខ្លួនបន្តិចមុនលាត។',video:'walk-outdoor',
+    treadmill:{how:'ដើរយឺតៗនៅកណ្ដាលខ្សែក្រវាត់ ខ្នងត្រង់ កុំតោងដៃកាន់ជាប់ ដើម្បីកម្ដៅខ្លួនបន្តិចមុនលាត។ ចាំខ្សែក្រវាត់ឈប់សិន សឹមចុះពីម៉ាស៊ីន។',video:'walk-treadmill'}},
    {name:'Cross-Body Shoulder Stretch · Right Arm',seconds:30,dose:'៣០វិនាទី',how:'ទាញដៃស្ដាំឆ្លងទ្រូង ដោយទម្លាក់ស្មាចុះ និងកុំបង្វិលខ្លួន។',video:'cross-body-stretch'},
    {name:'Cross-Body Shoulder Stretch · Left Arm',seconds:30,dose:'៣០វិនាទី',how:'ទាញដៃឆ្វេងឆ្លងទ្រូង ដោយទម្លាក់ស្មាចុះ និងកុំបង្វិលខ្លួន។',video:'cross-body-stretch',flip:true},
    {name:'Side Bend · Right Flank',seconds:30,dose:'៣០វិនាទី',how:'លើកដៃស្ដាំឡើង ហើយផ្អៀងខ្លួនទៅខាងឆ្វេងបន្តិច ដើម្បីលាតចំហៀងស្ដាំ។ រក្សាត្រគាកនៅនឹង។',video:'side-bend'},
@@ -9401,7 +9402,7 @@ function setCardioPlace(place) {
 }
 function routineData(id) {
  const data=ROUTINES[id];
- if(id==='cardio')return cardioPlace==='treadmill'?{...data,steps:data.steps.map(step=>step.treadmill?{...step,...step.treadmill}:step)}:data;
+ if(data?.steps.some(step=>step.treadmill))return cardioPlace==='treadmill'?{...data,steps:data.steps.map(step=>step.treadmill?{...step,...step.treadmill}:step)}:data;
  if(id!=='warm-upper-b' || store.equipment('upperB','bent-over-row')!=='dumbbell')return data;
  return {...data,steps:data.steps.map(step=>step.video==='bent-over-row'?{
   ...step,
