@@ -9291,6 +9291,21 @@ addEventListener('resize', () => {
 
 /* ═══ VIEW STATE ═══ */
 let view = 'plan', renderedView = null, renderedExercise = null, renderedMode = null, dayIdx = 0, exIdx = 0, cleanupView=()=>{};
+// Where the list appears to be, counting a move that is still running.
+function railPosition(list){
+ const card=list?.firstElementChild;
+ return card?list.scrollLeft-new DOMMatrix(getComputedStyle(card).transform).m41:null;
+}
+// The list is put at its new place at once and the cards glide there from the old one.
+function moveExerciseRail(list,from,to){
+ list.scrollLeft=to;
+ const distance=list.scrollLeft-from;
+ if(Math.abs(distance)<1||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ // Held until the new page has painted, so its first frame starts from the old place.
+ const moves=[...list.children].map(card=>card.animate([{transform:`translate3d(${distance}px,0,0)`},{transform:'translate3d(0,0,0)'}],{duration:420,easing:'cubic-bezier(.35,0,.15,1)'}));
+ moves.forEach(move=>move.pause());
+ requestAnimationFrame(()=>requestAnimationFrame(()=>moves.forEach(move=>move.play())));
+}
 const routine = { id:'', step:0, left:0, running:false, returnView:'plan', timer:0 };
 const KHMER_DIGITS='០១២៣៤៥៦៧៨៩';
 const latinDigits=s=>String(s).replace(/[០-៩]/g,d=>String(KHMER_DIGITS.indexOf(d)));
@@ -9863,6 +9878,7 @@ function preloadDay(day) {
 function render() {
  const app = document.getElementById('app');
  const railScroll=renderedView===view&&view==='session'?app.firstElementChild?.querySelector('.lifting-list')?.scrollLeft:null;
+ const railSeen=railScroll==null?null:railPosition(app.querySelector('.lifting-list'));
  const stepScroll=renderedView===view&&view==='routine'?app.querySelector('.step-list')?.scrollTop:null;
  const viewChanged=view!==renderedView;
  if(viewChanged&&app.firstElementChild){
@@ -9903,7 +9919,7 @@ function render() {
    if(!list.isConnected)return;
    list.scrollTop=stepScroll??0;
    const top=list.scrollTop+selected.getBoundingClientRect().top-list.getBoundingClientRect().top-(list.clientHeight-selected.clientHeight)/2;
-   list.scrollTop=top;
+   list.scrollTo({top,behavior:stepScroll==null||matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
   });
   bindRoutine();return;
  }
@@ -9936,7 +9952,8 @@ function render() {
    const left=list.scrollLeft+selected.getBoundingClientRect().left-list.getBoundingClientRect().left;
    // The last exercise shows as much of Cool-down as fits without being cut itself.
    const target=Math.max(0,Math.min(max,exIdx===PLAN[dayIdx].items.length-1?left-3:left-(list.clientWidth-selected.clientWidth)/2));
-   if(selectionChanged||railScroll==null)list.scrollLeft=target;
+   if(selectionChanged&&railScroll!=null)moveExerciseRail(list,railSeen,target);
+   else if(railScroll==null)list.scrollLeft=target;
   }
  }
  app.querySelectorAll('.lifting-step.partial').forEach(rail=>paintPartialProgress(rail,itemProgress(dayIdx,+rail.dataset.ex)));
