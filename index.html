@@ -9694,7 +9694,7 @@ function sessionView() {
     '<div class="tracker'+(item.sides?' paired-tracker':'')+'" data-top-reps="'+topReps(prescribedReps)+'"><div class="thead"><span class="lab">កត់ត្រា</span><span class="prescribe">' + item.sets + ' × ' + esc(prescribedReps) + (item.sides?' /ម្ខាង':'') + '</span></div><div class="tracker-sets">' + rows +
     '</div></div></div>' +
    '<div class="routine-run lifting-run"><div class="controls">' + videoMode + '<div class="sp sp-before-equipment"></div>' + equipmentSwitch + '<div class="sp"></div><div class="navrow">' +
-    '<button id="prevbtn" class="ctl" aria-label="មុន"' + (exIdx === 0 ? ' disabled' : '') + '>'+ctlLabel('prev','មុន')+'</button><button id="nextbtn" class="primary ctl ctl-go"' + (exIdx === day.items.length - 1 ? ' disabled' : '') + '>'+ctlLabel('next','បន្ទាប់',true)+'</button></div></div></div>' +
+    '<button id="prevbtn" class="ctl" aria-label="មុន"' + (exIdx === 0 ? ' disabled' : '') + '>'+ctlLabel('prev','មុន')+'</button><button id="nextbtn" class="primary ctl ctl-go">'+ctlLabel('next','បន្ទាប់',true)+'</button></div></div></div>' +
   '</article><div class="routine-list lifting-list">' + list + '</div></div></section>';
 }
 
@@ -10134,7 +10134,8 @@ function render() {
  }
  const go = d => switchExercise(exIdx+d);
  document.getElementById('prevbtn').onclick = () => go(-1);
- document.getElementById('nextbtn').onclick = () => go(1);
+ // After the last exercise comes Cool-down, as in the row of exercises.
+ document.getElementById('nextbtn').onclick = () => exIdx===day.items.length-1?startCooldown():go(1);
 
  const refreshSetProgress=()=>{
   const progress=itemProgress(dayIdx,exIdx),rail=app.querySelector('.lifting-step[data-ex="'+exIdx+'"]');
