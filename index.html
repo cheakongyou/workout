@@ -1454,8 +1454,14 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
 header.top{justify-content:flex-end}
 .week-head-actions{gap:8px}
 @media (max-width:700px), (max-height:500px) and (max-width:950px){
- .week-head{grid-template-columns:minmax(0,1fr)}
- .week-head-actions{justify-content:flex-end;gap:6px}
+ /* Title and the three buttons share one row; the title takes what is left. */
+ .week-plan .week-head{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+ .week-plan .week-head h2{font-size:clamp(14px,calc((100vw - 222px)/7.6),26px);white-space:nowrap}
+ .week-plan .week-head-actions{position:relative;justify-content:flex-end;gap:5px}
+ .week-plan .week-head .data-menu{position:static}
+ .week-plan .week-head .top-actions{display:flex;width:auto;gap:5px}
+ .week-plan .week-head .top-actions>.ghost,.week-plan .week-head .top-actions>.data-menu,.week-plan .week-head .top-actions>.data-menu>summary{width:auto;white-space:nowrap}
+ .week-plan .week-head .top-actions>.ghost,.week-plan .week-head .top-actions>.data-menu>summary,.week-plan .week-head-actions .next-week{width:auto;min-width:0;height:38px;min-height:38px;padding:3px 7px;font-size:clamp(12px,3.3vw,13px)}
 }
 </style>
 
