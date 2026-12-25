@@ -1424,8 +1424,13 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
  .guided-run .place-switch{grid-column:3;grid-row:1}
  .guided-view .guided-run .routine-actions{grid-column:4;grid-row:1;display:flex}
  .guided-view .guided-run .routine-actions button{width:auto;padding-inline:16px}
- .guided-view .routine-list.step-list{height:100cqh;overflow-y:auto;scrollbar-width:thin}
- .guided-view .routine-list.step-list .routine-step{flex:1 0 auto;max-height:84px}
+ /* The list starts level with the back button and ends level with the play
+    buttons; fitBleed measures both. The header lets clicks through to it. */
+ .guided-view .routine-list.step-list{position:absolute;top:calc(-1*var(--list-rise,58px));left:0;right:0;width:auto;height:var(--list-height,100cqh);gap:6px;padding:0 2px;overflow-y:auto;scrollbar-width:thin}
+ .guided-view .routine-list.step-list .routine-step{flex:1 0 auto;min-height:46px;max-height:84px;padding-block:4px}
+ .guided-view .routine-main.guided-main{position:relative}
+ .guided-view .routine-head{pointer-events:none}
+ .guided-view .routine-head button{pointer-events:auto}
 }
 @media (max-width:700px), (max-height:500px) and (max-width:950px){
  .lifting-toolbar #routineback{min-height:38px;padding:5px 8px;font-size:13px}
@@ -10539,6 +10544,12 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
       for (let node = demo; node && node !== page && page.contains(node); node = node.offsetParent) top += node.offsetTop;
       demo.style.setProperty('--bleed-top', Math.max(0, top) + 'px');
       demo.style.setProperty('--demo-w', demo.offsetWidth + 'px');
+      const back = page.querySelector('#routineback'), actions = page.querySelector('.guided-run .routine-actions'), layout = page.querySelector('.routine-layout');
+      if (back && actions && layout) {
+        const start = back.getBoundingClientRect().top;
+        page.style.setProperty('--list-rise', layout.getBoundingClientRect().top - start + 'px');
+        page.style.setProperty('--list-height', actions.getBoundingClientRect().bottom - start + 'px');
+      }
     };
     measure();
     const observer = new ResizeObserver(measure);
