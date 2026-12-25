@@ -10388,7 +10388,7 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
       'dead-bug': [[530, 578]],
       'floor-press': [[308, 384]]
     }[clipName] || [];
-    const [floorPatch, floorRow, floorTone, floorBlend, wallEdge, sideTone, sideBlend] = Array.from({length: 7}, () => document.createElement('canvas'));
+    const [floorPatch, floorRow, floorTone, floorBlend, wallEdge] = Array.from({length: 5}, () => document.createElement('canvas'));
     const drawScene = (context, source, sourceWidth, sourceHeight, width, fullHeight) => {
       const under = Math.round((demo.floorBleed ?? 60) * (window.devicePixelRatio || 1)), height = fullHeight - under;
       const below = phone.matches ? height : Math.round(demo.clientHeight * (window.devicePixelRatio || 1));
@@ -10503,32 +10503,6 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
       context.translate(side, 0);
       paintPicture();
       context.restore();
-      // These clips end on a thin slanted strip of door frame; cover it as well.
-      const inset = /^(downward-dog|downward-dog-exit|upper-mobility)$/.test(clipName) ? Math.round(pictureWidth * .0125) : 0;
-      // Left and right the room runs on as one soft tone per height, like the floor below. A
-      // mirror image would fold skirting boards and windows into corners that are not there.
-      if (side) for (const right of [false, true]) {
-        const rows = 26, reach = side + inset, soft = Math.round(pictureWidth * .045), strip = Math.max(2, pictureWidth * .008);
-        const tone = sideTone.getContext('2d'), blend = sideBlend.getContext('2d');
-        // The canvas is read as it lies, so a flipped scene has its sides swapped.
-        const readRight = right !== (video.dataset.flip === 'true');
-        sideTone.width = 1; sideTone.height = rows;
-        tone.imageSmoothingQuality = 'high';
-        tone.drawImage(context.canvas, readRight ? width - reach - strip : reach, 0, strip, fullHeight, 0, 0, 1, rows);
-        sideBlend.width = 24; sideBlend.height = rows;
-        const ease = blend.createLinearGradient(24, 0, 0, 0);
-        for (const [offset, amount] of [[0, 0], [.25, .1], [.5, .4], [.75, .8], [.95, 1]]) ease.addColorStop(offset, `rgba(0,0,0,${amount})`);
-        blend.drawImage(sideTone, 0, 0, 24, rows);
-        blend.globalCompositeOperation = 'destination-in';
-        blend.fillStyle = ease;
-        blend.fillRect(0, 0, 24, rows);
-        context.save();
-        if (right) { context.translate(width, 0); context.scale(-1, 1); }
-        context.imageSmoothingQuality = 'high';
-        context.drawImage(sideTone, 0, 0, reach, fullHeight);
-        context.drawImage(sideBlend, reach, 0, soft, fullHeight);
-        context.restore();
-      }
       context.restore();
     };
     // Next and previous: the new scene pushes the last one out like a strip of film. It
@@ -10598,9 +10572,15 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
       const beside = width < window.innerWidth * density - 2;
       erase(0, 0, 0, header * 1.4, [[0, 1], [.057, .93], [.21, .68], [.36, .45], [.5, .265], [.62, .14], [.72, .066], [.82, .025], [.91, .006], [1, 0]]);
       erase(0, height - under, 0, height, [[0, 0], [.2, .08], [.45, .42], [.7, .78], [.88, .95], [1, 1]]);
-      if (beside) {
-        erase(width * .93, 0, width, 0, [[0, 0], [.2, .06], [.45, .32], [.7, .7], [.88, .94], [1, 1]]);
-        erase(width * .07, 0, 0, 0, [[0, 0], [.2, .06], [.45, .32], [.7, .7], [.88, .94], [1, 1]]);
+      // Left and right the picture stays sharp and simply fades out at its own edge. A few
+      // clips end on a thin slanted strip of door frame; there the fade starts just inside it.
+      const tall = Math.min(height - under, phone.matches ? height : demo.clientHeight * density, width * 9 / 16);
+      const side = Math.max(0, (width - tall * 16 / 9) / 2);
+      if (beside || side > 1) {
+        const edge = side + (/^(downward-dog|downward-dog-exit|upper-mobility)$/.test(clipName) ? tall * 16 / 9 * .0125 : 1), reach = edge + width * .06;
+        const stops = [[0, .06], [.2, .06], [.45, .32], [.7, .7], [.88, .94], [1, 1]].map(([at, amount]) => [at * (reach - edge) / reach, at ? amount : 0]);
+        erase(reach, 0, 0, 0, [...stops, [1, 1]]);
+        erase(width - reach, 0, width, 0, [...stops, [1, 1]]);
       }
       context.restore();
     };
