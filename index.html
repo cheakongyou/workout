@@ -877,7 +877,7 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
  .lifting-copy .exercise-intro .icon-dumbbells{width:32px}
  .lifting-copy .exercise-intro .icon-barbell{width:40px}
  .lifting-copy .exercise-intro .equipment-switch{container:equipment/inline-size;will-change:transform}
- @container equipment (min-width:210px){.lifting-copy .exercise-intro .equipment-label{display:inline}.lifting-copy .exercise-intro .equipment-switch button[data-equipment]{gap:6px;font-size:13px}}
+ @container equipment (min-width:210px){.lifting-copy .exercise-intro .equipment-switch button[data-equipment]{gap:6px;font-size:13px}}
  .lifting-copy .exercise-intro .equipment-switch button[aria-pressed="true"]{background:linear-gradient(155deg,#ff4c59,#c81426);color:#fff}
  .lifting-copy>.weight-guide{container-type:inline-size;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:4px;min-width:0;min-height:0;margin:0;padding:6px;box-shadow:0 9px 24px rgba(0,0,0,.15)}
  .lifting-copy>.weight-guide .weight-guide-head{grid-column:1;display:grid;grid-template-rows:repeat(2,minmax(0,1fr));align-items:center;gap:5px;min-width:0;min-height:0;padding:0;white-space:normal}
@@ -940,7 +940,7 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
     Outer corners follow the nested corners plus the inset around controls. */
  .lifting-run{grid-column:1;grid-row:2;align-self:start;position:relative;margin:0;padding:0;container:run/inline-size}
  @container run (max-width:739px){.lifting-run .equipment-switch button[data-equipment]{min-width:56px;padding:0 6px}}
- @container run (min-width:740px){.lifting-run .equipment-label{display:inline}.lifting-run .equipment-switch button[data-equipment]{padding:0 16px}}
+ @container run (min-width:740px){.lifting-run .equipment-switch button[data-equipment]{padding:0 16px}}
  .lifting-main>.lifting-list{grid-column:1/-1;grid-row:3;align-self:start;display:flex;flex-direction:row;flex-wrap:nowrap;justify-content:flex-start;gap:20px;min-width:0;min-height:0;overflow-x:auto;overflow-y:hidden;margin:0;padding:3px 0 8px;scroll-padding-inline:0;scroll-snap-type:none}
  .lifting-main>.lifting-list .routine-step{flex:1 0 auto;width:max-content;max-width:100%;min-width:0;min-height:64px;grid-template-columns:40px max-content;grid-template-rows:auto;align-content:center;justify-content:center;gap:3px 14px;padding:8px 18px;scroll-snap-align:start}
  .lifting-main>.lifting-list .routine-step b{white-space:nowrap;font-size:20px;line-height:1.2}
@@ -1192,7 +1192,6 @@ header.top{justify-content:flex-end}
  .week-grid .week-card :is(.dfocus,.note) i{display:none}
  .week-grid .week-card.day .dmeta,.week-grid .week-card .week-action{width:auto;min-width:84px;min-height:30px;padding:3px 10px;font-size:13px;line-height:1.3}
  .week-grid .week-card .muscleart-card,.week-grid .week-card.day.work:hover .muscleart-card,.week-grid .week-card.restday:hover .muscleart-card{inset:0 -8% 0 auto;width:auto;height:100%;object-fit:fill;transform:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 88%,transparent)}
- .week-grid .week-card.stretch-card .muscleart-card,.week-grid .week-card.stretch-card:hover .muscleart-card{right:-4%}
  .week-grid .week-card.day.work .muscleart-frame::after,.week-grid .week-card.restday .muscleart-frame::after{background:linear-gradient(90deg,rgba(12,13,16,.82) 0%,rgba(12,13,16,.6) 32%,transparent 54%)}
  .week-grid .week-card.rest-card{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px;padding:0 14px}
  .week-grid .week-card.rest-card .restname,.week-grid .week-card.rest-card .note{max-width:none;margin:0;white-space:nowrap}
@@ -1240,8 +1239,11 @@ header.top{justify-content:flex-end}
 /* Control row under the video, one design for every page: same panel as the boxes beside
    it, one height, and a single red button for the next thing to do. */
 :is(#app,.edge-back-preview){--ctl-h:52px;--ctl-font:17px;--ctl-pad:20px;--ctl-r:15px}
-:is(#app,.edge-back-preview) :is(.ctl,.ctl.ctl){box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:10px;flex:none;height:var(--ctl-h);min-height:0;min-width:0;padding:0 var(--ctl-pad);border:1.5px solid var(--training-rule);border-radius:var(--ctl-r);background:#17212e;color:#e3e9f1;box-shadow:none;font-size:var(--ctl-font);font-weight:650;line-height:1.35;white-space:nowrap}
-:is(#app,.edge-back-preview) .ctl svg{flex:none;width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+:is(#app,.edge-back-preview) :is(.ctl,.ctl.ctl){box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:10px;flex:none;position:relative;width:var(--ctl-h);height:var(--ctl-h);min-height:0;min-width:0;padding:0;border:1.5px solid var(--training-rule);border-radius:var(--ctl-r);background:#17212e;color:#e3e9f1;box-shadow:none;font-size:var(--ctl-font);font-weight:650;line-height:1.35;white-space:nowrap}
+:is(#app,.edge-back-preview) .ctl svg{flex:none;width:calc(var(--ctl-h)*.46);height:calc(var(--ctl-h)*.46);fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+/* Buttons show their icon only; the word stays for screen readers. */
+:is(#app,.edge-back-preview) .ctl-switch.ctl-switch button[data-equipment]{padding:0 calc(var(--ctl-h)*.28)}
+.ctl-word{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 :is(#app,.edge-back-preview) .ctl:hover:not(:disabled){border-color:#5d6d82;background:#202c3c;color:#fff}
 :is(#app,.edge-back-preview) .ctl:disabled{opacity:.4;cursor:default}
 :is(#app,.edge-back-preview) .ctl.ctl-go{border-color:transparent;background:#e8152a;color:#fff}
@@ -1250,7 +1252,6 @@ header.top{justify-content:flex-end}
 :is(#app,.edge-back-preview) .ctl-switch.ctl-switch button{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:9px;flex:1 1 auto;width:auto;min-width:0;height:auto;min-height:0;padding:0 calc(var(--ctl-pad) - 4px);border:0;border-radius:calc(var(--ctl-r) - 5px);background:transparent;color:#a9b6c6;box-shadow:none;font-size:var(--ctl-font);font-weight:650;line-height:1.35;white-space:nowrap}
 :is(#app,.edge-back-preview) .ctl-switch.ctl-switch button:hover{color:#fff}
 :is(#app,.edge-back-preview) .ctl-switch.ctl-switch button[aria-pressed="true"]{background:#3a495e;color:#fff}
-:is(#app,.edge-back-preview) .ctl#routineplay{min-width:calc(var(--ctl-font)*4.4 + var(--ctl-pad)*2 + 13px)}
 :is(#app,.edge-back-preview) .ctl.mobile-playbtn{display:none}
 .lifting-run .controls{gap:10px}
 .lifting-run .navrow,.guided-run .routine-actions{gap:10px}
@@ -1260,10 +1261,6 @@ header.top{justify-content:flex-end}
 @media (max-width:700px), (max-height:500px) and (max-width:950px){
  :is(#app,.edge-back-preview){--ctl-h:42px;--ctl-font:14px;--ctl-pad:12px;--ctl-r:13px}
  :is(#app,.edge-back-preview) .ctl.mobile-playbtn{display:inline-flex}
- /* The phone keeps pause as an icon. Previous loses its word only when the row also holds
-    two switches: Form|Loop with Dumbbell|Barbell or with the side choice. */
- :is(#app,.edge-back-preview) .exercise-intro .mobile-playbtn{width:var(--ctl-h);padding:0}
- :is(#app,.edge-back-preview) .exercise-intro .mobile-playbtn span{display:none}
  :is(#app,.edge-back-preview) .exercise-intro{gap:6px}
  :is(#app,.edge-back-preview) .exercise-intro .navrow{gap:6px}
  :is(#app,.edge-back-preview) .guided-run .ctl{height:48px;width:100%;font-size:15px}
@@ -1279,13 +1276,11 @@ header.top{justify-content:flex-end}
 }
 @media (max-width:345px){
  :is(#app,.edge-back-preview){--ctl-h:36px;--ctl-font:12px;--ctl-pad:7px}
- :is(#app,.edge-back-preview) .exercise-intro .ctl-go svg{display:none}
  :is(#app,.edge-back-preview) .exercise-intro .icon-dumbbells{width:22px}
  :is(#app,.edge-back-preview) .exercise-intro .icon-barbell{width:26px}
 }
 /* The two header buttons are the same buttons, a little lower to sit beside the title. */
 .routine-head{--ctl-h:46px;--ctl-pad:16px}
-:is(#app,.edge-back-preview) .routine-head .ctl{width:auto}
 @media (max-width:700px), (max-height:500px) and (max-width:950px){
  .routine-head{--ctl-h:40px;--ctl-font:13px;--ctl-pad:10px;--ctl-r:12px}
  :is(#app,.edge-back-preview) .routine-head .ctl{gap:6px}
@@ -1417,16 +1412,19 @@ header.top{justify-content:flex-end}
 /* Desktop day cards, the phone card stood upright: name on top, a large figure, and the
    count under the feet. The exercise names are on the day's own page. */
 @media (min-width:701px) and (min-height:501px), (min-width:951px){
- .week-grid .week-card.week-card.week-card{padding:22px 16px 16px;background:#0e1013}
+ /* A tall window gets no taller cards than the figures can fill. */
+ .week-plan .week-grid.week-grid{--name-h:calc(2.6vw*1.3 + 1.6vw*1.35 + 1.05vw*1.45 + 38px);height:100%;max-height:max(600px,calc(42vw + 88px));align-self:center}
+ .week-grid .week-card.week-card.week-card{padding:16px 16px 16px;background:#0e1013}
+ .week-grid .week-card.week-card .dnum.dnum{font-size:max(26px,2.6vw);line-height:1.3}
  .week-grid .week-card .week-list{display:none}
  .week-grid .note .keep{white-space:nowrap}
  .week-grid .week-card .day-copy{display:flex;flex-direction:column}
- .week-grid .week-card.day .dname,.week-grid .week-card.restday .restname{max-width:none;margin-top:10px;font-size:clamp(17px,calc(1.9vw - 6.9px),30px);line-height:1.3}
- .week-grid .week-card.day .dfocus,.week-grid .week-card.restday .note{max-width:none;margin-top:5px;font-size:clamp(14px,1.02vw,19px);line-height:1.45}
+ .week-grid .week-card.day .dname,.week-grid .week-card.restday .restname{max-width:none;margin-top:2px;font-size:clamp(17px,calc(1.9vw - 6.9px),40px);line-height:1.35}
+ .week-grid .week-card.day .dfocus,.week-grid .week-card.restday .note{max-width:none;margin-top:3px;font-size:clamp(14px,1.02vw,24px);line-height:1.45}
  .week-grid .week-card.week-card .muscleart-frame{inset:0;width:auto;background:none;container-type:size}
- .week-grid .week-card.week-card.week-card .muscleart-card{--h:min(252cqw,calc((100cqh - 240px)/.79));inset:auto auto max(18px,calc(74px - var(--h)*.08)) 50%;width:auto;height:var(--h);max-width:none;object-fit:fill;filter:none;transform:translateX(-50%);-webkit-mask-image:linear-gradient(#0000,#000 14%,#000 90%,#0000),linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000);-webkit-mask-composite:source-in;mask-image:linear-gradient(#0000,#000 14%,#000 90%,#0000),linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000);mask-composite:intersect}
- /* The raised arm reaches right, so this picture is centred on the whole pose. */
- .week-grid .week-card.week-card.stretch-card .muscleart-card{--h:min(238cqw,calc((100cqh - 240px)/.79));transform:translateX(-58.5%)}
+ .week-grid .week-card.week-card.week-card .muscleart-card{--h:min(282cqw,calc((100cqh - 74px - var(--name-h) - 14px)/.79));inset:auto auto max(18px,calc(74px - var(--h)*.08)) 50%;width:auto;height:var(--h);max-width:none;object-fit:fill;filter:none;transform:translateX(-50%);-webkit-mask-image:linear-gradient(#0000,#000 14%,#000 90%,#0000),linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000);-webkit-mask-composite:source-in;mask-image:linear-gradient(#0000,#000 14%,#000 90%,#0000),linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000);mask-composite:intersect}
+ .week-grid .week-card.week-card.cardio-card .muscleart-card{transform:translateX(-46.5%)}
+ .week-grid .week-card.week-card.stretch-card .muscleart-card{transform:translateX(-51.2%)}
  .week-grid .week-card.week-card :is(.dmeta,.week-action){min-height:46px;margin-top:auto;padding:4px 10px;border-radius:12px;font-size:15px;line-height:1.3}
  .week-grid .week-card.day .done{margin-top:0;font-size:12px}
 }
@@ -9267,10 +9265,11 @@ const CTL_ICONS={
  prev:'<path d="M19 12H5.5M11.5 5.5 5 12l6.5 6.5"/>',next:'<path d="M5 12h13.5M12.5 5.5 19 12l-6.5 6.5"/>',
  // For pages whose list runs downwards.
  up:'<path d="M12 19V5.5M5.5 11.5 12 5l6.5 6.5"/>',down:'<path d="M12 5v13.5M5.5 12.5 12 19l6.5-6.5"/>',
+ history:'<path d="M3.6 12.6A8.5 8.5 0 1 0 6.1 6M3.6 4.2v4.6h4.6M12 7.6V12l3.1 2"/>',
  again:'<path d="M5 12a7 7 0 1 0 2.3-5.2M7 3v4h4"/>',done:'<path d="M5 12.8l4.6 4.6L19 7.4"/>'
 };
 const ctlLabel=(icon,text,after)=>{
- const svg='<svg viewBox="0 0 24 24" aria-hidden="true">'+CTL_ICONS[icon]+'</svg>',word='<span>'+text+'</span>';
+ const svg='<svg viewBox="0 0 24 24" aria-hidden="true">'+CTL_ICONS[icon]+'</svg>',word='<span class="ctl-word">'+text+'</span>';
  return after?word+svg:svg+word;
 };
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g,
@@ -9495,7 +9494,7 @@ function routineView() {
   return '<button class="routine-step" data-rstep="'+i+'" aria-current="'+(i===routine.step)+'">' +
   '<span class="rsn">'+String(i+1).padStart(2,'0')+'</span><span><b>'+esc(name)+'</b>'+(side?'<span class="step-side">'+esc(side)+'</span>':'')+'</span><span class="rtime">'+esc(s.dose)+'</span></button>';
  }).join('');
- const backLabel=routine.id==='cooldown'?'<span>រំលងទៅប្រវត្តិ</span>':ctlLabel('prev',planned?'តារាង':'ត្រឡប់');
+ const backLabel=routine.id==='cooldown'?ctlLabel('history','រំលងទៅប្រវត្តិ'):ctlLabel('prev',planned?'តារាង':'ត្រឡប់');
  const leftVideo=step.flip&&ROUTINE_MEDIA[step.video+'-left'];
  const video=leftVideo||ROUTINE_MEDIA[step.video]||'';
  const flip=!!step.flip&&!leftVideo;
@@ -9508,9 +9507,9 @@ function routineView() {
   '<h3 class="video-exercise-title">'+esc(stepName)+'</h3></div>' +
   '<div class="routine-run guided-run"><div class="routine-clock'+(routine.left?'':' is-text')+'" id="routineclock">'+(routine.left?routineTime(routine.left):'រួចរាល់')+'</div>' +
   '<div class="routine-progress"><i id="routinebar" style="width:'+progress.toFixed(1)+'%"></i></div>' +
-  '<div class="routine-actions"><button class="ctl" id="routineprev"'+(routine.step===0?' disabled':'')+'>'+ctlLabel('up','មុន')+'</button>' +
+  '<div class="routine-actions"><button class="ctl" id="routineprev" title="មុន"'+(routine.step===0?' disabled':'')+'>'+ctlLabel('up','មុន')+'</button>' +
   '<button class="routine-play ctl ctl-go" id="routineplay" aria-pressed="'+routine.running+'">'+(routine.running?ctlLabel('pause','ផ្អាក'):ctlLabel('play','ចាប់ផ្ដើម'))+'</button>' +
-  '<button class="ctl" id="routinenext">'+(routine.step===data.steps.length-1?ctlLabel('done','បញ្ចប់'):ctlLabel('down','បន្ទាប់',true))+'</button></div></div>' +
+  '<button class="ctl" id="routinenext" title="'+(routine.step===data.steps.length-1?'បញ្ចប់':'បន្ទាប់')+'">'+(routine.step===data.steps.length-1?ctlLabel('done','បញ្ចប់'):ctlLabel('down','បន្ទាប់',true))+'</button></div></div>' +
   '<div class="routine-list step-list">'+list+'</div></article></div></section>';
 }
 function bindRoutine() {
@@ -9656,7 +9655,7 @@ function sessionView() {
   (anim.mode === 'mov' ? '<button class="playbtn ctl" id="playbtn" aria-label="ផ្អាក ឬចាក់វីដេអូ">' + playLabel + '</button>' +
    (unilateral ? '<div class="seg ctl-switch" id="side"><button data-s="0" aria-pressed="' + (anim.side === 0) + '">ស្ដាំ</button><button data-s="1" aria-pressed="' + (anim.side === 1) + '">ឆ្វេង</button></div>' : '') : '');
  const mobilePlay='<button type="button" class="playbtn mobile-playbtn ctl" id="mobileplaybtn" aria-label="ផ្អាក ឬចាក់វីដេអូ">'+playLabel+'</button>';
- const weightStep=(id,label,text,off,path)=>'<button id="'+id+'" class="weight-step" aria-label="'+label+'"'+(off?' disabled':'')+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg><span>'+text+'</span></button>';
+ const weightStep=(id,label,text,off,path)=>'<button id="'+id+'" class="weight-step" aria-label="'+label+'" title="'+text+'"'+(off?' disabled':'')+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg></button>';
  const weightGuide=!recommendation?'':recommendation.guide.bodyweight?
   '<div class="weight-guide bodyweight-guide"><div class="weight-guide-head"><span class="weight-guide-label">ទម្ងន់</span><strong id="recommendedweight" class="weight-amount weight-body">'+esc(recommendation.label)+'</strong></div></div>':
   '<div class="weight-guide weight-stepper">'+weightStep('heavyweightbtn','ធ្ងន់ពេក បន្ថយទម្ងន់ណែនាំ','ធ្ងន់ពេក',recommendation.previous==null,'M5 12h14')+
@@ -9667,10 +9666,10 @@ function sessionView() {
  const prescribedReps=choice==='barbell' && item.ex==='goblet-squat'?'8–12':item.reps;
 
  return '<section class="routine-view lifting-view"><header class="routine-head lifting-head">' +
-  '<div class="lifting-toolbar"><button class="ctl" id="backbtn">'+ctlLabel('prev','តារាង')+'</button><div class="lifting-heading-row"><span class="lab session-day-tag"><span class="session-day-main"><span class="session-day-prefix">ថ្ងៃទី</span><span class="session-day-number">' + weekDay + '</span></span><span class="session-day-separator"> · </span><span class="session-day-kind">លើកទម្ងន់</span></span>' +
+  '<div class="lifting-toolbar"><button class="ctl" id="backbtn" title="តារាង">'+ctlLabel('prev','តារាង')+'</button><div class="lifting-heading-row"><span class="lab session-day-tag"><span class="session-day-main"><span class="session-day-prefix">ថ្ងៃទី</span><span class="session-day-number">' + weekDay + '</span></span><span class="session-day-separator"> · </span><span class="session-day-kind">លើកទម្ងន់</span></span>' +
   '<div class="lifting-title"><h2>' + esc(day.name_km) + '</h2><p><span class="lifting-session-kind">លើកទម្ងន់<i aria-hidden="true">·</i></span><span class="lifting-focus">' + esc(day.focus_km) + '</span></p></div></div>' +
   '<div class="lifting-head-actions">' +
-   '<button class="ctl ctl-go" id="finishsession">'+ctlLabel('done','បញ្ចប់វគ្គ')+'</button></div></div></header>' +
+   '<button class="ctl ctl-go" id="finishsession" title="បញ្ចប់វគ្គ">'+ctlLabel('done','បញ្ចប់វគ្គ')+'</button></div></div></header>' +
   '<div class="routine-layout lifting-layout"><article class="routine-main lifting-main">' +
    '<div class="routine-demo lifting-demo' + (item.ex === 'dead-bug' && (anim.mode !== 'mov' || ex.movKind !== 'generated') ? ' dead-bug-video' : '') + '"><div class="stagehost' + (anim.mode === 'play' ? ' playing' : '') +
     (anim.mode === 'photo' && ex.photo ? ' photo' : '') + (anim.mode === 'mov' && ex.mov ? ' mov' : '') + '" id="stagehost">' +
@@ -9683,7 +9682,7 @@ function sessionView() {
     '<div class="tracker'+(item.sides?' paired-tracker':'')+'" data-top-reps="'+topReps(prescribedReps)+'"><div class="thead"><span class="lab">កត់ត្រា</span><span class="prescribe">' + item.sets + ' × ' + esc(prescribedReps) + (item.sides?' /ម្ខាង':'') + '</span></div><div class="tracker-sets">' + rows +
     '</div></div></div>' +
    '<div class="routine-run lifting-run"><div class="controls">' + playControls + '<div class="sp sp-before-equipment"></div>' + equipmentSwitch + '<div class="sp"></div><div class="navrow">' +
-    '<button id="prevbtn" class="ctl" aria-label="មុន"' + (exIdx === 0 ? ' disabled' : '') + '>'+ctlLabel('prev','មុន')+'</button><button id="nextbtn" class="primary ctl ctl-go">'+ctlLabel('next','បន្ទាប់',true)+'</button></div></div></div>' +
+    '<button id="prevbtn" class="ctl" aria-label="មុន" title="មុន"' + (exIdx === 0 ? ' disabled' : '') + '>'+ctlLabel('prev','មុន')+'</button><button id="nextbtn" class="primary ctl ctl-go" title="បន្ទាប់">'+ctlLabel('next','បន្ទាប់',true)+'</button></div></div></div>' +
   '</article><div class="routine-list lifting-list">' + list + '</div></div></section>';
 }
 
