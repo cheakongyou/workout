@@ -609,26 +609,6 @@ button:not(:disabled):active,.week-card:active{transform:scale(.975)}
 .muscle-art-frame{display:contents}
 .muscle-art-label{display:none}
 .exercise-muscle-art{display:block;width:100%;height:128px;aspect-ratio:16/9;margin:2px 0 12px;object-fit:contain;object-position:center;border:1px solid var(--training-rule);border-radius:7px;background:#101216;box-shadow:0 8px 18px -14px rgba(0,0,0,.7)}
-/* Do not crop target anatomy panels. The full highlighted region must remain
-   visible in narrow desktop sidebars and in the wider mobile detail view. */
-.exercise-muscle-art.muscle-target-map{object-fit:contain;object-position:center;background:#101216;padding:0}
-/* Focus panels were cropped with a safe vertical margin around every red
-   target, so they can fill the card without the empty side pillars created by
-   contain at wider viewport sizes. */
-.exercise-muscle-art[class*="openai-focus"]{object-fit:cover}
-/* Posterior-chain and calf maps span a long vertical region. Keep the complete
-   highlighted chain visible instead of enlarging them enough to cut it off. */
-.exercise-muscle-art.safe-contain{object-fit:contain}
-/* The calf panel is already a tight landscape crop of both calves. Filling the
-   card only trims unused dark background at the sides, never the red muscle. */
-.exercise-muscle-art.calves-focus{object-fit:cover}
-/* RDL needs a taller posterior-chain frame: it keeps the erectors, glutes,
-   and hamstrings readable without shrinking a full-body portrait. */
-.exercise-muscle-art.rdl-wide{height:auto;aspect-ratio:auto;object-fit:cover}
-.exercise-muscle-art.rdl-skin-overlay{object-fit:contain;background:#101216}
-/* New 3:2 anatomy panels have a fixed neutral-gray field, including any
-   space added by contain at the card edges. */
-.exercise-muscle-art.gray-panel{height:auto;aspect-ratio:16/9;object-fit:cover;background:#303234}
 /* The left-side variants mirror the same one-leg anatomy target. */
 .exercise-muscle-art.flip-x{transform:scaleX(-1)}
 .lifting-copy .tracker{background:var(--training-panel-2);border-color:var(--training-rule);color:var(--training-ink)}
@@ -1031,18 +1011,9 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
 /* Keep original anatomy colors inside the shared 16:9 frame. Desktop video
    and anatomy begin at the same grid edge, independent of tracker height. */
 .lifting-copy .muscle-art-frame{display:block;position:relative;flex-shrink:0;width:100%;height:auto;aspect-ratio:16/9;overflow:hidden;margin:0 0 12px;border:1px solid var(--carmine-bright);border-left:5px solid var(--carmine-bright);border-radius:14px;background:#303234;isolation:isolate;box-shadow:0 10px 28px rgba(0,0,0,.22)}
-.lifting-copy .muscle-art-frame::after{content:"";position:absolute;inset:auto 0 0;height:38%;z-index:1;background:linear-gradient(transparent,rgba(0,0,0,.72));pointer-events:none}
+.lifting-copy .muscle-art-frame::after{content:"";position:absolute;inset:auto 0 0;height:30%;z-index:1;background:linear-gradient(transparent,rgba(0,0,0,.5));pointer-events:none}
 .lifting-copy .muscle-art-label{display:block;position:absolute;z-index:2;left:12px;bottom:9px;max-width:calc(100% - 24px);color:#fff;font-size:clamp(13px,1.25vw,18px);font-weight:750;line-height:1.2;overflow-wrap:anywhere;text-shadow:0 1px 3px #000,0 0 9px #000;pointer-events:none}
-.lifting-copy .muscle-art-frame .exercise-muscle-art{position:absolute;inset:0;display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:center;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;mix-blend-mode:normal}
-.lifting-copy .muscle-art-frame .muscle-art-section-chest-openai-focus,
-.lifting-copy .muscle-art-frame .muscle-art-section-incline-upper-chest,
-.lifting-copy .muscle-art-frame .muscle-art-section-shoulder-openai-focus,
-.lifting-copy .muscle-art-frame .muscle-art-section-lateral-openai-focus,
-.lifting-copy .muscle-art-frame .muscle-art-section-biceps-openai-focus,
-.lifting-copy .muscle-art-frame .muscle-art-section-rear-delt-openai{object-position:center top}
-.lifting-copy .muscle-art-frame .muscle-art-section-row-openai-focus,
-.lifting-copy .muscle-art-frame .muscle-art-section-plank-openai-focus{object-position:center 25%}
-.lifting-copy .muscle-art-frame .muscle-art-section-triceps-openai-focus{object-position:center bottom}
+.lifting-copy .muscle-art-frame .exercise-muscle-art{position:absolute;inset:0 -100%;display:block;width:auto;max-width:none;height:100%;aspect-ratio:auto;margin:0 auto;padding:0;border:0;border-radius:0;background:none;box-shadow:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
 @media (max-width:700px), (max-height:500px) and (max-width:950px){
  .lifting-copy .muscle-art-frame{grid-column:1;align-self:start;justify-self:stretch;margin:0}
  .lifting-copy .muscle-art-label{left:7px;bottom:6px;max-width:calc(100% - 14px);font-size:clamp(10px,2.7vw,13px);line-height:1.15}
@@ -9405,6 +9376,9 @@ const MUSCLE_ART = {"upper-a":"muscle/generated/day-1-upper-a-card.webp","lower-
 /* The source image is chosen by anatomy view (front/back); the focus class
    chooses the exact region for each exercise instead of repeating one whole-day
    upper/lower picture for every card. */
+// The background colour at each picture's sides (top, middle, bottom). It carries on
+// beside the picture, which is always shown whole instead of being cut to fill the box.
+const MUSCLE_ART_SIDES = {"section-chest-openai-focus":"#0f1014,#0f1013,#0f1013","section-incline-upper-chest":"#131217,#131217,#121117","section-shoulder-openai-focus":"#292929,#292929,#292929","section-row-openai-focus":"#0f1013,#0f1014,#0e1013","section-lateral-openai-focus":"#2a2a29,#2a2a29,#2a2a29","section-triceps-openai-focus":"#252526,#242526,#242526","section-bss-gray-overlay-openai":"#38383a,#38383a,#3f3f41","section-rdl-gray-overlay-openai":"#343537,#343639,#343538","section-goblet-gray-overlay-openai":"#343537,#343538,#343537","section-calves-openai-focus-v2":"#29292b,#2a2a2b,#2a2a2b","section-plank-openai-focus":"#0f1014,#0f1014,#0f1114","section-crunch-openai":"#272829,#272829,#27282a","section-pullover-approved":"#343537,#323336,#313234","section-bench-fly-approved":"#302f2f,#313030,#242424","section-rear-delt-openai":"#0f1013,#0f1013,#0f1013","section-biceps-openai-focus":"#0f1013,#101114,#0f1013","section-hammer-approved":"#28282a,#252527,#1c1c1f","section-single-leg-rdl-gray-overlay-openai":"#36373a,#36373a,#36373a","section-reverse-lunge-gray-overlay-openai":"#38383a,#38393b,#434446","section-leg-raise-openai-focus":"#1a1a1c,#171719,#141415","section-dead-bug-openai-focus":"#1b1b1c,#18181a,#151515"};
 const EXERCISE_MUSCLE_VISUAL = {
  'floor-press': ['section-chest-openai-focus','target-map'],
  'incline-dumbbell-press': ['section-incline-upper-chest','target-map'],
@@ -9733,7 +9707,7 @@ function sessionView() {
     (formVideo ? '<div class="tutorialwrap"><video id="tutorial" src="' + formVideo + '"'+(repeatedForm?' muted loop':'')+' playsinline preload="metadata"></video>' + formLesson + '</div>' : '') +
     '<div class="poslab b"><b>ចប់</b><span>end</span></div></div><h3 class="video-exercise-title">' + esc(exerciseDisplayName(ex) + sideName(item)) + '</h3></div>' +
    '<div class="routine-copy lifting-copy' + (item.sides?' paired-copy':'') + '">' +
-    '<div class="exercise-intro">'+mobilePlay+'</div><div class="muscle-art-frame"><img decoding="sync" class="exercise-muscle-art muscle-' + muscleVisual[1] + ' muscle-art-' + muscleVisual[0] + '" src="' + esc(MUSCLE_ART[muscleVisual[0]] || '') + '" alt="សាច់ដុំគោលដៅ: ' + esc(ex.target_km || '') + '"><span class="muscle-art-label">' + esc(ex.target_km || '') + '</span></div>' + weightGuide +
+    '<div class="exercise-intro">'+mobilePlay+'</div><div class="muscle-art-frame"'+(MUSCLE_ART_SIDES[muscleVisual[0]]?' style="background:linear-gradient('+MUSCLE_ART_SIDES[muscleVisual[0]]+')"':'')+'><img decoding="sync" class="exercise-muscle-art muscle-' + muscleVisual[1] + ' muscle-art-' + muscleVisual[0] + '" src="' + esc(MUSCLE_ART[muscleVisual[0]] || '') + '" alt="សាច់ដុំគោលដៅ: ' + esc(ex.target_km || '') + '"><span class="muscle-art-label">' + esc(ex.target_km || '') + '</span></div>' + weightGuide +
     '<div class="tracker'+(item.sides?' paired-tracker':'')+'"><div class="thead"><span class="lab">កត់ត្រា</span><span class="prescribe">' + item.sets + ' × ' + esc(prescribedReps) + (item.sides?' /ម្ខាង':'') + '</span></div><div class="tracker-sets">' + rows +
     '</div></div></div>' +
    '<div class="routine-run lifting-run"><div class="controls">' + videoMode + '<div class="sp sp-before-equipment"></div>' + equipmentSwitch + '<div class="sp"></div><div class="navrow">' +
