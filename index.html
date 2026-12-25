@@ -494,8 +494,6 @@ button:not(:disabled):active,.week-card:active{transform:scale(.975)}
 .routine-instruction{font-size:17px; line-height:1.65; color:var(--training-muted); max-width:58ch}
 .routine-dose{margin-top:12px; color:var(--routine-accent-bright); font-size:17px; font-weight:650}
 .routine-clock{font-variant-numeric:tabular-nums; font-size:clamp(44px,4.2vw,64px); line-height:1; font-weight:650; letter-spacing:-.04em}
-.routine-progress{height:5px; margin:0; border-radius:9px; overflow:hidden; background:var(--training-panel-3)}
-.routine-progress i{display:block; height:100%; width:0; background:var(--routine-accent); transition:width .25s linear}
 .routine-actions{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
 .routine-actions button{border:1px solid var(--training-rule); border-radius:4px; padding:8px 15px; color:var(--training-muted)}
 .routine-actions button:hover:not(:disabled){border-color:var(--routine-accent-bright); color:var(--training-ink)}
@@ -1082,8 +1080,6 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
 .guided-view .guided-run{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 14px;margin:0;padding:0}
 .guided-run .routine-clock{white-space:nowrap}
 .guided-run .routine-clock.is-text{font-size:24px;letter-spacing:0;line-height:1.4}
-.guided-run .routine-progress{grid-column:1/-1;margin:0;height:5px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}
-.guided-run .routine-progress i{border-radius:9px;background:var(--routine-accent-bright)}
 /* Each half is just as wide as its word. */
 /* The three buttons stand at the right of the time, as they do beside the exercise name. */
 .guided-view .guided-run .routine-actions{grid-column:2;grid-row:1;display:flex;align-items:center;margin:0}
@@ -1108,7 +1104,6 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
  .guided-main>.guided-demo{max-height:calc(100cqh - var(--below-demo) - var(--name-room))}
  .guided-view .guided-run{gap:0 18px}
  .guided-run .routine-clock{grid-column:1;grid-row:1}
- .guided-run .routine-progress{position:absolute;inset:-9px 0 auto}
  /* The list sits at the middle of the video's height. A list too long for that
     fills the space between the back and play buttons; fitBleed measures it all.
     It is only as wide as its longest name needs, with equal space to the picture's faded
@@ -1270,13 +1265,13 @@ header.top{justify-content:flex-end}
  :is(#app,.edge-back-preview){--ctl-h:46px;--ctl-font:16px;--ctl-pad:15px;--ctl-r:14px}
 }
 @media (min-width:701px) and (max-width:1080px) and (min-height:501px), (min-width:951px) and (max-width:1080px){
- .lifting-view{--name-size:calc(var(--demo-w,360px)*.052);--ctl-h:40px}
+ .lifting-view{--name-size:calc(var(--demo-w,360px)*.052)}
  .lifting-run .navrow.navrow,.lifting-run .controls.controls{gap:6px}
  :is(#app,.edge-back-preview) .lifting-run .ctl-switch.ctl-switch button[data-equipment]{min-width:0;padding:0 5px}
 }
 @media (max-width:700px), (max-height:500px) and (max-width:950px){
  :is(#app,.edge-back-preview){--ctl-h:42px;--ctl-font:14px;--ctl-pad:12px;--ctl-r:13px}
- :is(#app,.edge-back-preview) .exercise-intro>.equipment-switch.ctl-switch{width:clamp(54px,calc((100vw - 24px)*.592 - 3*var(--ctl-h) - 22px),110px);padding:3px;gap:1px}
+ :is(#app,.edge-back-preview) .exercise-intro>.equipment-switch.ctl-switch{width:clamp(54px,calc((100vw - 24px)*.592 - 3*var(--nav-w) - 22px),110px);padding:3px;gap:1px}
  /* That width is what the longest name with a switch, Bent-Over Row, leaves beside the buttons. */
  :is(#app,.edge-back-preview) .exercise-intro>.equipment-switch.ctl-switch button[data-equipment]{padding:0 2px}
  :is(#app,.edge-back-preview) .exercise-intro{gap:7px}
@@ -1284,6 +1279,7 @@ header.top{justify-content:flex-end}
  .guided-run .routine-actions.routine-actions{gap:8px}
 }
 @media (max-width:424px){
+ .guided-run .routine-clock.is-text{font-size:20px}
  :is(#app,.edge-back-preview){--ctl-h:38px;--ctl-font:13px;--ctl-pad:9px;--ctl-r:12px}
  :is(#app,.edge-back-preview) .exercise-intro .ctl{gap:5px}
  :is(#app,.edge-back-preview) .exercise-intro .ctl-switch.ctl-switch{padding:3px;gap:1px}
@@ -1297,7 +1293,16 @@ header.top{justify-content:flex-end}
  :is(#app,.edge-back-preview) .exercise-intro .icon-dumbbells{width:22px}
  :is(#app,.edge-back-preview) .exercise-intro .icon-barbell{width:26px}
 }
-/* The three buttons beside the time are larger and wider: they are pressed mid-exercise. */
+/* The three buttons under the video are larger and wider: they are pressed mid-exercise.
+   On a phone they take what the longest name leaves, less where the switch stands too. */
+:is(#app,.edge-back-preview) .lifting-main{--ctl-h:56px;--ctl-r:16px;--nav-w:82px}
+:is(#app,.edge-back-preview) .lifting-main .navrow .ctl.ctl{width:var(--nav-w)}
+@media (max-width:1080px){:is(#app,.edge-back-preview) .lifting-main{--ctl-h:46px;--nav-w:clamp(42px,6.2vw,66px)}}
+@media (max-width:700px), (max-height:500px) and (max-width:950px){
+ :is(#app,.edge-back-preview) .lifting-main{--ctl-h:50px;--nav-w:clamp(48px,14.4vw,64px)}
+ :is(#app,.edge-back-preview) .exercise-intro.has-equipment{--nav-w:clamp(36px,10.7vw,56px)}
+}
+/* So are the three beside the time. */
 :is(#app,.edge-back-preview) .guided-run{--ctl-h:56px;--ctl-r:16px}
 :is(#app,.edge-back-preview) .guided-run .ctl.ctl{width:82px}
 @media (max-width:700px), (max-height:500px) and (max-width:950px){
@@ -9510,9 +9515,6 @@ function finishRoutine() {
 function routineView() {
  const data=routineData(routine.id),step=data.steps[routine.step];
  const planned={stretch:3,cardio:6}[routine.id];
- const total=data.steps.reduce((n,s)=>n+s.seconds,0);
- const done=data.steps.slice(0,routine.step).reduce((n,s)=>n+s.seconds,0)+(step.seconds-routine.left);
- const progress=Math.max(0,Math.min(100,done/total*100));
  const list=data.steps.map((s,i)=>{
   const [name,side]=s.name.split(' · ');
   return '<button class="routine-step" data-rstep="'+i+'" aria-current="'+(i===routine.step)+'">' +
@@ -9530,7 +9532,6 @@ function routineView() {
   '<div class="routine-demo guided-demo"><div class="guided-stage"><video class="routine-video" data-flip="'+(flip?'true':'false')+'" src="'+esc(video)+'" autoplay muted loop playsinline preload="auto"></video></div>' +
   '<h3 class="video-exercise-title">'+esc(stepName)+'</h3></div>' +
   '<div class="routine-run guided-run"><div class="routine-clock'+(routine.left?'':' is-text')+'" id="routineclock">'+(routine.left?routineTime(routine.left):'រួចរាល់')+'</div>' +
-  '<div class="routine-progress"><i id="routinebar" style="width:'+progress.toFixed(1)+'%"></i></div>' +
   '<div class="routine-actions"><button class="ctl" id="routineprev" title="មុន"'+(routine.step===0?' disabled':'')+'>'+ctlLabel('up','មុន')+'</button>' +
   '<button class="routine-play ctl ctl-go" id="routineplay" aria-pressed="'+routine.running+'">'+(routine.running?ctlLabel('pause','ផ្អាក'):ctlLabel('play','ចាប់ផ្ដើម'))+'</button>' +
   '<button class="ctl" id="routinenext" title="'+(routine.step===data.steps.length-1?'បញ្ចប់':'បន្ទាប់')+'">'+(routine.step===data.steps.length-1?ctlLabel('done','បញ្ចប់'):ctlLabel('down','បន្ទាប់',true))+'</button></div></div>' +
@@ -9543,13 +9544,10 @@ function bindRoutine() {
  let exiting=false,disposed=false,exitPlayAttempt=0;
  const active=()=>!disposed&&view==='routine'&&routine.id===boundId&&routine.step===boundStep&&demo?.isConnected;
  const paint=()=>{
-  const clock=document.getElementById('routineclock'),bar=document.getElementById('routinebar'),play=document.getElementById('routineplay');
+  const clock=document.getElementById('routineclock'),play=document.getElementById('routineplay');
   if(!clock)return;
-  const step=data.steps[routine.step],total=data.steps.reduce((n,s)=>n+s.seconds,0);
-  const done=data.steps.slice(0,routine.step).reduce((n,s)=>n+s.seconds,0)+(step.seconds-routine.left);
   clock.classList.toggle('is-text',exiting||!routine.left);
   clock.textContent=exiting?'កំពុងក្រោកឡើង':(routine.left?routineTime(routine.left):'រួចរាល់');
-  bar.style.width=Math.max(0,Math.min(100,done/total*100)).toFixed(1)+'%';
   const playState=routine.running?['pause','ផ្អាក']:exiting?['play','បន្ត']:routine.left?['play','ចាប់ផ្ដើម']:['done','រួចរាល់'];
   if(play.dataset.state!==playState.join()){play.dataset.state=playState.join();play.innerHTML=ctlLabel(...playState);}
   play.setAttribute('aria-pressed',String(routine.running));
