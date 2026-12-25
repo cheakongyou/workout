@@ -542,7 +542,7 @@ button:not(:disabled):active,.week-card:active{transform:scale(.975)}
 .routine-list{min-height:0; overflow:auto; display:flex; flex-direction:column; gap:8px}
 .routine-list .routine-step{flex:0 0 auto; min-height:60px}
 .routine-step{display:grid; grid-template-columns:34px 1fr auto; gap:11px; align-items:center; text-align:left; padding:10px 13px; border:1px solid var(--rule); border-radius:6px; background:var(--surface)}
-.routine-step:hover{border-color:var(--routine-accent-bright)}.routine-step[aria-current="true"]{border-color:var(--routine-accent); box-shadow:inset 3px 0 var(--routine-accent)}
+.routine-step:hover{border-color:var(--routine-accent-bright)}.routine-step[aria-current="true"]{border-color:var(--routine-accent)}
 .routine-step .rsn{display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:var(--surface-2); color:var(--ink-3); font-size:12px}
 .routine-step[aria-current="true"] .rsn{background:var(--routine-accent); color:var(--routine-accent-ink)}
 .routine-step b{display:block; font-size:15px}.routine-step small{display:block; color:var(--ink-3); margin-top:2px; line-height:1.4}
@@ -677,18 +677,18 @@ button:not(:disabled):active,.week-card:active{transform:scale(.975)}
 .lifting-list .routine-step{min-height:60px;grid-template-columns:34px minmax(0,1fr) auto}
 .lifting-list .routine-step.partial{border-color:color-mix(in srgb,var(--partial-accent) 68%,var(--training-rule));background:color-mix(in srgb,var(--partial-accent) var(--partial-fill),var(--surface))}
 .lifting-list .routine-step.partial:hover{border-color:color-mix(in srgb,var(--partial-accent) 68%,var(--training-rule))}
-.lifting-list .routine-step.partial[aria-current="true"]{border-color:color-mix(in srgb,var(--partial-accent) 68%,var(--training-rule));background:color-mix(in srgb,var(--partial-accent) var(--partial-fill),var(--surface));box-shadow:inset 5px 0 var(--partial-accent)}
+.lifting-list .routine-step.partial[aria-current="true"]{border-color:color-mix(in srgb,var(--partial-accent) 68%,var(--training-rule));background:color-mix(in srgb,var(--partial-accent) var(--partial-fill),var(--surface))}
 .lifting-list .routine-step.partial .rtime{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:4px 10px;border:1px solid var(--partial-accent);border-radius:999px;background:color-mix(in srgb,var(--partial-accent) var(--partial-badge-fill),var(--surface));color:var(--partial-accent);font-size:14px;font-weight:800}
 .lifting-list .routine-step.partial .rsn{background:color-mix(in srgb,var(--partial-accent) 18%,var(--surface-2));color:var(--partial-accent);font-weight:800}
 .lifting-list .routine-step.complete{border-color:var(--routine-green);background:color-mix(in srgb,var(--routine-green) 19%,var(--surface))}
 .lifting-list .routine-step.complete:hover{border-color:var(--routine-green)}
-.lifting-list .routine-step.complete[aria-current="true"]{border-color:var(--routine-green);background:color-mix(in srgb,var(--routine-green) 19%,var(--surface));box-shadow:inset 5px 0 var(--routine-green)}
+.lifting-list .routine-step.complete[aria-current="true"]{border-color:var(--routine-green);background:color-mix(in srgb,var(--routine-green) 19%,var(--surface))}
 .lifting-list .routine-step.complete .rtime{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:4px 10px;border:1px solid var(--routine-green-bright);border-radius:999px;background:linear-gradient(135deg,#118B4F,var(--routine-green));color:#fff;font-size:14px;font-weight:800;animation:completed-glow 2.4s ease-in-out infinite}
 .lifting-list .routine-step.complete .rsn{background:var(--routine-green);color:#07160D;font-weight:800}
 @keyframes completed-glow{0%,100%{box-shadow:0 0 0 0 rgba(32,207,120,.3),0 0 9px rgba(32,207,120,.22)}50%{box-shadow:0 0 0 5px rgba(32,207,120,0),0 0 19px rgba(32,207,120,.58)}}
 @media (prefers-reduced-motion:reduce){.lifting-list .routine-step.complete .rtime{animation:none}}
 .lifting-list .lifting-guide{--entry-accent:var(--good);border-color:color-mix(in srgb,var(--entry-accent) 45%,#2D323A);background:color-mix(in srgb,var(--entry-accent) 7%,var(--surface))}
-.lifting-list .lifting-guide:hover{border-color:var(--entry-accent);box-shadow:inset 3px 0 var(--entry-accent),0 6px 18px -14px var(--entry-accent);transform:none;filter:brightness(1.06)}
+.lifting-list .lifting-guide:hover{border-color:var(--entry-accent);box-shadow:0 6px 18px -14px var(--entry-accent);transform:none;filter:brightness(1.06)}
 .lifting-list .lifting-guide .rsn{border:1px solid color-mix(in srgb,var(--entry-accent) 62%,transparent);background:color-mix(in srgb,var(--entry-accent) 13%,var(--surface-2));color:var(--entry-accent)}
 .lifting-list .lifting-guide .rtime{color:var(--entry-accent)}
 .lifting-list .warmup-step{--entry-accent:var(--routine-yellow)}
@@ -976,8 +976,9 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
 .muscle-art-frame,.exercise-muscle-art{border-color:var(--glass-edge);border-radius:14px}
 .muscle-art-frame{border-color:var(--carmine-bright);border-left:5px solid var(--carmine-bright);box-shadow:0 10px 28px rgba(0,0,0,.22)}
 .routine-step{border-color:var(--glass-edge);border-radius:14px;background:var(--glass-fill)}
-.routine-step[aria-current="true"]{box-shadow:inset 4px 0 var(--routine-accent),0 7px 20px rgba(0,0,0,.15)}
-.lifting-list .routine-step.partial[aria-current="true"],.lifting-list .routine-step.complete[aria-current="true"]{box-shadow:inset 4px 0 var(--partial-accent,var(--routine-green))}
+/* Selected card: an even thin outline, a wash of its colour and a soft glow. */
+.routine-list .routine-step[aria-current="true"]{--selected:var(--routine-accent-bright);border-color:color-mix(in srgb,var(--selected) 78%,transparent);background:linear-gradient(100deg,color-mix(in srgb,var(--selected) 30%,#141b27),color-mix(in srgb,var(--selected) 9%,#141b27) 75%);box-shadow:0 8px 22px -12px var(--selected)}
+.lifting-list .routine-step.partial[aria-current="true"],.lifting-list .routine-step.complete[aria-current="true"]{--selected:var(--partial-accent,var(--routine-green));border-color:var(--selected);box-shadow:0 8px 22px -12px var(--selected)}
 .weight-guide{border-color:rgba(255,85,100,.53);border-radius:15px;background:linear-gradient(145deg,rgba(255,70,91,.13),rgba(36,32,44,.45) 45%,rgba(19,25,37,.62));box-shadow:inset 3px 0 var(--carmine-bright),0 9px 24px rgba(0,0,0,.15)}
 .rep-field,.history select{border-color:var(--glass-edge);border-radius:10px;background:var(--glass-fill);box-shadow:none}
 .data-menu>div,.confirm-dialog{-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%)}
@@ -1255,6 +1256,7 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
 .routine-view .routine-list .routine-step .rsn{display:grid;place-items:center;width:var(--plate);height:var(--plate);border:0;border-left:3px solid var(--step-number-accent);border-radius:0;clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)));background:linear-gradient(135deg,color-mix(in srgb,var(--step-number-accent) 30%,#182333),#182333 70%);color:#eaf0f8;font-size:calc(var(--plate)*.55);font-weight:900;font-style:italic;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
 .routine-view .routine-list .routine-step[aria-current="true"]:not(.partial):not(.complete) .rsn{background:linear-gradient(135deg,color-mix(in srgb,var(--routine-accent-bright) 88%,#fff),var(--routine-accent-bright));color:var(--routine-accent-ink)}
 .lifting-view .routine-list .routine-step[aria-current="true"]:not(.partial):not(.complete) .rsn{background:linear-gradient(135deg,#ff4c59,#c81426);color:#fff}
+.lifting-view .routine-list .routine-step[aria-current="true"]:is(.partial,.complete) .rsn{background:linear-gradient(135deg,color-mix(in srgb,var(--selected) 88%,#fff),var(--selected));color:#0b1510}
 .routine-view .routine-list .routine-step.lifting-guide .rsn{color:var(--step-number-accent)}
 @media (max-width:700px), (max-height:500px) and (max-width:950px){
  .routine-view .routine-list .routine-step{--plate:32px;--cut:6px;grid-template-columns:var(--plate) minmax(0,1fr);column-gap:9px}
@@ -1424,12 +1426,10 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
  .guided-run .place-switch{grid-column:3;grid-row:1}
  .guided-view .guided-run .routine-actions{grid-column:4;grid-row:1;display:flex}
  .guided-view .guided-run .routine-actions button{width:auto;padding-inline:16px}
- /* The list starts level with the back button and ends level with the play
-    buttons; fitBleed measures both. The header lets clicks through to it. */
- .guided-view .routine-list.step-list{position:absolute;top:calc(-1*var(--list-rise,58px));left:0;right:0;width:auto;height:var(--list-height,100cqh);gap:6px;padding:0 2px;overflow-y:auto;scrollbar-width:thin}
+ /* The list sits at the middle of the video's height. A list too long for that
+    fills the space between the back and play buttons; fitBleed measures it all. The header lets clicks through to it. */
+ .guided-view .routine-list.step-list{position:absolute;top:calc(-1*var(--list-rise,58px));left:0;right:0;width:auto;height:var(--list-height,100cqh);gap:6px;padding:var(--list-offset,0px) 2px 0;overflow-y:auto;scrollbar-width:thin}
  .guided-view .routine-list.step-list .routine-step{flex:0 1 58px;min-height:auto;overflow:visible;padding-block:4px}
- /* Only a list long enough to reach the play buttons stretches to end level with them. */
- .guided-view .routine-list.step-list:has(.routine-step:nth-child(11)) .routine-step{flex:1 0 auto;min-height:46px;max-height:84px}
  .guided-view .routine-main.guided-main{position:relative}
  .guided-view .routine-head{pointer-events:none}
  .guided-view .routine-head button{pointer-events:auto}
@@ -1455,7 +1455,7 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
  .guided-view .step-list::-webkit-scrollbar{display:none}
  .guided-view .routine-list.step-list .routine-step{min-height:58px;border:0;border-bottom:1px solid var(--training-rule);border-radius:0;background:transparent;box-shadow:none}
  .guided-view .routine-list.step-list .routine-step:last-child{border-bottom:0}
- .guided-view .routine-list.step-list .routine-step[aria-current="true"]{background:color-mix(in srgb,var(--routine-accent-bright) 13%,transparent);box-shadow:inset 3px 0 var(--routine-accent-bright)}
+ .guided-view .routine-list.step-list .routine-step[aria-current="true"]{background:linear-gradient(90deg,color-mix(in srgb,var(--routine-accent-bright) 26%,transparent),color-mix(in srgb,var(--routine-accent-bright) 8%,transparent));box-shadow:none}
  .guided-view .step-list .routine-step[aria-current="true"] .rtime{color:var(--routine-accent-bright)}
 }
 /* End Liquid Glass */
@@ -9859,11 +9859,13 @@ function render() {
  if(view==='routine'){
   anim.on=false;mount(routineView());
   const list=app.querySelector('.step-list'),selected=list?.querySelector('.routine-step[aria-current="true"]');
-  if(selected){
+  // Runs after fitBleed's mutation callback has set the list height, still before paint.
+  if(selected)queueMicrotask(()=>{
+   if(!list.isConnected)return;
    list.scrollTop=stepScroll??0;
    const top=list.scrollTop+selected.getBoundingClientRect().top-list.getBoundingClientRect().top-(list.clientHeight-selected.clientHeight)/2;
    list.scrollTo({top,behavior:stepScroll==null||matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
-  }
+  });
   bindRoutine();return;
  }
  if (view === 'plan') {
@@ -10550,7 +10552,15 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
       if (back && actions && layout) {
         const start = back.getBoundingClientRect().top;
         page.style.setProperty('--list-rise', layout.getBoundingClientRect().top - start + 'px');
-        page.style.setProperty('--list-height', actions.getBoundingClientRect().bottom - start + 'px');
+        const height = actions.getBoundingClientRect().bottom - start;
+        page.style.setProperty('--list-height', height + 'px');
+        page.style.setProperty('--list-offset', '0px');
+        const steps = page.querySelectorAll('.step-list .routine-step'), last = steps[steps.length - 1];
+        if (last) {
+          const length = last.offsetTop + last.offsetHeight - steps[0].offsetTop;
+          const middle = (page.getBoundingClientRect().top + demo.getBoundingClientRect().bottom) / 2 - start;
+          page.style.setProperty('--list-offset', Math.floor(Math.max(0, Math.min(middle - length / 2, height - length))) + 'px');
+        }
       }
     };
     measure();
