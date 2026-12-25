@@ -941,8 +941,6 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
 .lifting-session-kind{display:inline-flex;align-items:baseline;gap:9px;font-size:16px;font-weight:650;color:var(--carmine-bright);white-space:nowrap}
 .lifting-session-kind i{font-size:16px;font-weight:400;font-style:normal;color:var(--training-muted)}
 .lifting-focus{white-space:nowrap}
-.lifting-exercise-count{font-size:16px;font-weight:600;color:var(--training-muted);white-space:nowrap}
-.lifting-exercise-count strong{font-size:17px;font-weight:750;color:inherit}
 .lifting-copy .muscle-art-frame,.lifting-copy>.weight-guide,.lifting-copy .tracker{position:relative;isolation:isolate;overflow:hidden;border:1.5px solid var(--training-rule);border-radius:26px;box-shadow:none}
 .lifting-copy>.weight-guide{background:linear-gradient(150deg,rgba(255,48,56,.06),transparent 48%),#17212e}
 /* An odd last set keeps the size of the others and sits in the middle. */
@@ -1050,7 +1048,7 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
  .lifting-title{display:contents}
  .lifting-title h2{order:1;margin:0;font-size:22px}
  .lifting-title p{order:2;flex:1 0 100%;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;margin:0;font-size:13.5px;line-height:1.35;color:#c4c8ce;text-shadow:0 1px 6px rgba(0,0,0,.8)}
- .lifting-session-kind,.lifting-session-kind i,.lifting-exercise-count,.lifting-exercise-count strong{font-size:13.5px}
+ .lifting-session-kind,.lifting-session-kind i{font-size:13.5px}
  .lifting-session-kind{gap:6px}
  .lifting-view .navrow .primary{background:linear-gradient(160deg,#ff5964 0%,#df202f 48%,#b20c20 100%);border-color:rgba(255,174,181,.56)}
  .lifting-view .routine-list.lifting-list .routine-step{grid-template-columns:var(--plate) max-content;grid-template-rows:auto;min-height:52px;padding:7px 14px 7px 10px}
@@ -1091,24 +1089,13 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
  .lifting-toolbar .session-day-tag{grid-column:2;grid-row:1;align-self:center}
  .lifting-toolbar .lifting-title h2{grid-column:3;grid-row:1;align-self:center;white-space:nowrap}
  .lifting-toolbar .lifting-title p{grid-column:2/-1;grid-row:2}
- .lifting-toolbar :is(.lifting-title p,.lifting-session-kind,.lifting-session-kind i,.lifting-exercise-count,.lifting-exercise-count strong){font-size:clamp(12.5px,3.55vw,16px)}
+ .lifting-toolbar :is(.lifting-title p,.lifting-session-kind,.lifting-session-kind i){font-size:clamp(12.5px,3.55vw,16px)}
  .lifting-toolbar .lifting-title p{column-gap:4px}
  .lifting-toolbar .lifting-session-kind{gap:4px}
  .lifting-toolbar .lifting-head-actions{grid-column:4}
  .lifting-toolbar .session-day-prefix{font-size:24px}
  .lifting-toolbar .session-day-number{font-size:24px}
  .lifting-toolbar .lifting-title h2{font-size:clamp(15px,4.4vw,19px)}
-}
-/* The line about the session starts under the day label, not under the back button. */
-@media (min-width:701px) and (min-height:501px), (min-width:951px){
- .lifting-head .lifting-toolbar{grid-template-columns:auto auto minmax(0,1fr) auto;gap:4px 12px}
- .lifting-toolbar :is(.lifting-heading-row,.lifting-title){display:contents}
- .lifting-toolbar .session-day-tag{grid-column:2;grid-row:1;align-self:center}
- .lifting-toolbar .lifting-title h2{grid-column:3;grid-row:1;align-self:center}
- /* The bottom padding keeps the line inside the dark band at the picture's top. */
- .lifting-toolbar .lifting-title p{grid-column:2/-1;grid-row:2;padding-bottom:10px;color:#c4c8ce;text-shadow:0 1px 6px rgba(0,0,0,.8)}
- .lifting-toolbar .lifting-head-actions{grid-column:4}
- .lifting-toolbar :is(.lifting-title p,.lifting-session-kind,.lifting-session-kind i,.lifting-exercise-count,.lifting-exercise-count strong){font-size:19px;line-height:1.3}
 }
 /* Guided pages (warm-up, stretching, cardio, cool-down): picture with a big clock
    below it and the whole list of steps beside it, or under it on phones. */
@@ -9521,7 +9508,7 @@ function routineView() {
  const [stepName,stepSide]=step.name.split(' · ');
  return '<section class="routine-view guided-view routine-'+esc(routine.id)+(routine.id.startsWith('warm-')?' routine-warmup':'')+'"><header class="routine-head lifting-head">' +
   '<div class="lifting-toolbar"><button class="ctl" id="routineback">'+backLabel+'</button><div class="lifting-heading-row"><span class="lab session-day-tag"><span class="session-day-main"><span class="session-day-prefix">ថ្ងៃទី</span><span class="session-day-number">'+(planned||[1,2,4,5][dayIdx])+'</span></span></span>' +
-  '<div class="lifting-title"><h2>'+esc(data.title)+'</h2><p><span class="lifting-session-kind">'+esc(data.kind)+'<i aria-hidden="true">·</i></span><span class="lifting-focus">'+esc(data.focus)+'</span><span aria-hidden="true"> · </span><span class="lifting-exercise-count"><strong>'+data.steps.length+'</strong> ជំហាន</span></p></div></div></div></header>' +
+  '<div class="lifting-title"><h2>'+esc(data.title)+'</h2><p><span class="lifting-session-kind">'+esc(data.kind)+'<i aria-hidden="true">·</i></span><span class="lifting-focus">'+esc(data.focus)+'</span></p></div></div></div></header>' +
   '<div class="routine-layout"><article class="routine-main guided-main">' +
   '<div class="routine-demo guided-demo"><div class="guided-stage"><video class="routine-video" data-flip="'+(flip?'true':'false')+'" src="'+esc(video)+'" autoplay muted loop playsinline preload="auto"></video></div>' +
   '<h3 class="video-exercise-title">'+esc(stepName)+(stepSide?'<span class="title-side">'+esc(stepSide)+'</span>':'')+'</h3></div>' +
@@ -9693,7 +9680,7 @@ function sessionView() {
 
  return '<section class="routine-view lifting-view"><header class="routine-head lifting-head">' +
   '<div class="lifting-toolbar"><button class="ctl" id="backbtn">'+ctlLabel('prev','តារាង')+'</button><div class="lifting-heading-row"><span class="lab session-day-tag"><span class="session-day-main"><span class="session-day-prefix">ថ្ងៃទី</span><span class="session-day-number">' + weekDay + '</span></span><span class="session-day-separator"> · </span><span class="session-day-kind">លើកទម្ងន់</span></span>' +
-  '<div class="lifting-title"><h2>' + esc(day.name_km) + '</h2><p><span class="lifting-session-kind">លើកទម្ងន់<i aria-hidden="true">·</i></span><span class="lifting-focus">' + esc(day.focus_km) + '</span><span aria-hidden="true"> · </span><span class="lifting-exercise-count"><strong>' + day.items.length + '</strong> លំហាត់</span></p></div></div>' +
+  '<div class="lifting-title"><h2>' + esc(day.name_km) + '</h2><p><span class="lifting-session-kind">លើកទម្ងន់<i aria-hidden="true">·</i></span><span class="lifting-focus">' + esc(day.focus_km) + '</span></p></div></div>' +
   '<div class="lifting-head-actions">' +
    '<button class="ctl ctl-go" id="finishsession">'+ctlLabel('done','បញ្ចប់វគ្គ')+'</button></div></div></header>' +
   '<div class="routine-layout lifting-layout"><article class="routine-main lifting-main">' +
