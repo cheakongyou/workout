@@ -1069,9 +1069,6 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
  .lifting-toolbar .lifting-heading-row{display:contents}
  .lifting-toolbar .session-day-tag{grid-column:2;grid-row:1;align-self:center}
  .lifting-toolbar .lifting-title h2{grid-column:3;grid-row:1;align-self:center;white-space:nowrap}
- .lifting-toolbar .lifting-title p{grid-column:2/-1;grid-row:2}
- .lifting-toolbar :is(.lifting-title p,.lifting-session-kind,.lifting-session-kind i){font-size:clamp(12.5px,3.55vw,16px)}
- .lifting-toolbar .lifting-title p{column-gap:4px}
  .lifting-toolbar .lifting-session-kind{gap:4px}
  .lifting-toolbar .lifting-head-actions{grid-column:4}
  .lifting-toolbar .session-day-prefix{font-size:24px}
@@ -1257,6 +1254,13 @@ header.top{justify-content:flex-end}
 :is(#app,.edge-back-preview) :is(.lifting-run .controls,.exercise-intro){display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;min-height:var(--ctl-h)}
 :is(#app,.edge-back-preview) :is(.lifting-run .controls,.exercise-intro)>.navrow{grid-column:3;grid-row:1;justify-self:end;display:flex;width:auto;margin:0}
 :is(#app,.edge-back-preview) :is(.lifting-run .controls,.exercise-intro)>:is(.equipment-switch,#side).ctl-switch{grid-column:2;grid-row:1}
+/* Where the picture's faded edge leaves room before the side panel, the buttons move
+   a little into it. Registered so its cqw is measured on the page, not inside the row. */
+@property --nav-shift{syntax:'<length>';inherits:true;initial-value:0px}
+@media (min-width:1081px) and (min-height:501px){
+ .lifting-run{--nav-shift:clamp(0px,100cqw - var(--demo-width) - var(--side) - 44px,30px)}
+ :is(#app,.edge-back-preview) .lifting-run .controls>.navrow{margin-right:calc(-1*var(--nav-shift))}
+}
 /* Narrow windows: the switch stands beside the buttons, clear of the longest name. */
 @media (max-width:1080px){:is(#app,.edge-back-preview) :is(.lifting-run .controls,.exercise-intro){grid-template-columns:minmax(0,1fr) auto auto}}
 @media (max-width:700px), (max-height:500px) and (max-width:950px){.lifting-view{--row-gap:8px}}
@@ -9514,7 +9518,7 @@ function routineView() {
  const [stepName]=step.name.split(' · ');
  return '<section class="routine-view guided-view routine-'+esc(routine.id)+(routine.id.startsWith('warm-')?' routine-warmup':'')+'"><header class="routine-head lifting-head">' +
   '<div class="lifting-toolbar"><button class="ctl" id="routineback">'+backLabel+'</button><div class="lifting-heading-row"><span class="lab session-day-tag"><span class="session-day-main"><span class="session-day-prefix">ថ្ងៃទី</span><span class="session-day-number">'+(planned||[1,2,4,5][dayIdx])+'</span></span></span>' +
-  '<div class="lifting-title"><h2>'+esc(data.title)+'</h2><p><span class="lifting-session-kind">'+esc(data.kind)+'<i aria-hidden="true">·</i></span><span class="lifting-focus">'+esc(data.focus)+'</span></p></div></div></div></header>' +
+  '<div class="lifting-title"><h2>'+esc(data.title)+'</h2></div></div></div></header>' +
   '<div class="routine-layout"><article class="routine-main guided-main">' +
   '<div class="routine-demo guided-demo"><div class="guided-stage"><video class="routine-video" data-flip="'+(flip?'true':'false')+'" src="'+esc(video)+'" autoplay muted loop playsinline preload="auto"></video></div>' +
   '<h3 class="video-exercise-title">'+esc(stepName)+'</h3></div>' +
@@ -9678,7 +9682,7 @@ function sessionView() {
 
  return '<section class="routine-view lifting-view"><header class="routine-head lifting-head">' +
   '<div class="lifting-toolbar"><button class="ctl" id="backbtn" title="តារាង">'+ctlLabel('prev','តារាង')+'</button><div class="lifting-heading-row"><span class="lab session-day-tag"><span class="session-day-main"><span class="session-day-prefix">ថ្ងៃទី</span><span class="session-day-number">' + weekDay + '</span></span><span class="session-day-separator"> · </span><span class="session-day-kind">លើកទម្ងន់</span></span>' +
-  '<div class="lifting-title"><h2>' + esc(day.name_km) + '</h2><p><span class="lifting-session-kind">លើកទម្ងន់<i aria-hidden="true">·</i></span><span class="lifting-focus">' + esc(day.focus_km) + '</span></p></div></div>' +
+  '<div class="lifting-title"><h2>' + esc(day.name_km) + '</h2></div></div>' +
   '<div class="lifting-head-actions">' +
    '<button class="ctl ctl-go" id="finishsession" title="បញ្ចប់វគ្គ">'+ctlLabel('done','បញ្ចប់វគ្គ')+'</button></div></div></header>' +
   '<div class="routine-layout lifting-layout"><article class="routine-main lifting-main">' +
