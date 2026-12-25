@@ -531,7 +531,6 @@ button:not(:disabled):active,.week-card:active{transform:scale(.975)}
 .lifting-copy h3{font-size:clamp(23px,1.85vw,27px);line-height:1.08;letter-spacing:-.018em;margin:10px 0 6px}
 .lifting-copy .routine-instruction{margin:0 0 12px;color:var(--training-muted);font-size:16px}
 .muscle-art-frame{display:contents}
-.muscle-art-label{display:none}
 .exercise-muscle-art{display:block;width:100%;height:128px;aspect-ratio:16/9;margin:2px 0 12px;object-fit:contain;object-position:center;border:1px solid var(--training-rule);border-radius:7px;background:#101216;box-shadow:0 8px 18px -14px rgba(0,0,0,.7)}
 /* The left-side variants mirror the same one-leg anatomy target. */
 .exercise-muscle-art.flip-x{transform:scaleX(-1)}
@@ -741,7 +740,6 @@ input[aria-invalid="true"]{outline:2px solid var(--carmine)}
  .lifting-copy .exercise-intro .navrow button{height:34px;min-height:34px;padding:4px 2px;font-size:clamp(11px,3.2vw,13px);white-space:nowrap}
  .lifting-copy .muscle-art-frame{display:block;position:relative;width:100%;overflow:hidden;margin:10px 0 12px;border:1px solid var(--glass-edge);border-left:5px solid var(--carmine-bright);border-radius:14px;background:#101216;box-shadow:0 10px 28px rgba(0,0,0,.22)}
  .lifting-copy .exercise-muscle-art{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;margin:0;border:0;border-radius:0;box-shadow:none}
- .lifting-copy .muscle-art-label{display:block;position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);color:#f4f2ee;font-size:clamp(13px,3.8vw,16px);font-weight:750;line-height:1.35;overflow-wrap:anywhere;text-shadow:0 1px 2px #000,0 0 7px #000,1px 0 #000,-1px 0 #000;pointer-events:none}
  .lifting-copy .weight-guide,.lifting-copy .tracker{width:100%;min-width:0;margin:0 0 10px}
  .lifting-copy .weight-guide{display:flex;align-items:center;gap:8px;min-height:60px;padding:8px 9px}
  .lifting-copy .weight-guide-head{flex:1 1 auto;min-width:0;min-height:0;flex-wrap:nowrap;justify-content:flex-start;gap:6px}
@@ -838,7 +836,6 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
  .lifting-copy .lifting-list{margin-top:0}
  .lifting-copy .muscle-art-frame{grid-column:1;display:grid;align-items:center;align-self:stretch;justify-self:stretch;width:100%;max-width:none;height:auto;aspect-ratio:auto;margin:0}
  .lifting-copy .exercise-muscle-art{display:block;align-self:center;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;object-position:center;margin:0}
- .lifting-copy .muscle-art-label{left:7px;bottom:6px;max-width:calc(100% - 14px);font-size:clamp(10px,2.7vw,13px);line-height:1.15}
  .lifting-copy>.weight-guide{grid-column:2;align-self:stretch;margin:0}
  .routine-actions{display:flex;justify-content:flex-end}
  .routine-actions .routine-play{order:-1;flex:1 0 100%;width:100%}
@@ -864,12 +861,9 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
 /* Keep original anatomy colors inside the shared 16:9 frame. Desktop video
    and anatomy begin at the same grid edge, independent of tracker height. */
 .lifting-copy .muscle-art-frame{display:block;position:relative;flex-shrink:0;width:100%;height:auto;aspect-ratio:16/9;overflow:hidden;margin:0 0 12px;border:1px solid var(--carmine-bright);border-left:5px solid var(--carmine-bright);border-radius:14px;background:#303234;isolation:isolate;box-shadow:0 10px 28px rgba(0,0,0,.22)}
-.lifting-copy .muscle-art-frame::after{content:"";position:absolute;inset:auto 0 0;height:30%;z-index:1;background:linear-gradient(transparent,rgba(0,0,0,.5));pointer-events:none}
-.lifting-copy .muscle-art-label{display:block;position:absolute;z-index:2;left:12px;bottom:9px;max-width:calc(100% - 24px);color:#fff;font-size:clamp(13px,1.25vw,18px);font-weight:750;line-height:1.2;overflow-wrap:anywhere;text-shadow:0 1px 3px #000,0 0 9px #000;pointer-events:none}
 .lifting-copy .muscle-art-frame .exercise-muscle-art{position:absolute;inset:0 -100%;display:block;width:auto;max-width:none;height:100%;aspect-ratio:auto;margin:0 auto;padding:0;border:0;border-radius:0;background:none;box-shadow:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
 @media (max-width:700px), (max-height:500px) and (max-width:950px){
  .lifting-copy .muscle-art-frame{grid-column:1;align-self:start;justify-self:stretch;margin:0}
- .lifting-copy .muscle-art-label{left:7px;bottom:6px;max-width:calc(100% - 14px);font-size:clamp(10px,2.7vw,13px);line-height:1.15}
 }
 /* One design for phone and desktop: day label, panel frames and set badges.
    The size blocks below only change measurements, never the look. */
@@ -981,7 +975,6 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
  .lifting-copy .muscle-art-frame{align-self:stretch;aspect-ratio:auto;min-height:100px}
  .lifting-copy .weight-guide.bodyweight-guide .weight-guide-head{justify-items:center;text-align:center}
  .lifting-run{display:none}
- .lifting-copy .muscle-art-label{left:12px;bottom:9px;max-width:calc(100% - 24px)}
 }
 /* Mid-size windows: the panel takes its full height instead of hiding the log. */
 @media (min-width:701px) and (max-width:1080px) and (min-height:501px), (min-width:951px) and (max-width:1080px){
@@ -9662,7 +9655,7 @@ function sessionView() {
     (ex.mov ? '<div class="movwrap"><video id="mov" src="' + ex.mov + '" muted loop playsinline preload="metadata"></video></div>' : '') +
     '<div class="poslab b"><b>ចប់</b><span>end</span></div></div><h3 class="video-exercise-title">' + esc(exerciseDisplayName(ex) + sideName(item)) + '</h3></div>' +
    '<div class="routine-copy lifting-copy' + (item.sides?' paired-copy':'') + '">' +
-    '<div class="exercise-intro"></div><div class="muscle-art-frame"'+(MUSCLE_ART_SIDES[muscleVisual[0]]?' style="background:linear-gradient('+MUSCLE_ART_SIDES[muscleVisual[0]]+')"':'')+'><img decoding="sync" class="exercise-muscle-art muscle-' + muscleVisual[1] + ' muscle-art-' + muscleVisual[0] + '" src="' + esc(MUSCLE_ART[muscleVisual[0]] || '') + '" alt="សាច់ដុំគោលដៅ: ' + esc(ex.target_km || '') + '"><span class="muscle-art-label">' + esc(ex.target_km || '') + '</span></div>' + weightGuide +
+    '<div class="exercise-intro"></div><div class="muscle-art-frame"'+(MUSCLE_ART_SIDES[muscleVisual[0]]?' style="background:linear-gradient('+MUSCLE_ART_SIDES[muscleVisual[0]]+')"':'')+'><img decoding="sync" class="exercise-muscle-art muscle-' + muscleVisual[1] + ' muscle-art-' + muscleVisual[0] + '" src="' + esc(MUSCLE_ART[muscleVisual[0]] || '') + '" alt="សាច់ដុំគោលដៅ: ' + esc(ex.target_km || '') + '"></div>' + weightGuide +
     '<div class="tracker'+(item.sides?' paired-tracker':'')+'" data-top-reps="'+topReps(item.reps)+'"><div class="thead"><span class="lab">កត់ត្រា</span><span class="prescribe">' + item.sets + ' × ' + esc(item.reps) + (item.sides?' /ម្ខាង':'') + '</span></div><div class="tracker-sets">' + rows +
     '</div></div></div>' +
    '<div class="routine-run lifting-run"><div class="controls"><div class="sp"></div><div class="navrow">' +
