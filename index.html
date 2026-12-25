@@ -506,10 +506,6 @@ button:not(:disabled):active,.week-card:active{transform:scale(.975)}
 /* ── guided warm-up, recovery and cardio routines ──────────────── */
 .routine-view{min-height:0;overflow:auto;padding:10px 0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:10px}
 .routine-view{--routine-accent:var(--carmine);--routine-accent-bright:var(--carmine-bright);--routine-accent-ink:#fff}
-.routine-stretch{--routine-accent:var(--routine-yellow);--routine-accent-bright:var(--routine-yellow);--routine-accent-ink:#17130A}
-.routine-cardio{--routine-accent:var(--routine-orange);--routine-accent-bright:var(--routine-orange);--routine-accent-ink:#17100A}
-.routine-warmup{--routine-accent:var(--routine-yellow);--routine-accent-bright:var(--routine-yellow);--routine-accent-ink:#17130A}
-.routine-cooldown{--routine-accent:#168FD0;--routine-accent-bright:#38B6F2;--routine-accent-ink:#06141C}
 .routine-head{display:flex;align-items:center;gap:10px;min-width:0}
 .routine-head-copy{display:flex;align-items:baseline;justify-content:flex-start;gap:12px;min-width:0;margin-left:0;text-align:left}
 .routine-head h2{font-size:clamp(24px,2vw,32px);line-height:1.08;margin:0;white-space:nowrap}
@@ -1128,7 +1124,7 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
 .lifting-copy .tracker .setrow.done .sn::before,.lifting-copy .tracker .paired-set.complete .sn::before{color:inherit}
 /* Desktop measurements. */
 @media (min-width:701px) and (min-height:501px), (min-width:951px){
- body[data-view="session"]>.shell{padding-bottom:8px}
+ body:is([data-view="session"],[data-view="routine"])>.shell{padding-bottom:8px}
  .routine-view.lifting-view{padding-bottom:0;gap:12px}
  .lifting-toolbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;min-height:50px}
  .lifting-toolbar #backbtn{grid-column:1;grid-row:1;align-self:center}
@@ -1256,60 +1252,11 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
 .routine-view .routine-list .routine-step[aria-current="true"]:not(.partial):not(.complete) .rsn{background:linear-gradient(135deg,color-mix(in srgb,var(--routine-accent-bright) 88%,#fff),var(--routine-accent-bright));color:var(--routine-accent-ink)}
 .lifting-view .routine-list .routine-step[aria-current="true"]:not(.partial):not(.complete) .rsn{background:linear-gradient(135deg,#ff4c59,#c81426);color:#fff}
 .routine-view .routine-list .routine-step.lifting-guide .rsn{color:var(--step-number-accent)}
-.guided-view .routine-list .routine-step{grid-template-columns:var(--plate) minmax(0,1fr) auto}
 @media (max-width:700px), (max-height:500px) and (max-width:950px){
  .routine-view .routine-list .routine-step{--plate:32px;--cut:6px;grid-template-columns:var(--plate) minmax(0,1fr);column-gap:9px}
 }
 @media (min-width:701px) and (min-height:501px), (min-width:951px){
  .lifting-main>.lifting-list .routine-step .rsn{grid-column:1;grid-row:1}
-}
-/* Guided pages (warm-up, stretching, cardio, cool-down) use the same video. */
-.guided-demo .video-exercise-title{max-width:none;font-size:clamp(var(--demo-w,360px)*.034,var(--demo-w,360px)*.74/var(--title-len,12),var(--demo-w,360px)*.08)}
-.video-exercise-title .title-side{display:block;margin-top:.12em;font-size:max(.5em,15px);font-weight:750;font-style:normal;letter-spacing:-.01em;line-height:1.15;color:var(--routine-accent-bright)}
-.routine-main.guided-main{min-height:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible;-webkit-backdrop-filter:none;backdrop-filter:none}
-.guided-view .routine-head h2{font-weight:750}
-.guided-view .routine-head p{color:#c4c8ce;text-shadow:0 1px 6px rgba(0,0,0,.8)}
-.guided-view #routineback{white-space:nowrap}
-.guided-side .routine-copy{padding:14px;border:1.5px solid var(--training-rule);border-radius:20px;background:#17212e}
-.guided-side .routine-dose{margin:0}
-.guided-side .routine-instruction{margin:0}
-.guided-side .place-switch{margin:0}
-.guided-run{padding:0}
-@media (max-width:700px), (max-height:500px) and (max-width:950px){
- .routine-main.guided-main{gap:14px}
- .guided-demo .video-exercise-title{font-size:clamp(var(--demo-w,360px)*.054,var(--demo-w,360px)*.95/var(--title-len,12),var(--demo-w,360px)*.098)}
- .guided-side{display:contents}
- .guided-run{order:1;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px 12px}
- .guided-run .routine-progress{margin:0}
- .guided-run .routine-actions{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:8px}
- .guided-run .routine-actions button,.guided-run .routine-actions .routine-play,.guided-run .routine-actions #routineprev,.guided-run .routine-actions #routinenext{order:0;grid-column:auto;grid-row:1;width:100%;min-width:0;min-height:44px;padding-inline:6px;white-space:nowrap}
- .guided-side .routine-list{order:2;margin:0}
- .guided-side .routine-copy{order:3;gap:10px}
-}
-@media (min-width:701px) and (min-height:501px), (min-width:951px){
- .routine-view.guided-view{padding-bottom:0;gap:12px}
- .guided-view .routine-head{min-height:50px}
- .guided-view .routine-layout{display:block}
- .routine-main.guided-main{display:grid;grid-template-columns:minmax(0,1fr) clamp(250px,32vw,340px);grid-template-rows:max-content max-content auto;gap:14px 18px}
- .guided-demo{grid-column:1;grid-row:1;align-self:start}
- .guided-run{grid-column:1;grid-row:2;align-self:start}
- .guided-side{display:contents}
- .guided-side .routine-copy{grid-column:2;grid-row:1/3;align-self:start;gap:14px;padding:18px;border-radius:26px}
- .guided-side .routine-list{grid-column:1/-1;grid-row:3;overflow:visible}
-}
-@media (min-width:701px) and (max-width:1080px) and (min-height:501px), (min-width:951px) and (max-width:1080px){
- .guided-view .routine-head p{white-space:normal;line-height:1.35}
- .guided-run{grid-template-columns:auto minmax(0,1fr);gap:10px 12px}
- .guided-run .routine-actions{grid-column:2;grid-row:1;justify-content:flex-end;flex-wrap:nowrap;gap:8px}
- .guided-run .routine-actions button{min-width:0;padding-inline:12px;white-space:nowrap}
- .guided-run .routine-progress{grid-column:1/-1;grid-row:2}
-}
-@media (min-width:1081px) and (min-height:501px){
- .guided-view .routine-layout{--side:clamp(300px,25.6vw,448px);--below-demo:88px;container-type:size;min-height:0}
- .routine-main.guided-main{grid-template-columns:min(100cqw - var(--side) - 18px,(100cqh - var(--below-demo))*16/9) minmax(0,1fr);grid-template-rows:max-content max-content;align-content:start}
- .guided-side{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3;height:100cqh;min-height:0}
- .guided-side .routine-copy{flex:none;align-self:stretch}
- .guided-side .routine-list{flex:1 1 0;min-height:0;overflow:auto}
 }
 /* Phone measurements for the shared design. */
 .lifting-copy .weight-guide.bodyweight-guide .weight-guide-head{justify-content:center;gap:4px 10px}
@@ -1386,6 +1333,87 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
  .lifting-copy .tracker.paired-tracker .paired-set .sn{grid-column:1;grid-row:1}
  .lifting-copy .tracker.paired-tracker .paired-set .rep-field{grid-column:2;grid-row:1}
  .lifting-copy .tracker.paired-tracker .paired-set .pair-checks{grid-column:3;grid-row:1}
+}
+/* Phone session is one screenful: the set log fills what is left and ends above
+   the browser's bottom bar. svh is the height with that bar showing. Set tiles use
+   the stacked badge, as narrow desktop panels do. Very small phones still scroll. */
+@media (max-width:700px){
+ body:is([data-view="session"],[data-view="routine"])>.shell{display:flex;flex-direction:column;min-height:100svh;padding-bottom:8px}
+ body:is([data-view="session"],[data-view="routine"]) #app{flex:1;display:flex;flex-direction:column}
+ #app>.lifting-view,.lifting-view>.lifting-layout,.lifting-layout>.lifting-main{flex:1 0 auto;display:flex;flex-direction:column}
+ .lifting-main>.lifting-demo{flex:none}
+ .lifting-main>.lifting-copy{flex:1 0 auto;row-gap:8px;padding-top:8px;grid-template-rows:auto auto auto minmax(max-content,1fr)}
+ .lifting-view .lifting-copy .lifting-list{margin:0;padding-bottom:3px;scrollbar-width:none}
+ .lifting-view .lifting-copy .lifting-list::-webkit-scrollbar{display:none}
+ .lifting-view .routine-list.lifting-list .routine-step{min-height:46px;padding-block:4px}
+ .lifting-copy>.weight-guide:not(.bodyweight-guide) .weight-guide-actions button{height:40px;min-height:40px}
+ .lifting-copy .tracker,.lifting-copy .tracker.paired-tracker{align-self:stretch;max-height:270px;margin:0}
+ .lifting-copy .tracker .thead,.lifting-copy .tracker.paired-tracker .thead{padding:7px 14px}
+ .lifting-copy .tracker-sets{flex:1;grid-auto-rows:minmax(56px,1fr);gap:7px;padding:7px}
+ .lifting-copy .tracker .setrow,.lifting-copy .tracker .setrow:last-child:nth-child(odd){grid-template-columns:40px minmax(0,1fr) 42px;grid-template-rows:minmax(44px,1fr);align-items:center;gap:6px;padding:6px}
+ .lifting-copy .tracker .setrow .sn{grid-column:1;grid-row:1;flex-direction:column;justify-content:center;gap:1px;justify-self:stretch;padding:3px 2px;font-size:22px}
+ .lifting-copy .tracker .setrow .sn::before{font-size:12px}
+ .lifting-copy .tracker .setrow .rep-field{grid-column:2;grid-row:1;height:100%;max-height:60px}
+ .lifting-copy .tracker .setrow .rep-field input{padding-inline:4px}
+ .lifting-copy .tracker .setrow .rep-field span{padding-right:7px;font-size:12px}
+ .lifting-copy .tracker .setrow:not(.paired-set) .tick-btn{grid-column:3;grid-row:1;width:42px;height:42px;min-height:42px}
+ .lifting-copy .tracker .setrow .equipment-record{grid-row:2}
+ .lifting-copy .tracker.paired-tracker .paired-set,.lifting-copy .tracker.paired-tracker .paired-set:last-child:nth-child(odd){grid-template-columns:34px minmax(0,1fr) 72px;grid-template-rows:minmax(49px,1fr);gap:5px;padding:4px 5px}
+ .lifting-copy .tracker.paired-tracker .paired-set .sn{grid-column:1;grid-row:1;font-size:20px}
+ .lifting-copy .tracker.paired-tracker .paired-set .sn::before{font-size:11px}
+ .lifting-copy .tracker.paired-tracker .paired-set .rep-field{grid-column:2;grid-row:1;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+ .lifting-copy .tracker.paired-tracker .paired-set .rep-field input{padding:3px 0 0}
+ .lifting-copy .tracker.paired-tracker .paired-set .rep-field span{padding:0 0 5px;text-align:center;line-height:1}
+ .lifting-copy .tracker.paired-tracker .paired-set .pair-checks{grid-column:3;grid-row:1;grid-template-columns:repeat(2,34px);gap:4px}
+ .lifting-copy .tracker.paired-tracker .paired-set .pair-check .tick-btn{width:34px;height:34px;min-height:34px}
+}
+@media (min-width:360px) and (max-width:700px){
+ /* One header row, as on desktop. */
+ .lifting-head .lifting-toolbar{grid-template-columns:auto auto minmax(0,1fr) auto;gap:5px 7px}
+ .lifting-toolbar .lifting-heading-row{display:contents}
+ .lifting-toolbar .session-day-tag{grid-column:2;grid-row:1;align-self:center}
+ .lifting-toolbar .lifting-title h2{grid-column:3;grid-row:1;align-self:center;white-space:nowrap}
+ .lifting-toolbar .lifting-title p{grid-column:1/-1;grid-row:2}
+ .lifting-toolbar .lifting-head-actions{grid-column:4}
+ .lifting-toolbar .session-day-prefix{font-size:16px}
+ .lifting-toolbar .session-day-number{font-size:24px}
+ .lifting-toolbar .lifting-title h2{font-size:clamp(15px,4.4vw,19px)}
+}
+/* Guided pages (warm-up, stretching, cardio, cool-down) are workout pages: same
+   header, picture, panels and strip. Only the panel contents below are their own. */
+.video-exercise-title .title-side{display:block;margin-top:.12em;font-size:max(.5em,15px);font-weight:750;font-style:normal;letter-spacing:-.01em;line-height:1.15;color:#ff8a94}
+.lifting-toolbar #routineback{grid-column:1;grid-row:1;align-self:center;border-radius:12px;white-space:nowrap}
+.guided-view .timer-panel .weight-number{font-variant-numeric:tabular-nums}
+.guided-view .timer-panel .weight-number.is-text{font-size:22px!important;font-style:normal;letter-spacing:0;line-height:1.3}
+.guided-view .timer-panel .weight-guide-head:has(.is-text) .weight-guide-label{display:none}
+.guided-view .timer-panel .weight-guide-actions button{grid-column:1/-1;border-color:rgba(255,174,181,.56);background:linear-gradient(160deg,#ff5964 0%,#df202f 48%,#b20c20 100%);color:#fff}
+.timer-progress{position:absolute;inset:auto 0 0;height:4px;background:rgba(255,255,255,.07)}
+.timer-progress i{display:block;height:100%;width:0;background:var(--carmine-bright);transition:width .25s linear}
+.guided-view .place-switch{align-items:stretch}
+.guided-view .place-switch button{white-space:nowrap}
+.how-panel .how-copy{display:flex;flex-direction:column;gap:10px;padding:16px;font-size:18px;line-height:1.7;color:var(--training-ink)}
+.how-panel .how-copy p{margin:0;max-width:none;color:inherit;font-size:inherit;line-height:inherit}
+.how-panel .how-copy .how-note{color:var(--training-muted);font-size:.89em}
+.guided-view .routine-list.lifting-list .routine-step{scroll-snap-align:center}
+.guided-view .routine-list.lifting-list .routine-step b{display:block}
+.guided-view .routine-list.lifting-list .step-side{display:block;margin-top:1px;font-size:.8em;font-weight:600;line-height:1.25;color:var(--training-muted);white-space:nowrap}
+@media (min-width:701px) and (min-height:501px), (min-width:951px){
+ .guided-view .place-switch button{padding:0 18px}
+ .guided-view .lifting-copy .how-panel{min-height:0}
+}
+@media (min-width:1081px) and (min-height:501px){
+ .guided-view .lifting-main>.lifting-list{grid-auto-columns:minmax(max-content,1fr)}
+ .guided-view .lifting-main>.lifting-list .routine-step b{white-space:nowrap}
+ .guided-view .lifting-copy .how-panel{flex:1 0 auto}
+}
+@media (max-width:700px), (max-height:500px) and (max-width:950px){
+ .lifting-toolbar #routineback{min-height:38px;padding:5px 8px;font-size:13px}
+ .guided-view .lifting-copy .exercise-intro,.guided-view .lifting-copy .exercise-intro.has-equipment{display:flex;flex-wrap:nowrap;gap:6px}
+ .guided-view .lifting-copy .exercise-intro .place-switch{flex:0 1 210px}
+ .guided-view .lifting-copy .exercise-intro .place-switch button{font-size:13px}
+ .guided-view .lifting-copy .exercise-intro .navrow{margin-left:auto}
+ .guided-view .lifting-copy .exercise-intro .navrow button{padding-inline:12px;font-size:13px}
+ .how-panel .how-copy{gap:5px;padding:10px 14px;font-size:14.5px;line-height:1.58}
 }
 /* End Liquid Glass */
 /* Week page: no app header; history and data sit beside «សប្ដាហ៍បន្ទាប់». Other pages that
@@ -8768,7 +8796,7 @@ const ROUTINE_MEDIA = {"arm-circles":"routine/home-gym/arm-circles.mp4","walk":"
 
 const ROUTINES = {
  'warm-upper-a': {
-  kind:'កម្ដៅខ្លួន · ៥នាទី', title:'ត្រៀមទ្រូង និងស្មា', subtitle:'ធ្វើចលនាយឺតៗ ដើម្បីឲ្យសន្លាក់ និងសាច់ដុំត្រៀមទទួលទម្ងន់។',
+  kind:'កម្ដៅខ្លួន', focus:'៥នាទី', title:'ត្រៀមទ្រូង និងស្មា', note:'ធ្វើចលនាយឺតៗ ដើម្បីឲ្យសន្លាក់ និងសាច់ដុំត្រៀមទទួលទម្ងន់។',
   safety:'ប្រើទម្ងន់ស្រាលណាស់ក្នុង warm-up set។ បើឈឺចាក់នៅស្មា កែងដៃ ឬទ្រូង សូមឈប់ និងកុំបង្ខំជម្រៅ។',
   steps:[
    {name:'March in Place',seconds:60,dose:'១នាទី',how:'ឈរនឹងកន្លែង លើកជើងទាបៗឆ្លាស់គ្នា និងដាក់ជើងចុះនឹងដីរាល់ជំហាន។ យោលដៃធម្មតា ហើយបង្កើនចង្វាក់បន្តិចៗ។',video:'walk'},
@@ -8779,7 +8807,7 @@ const ROUTINES = {
    {name:'Heavy Set Warm-up',seconds:60,dose:'១set × ៦–៨ដង',how:'ឡើងទម្ងន់មធ្យម ហើយពិនិត្យស្មា កដៃ និងជម្រៅមុនចាប់ផ្ដើម។',video:'floor-press'} ]
  },
  'warm-lower-a': {
-  kind:'កម្ដៅខ្លួន · ៥–៦នាទី', title:'ត្រៀមជង្គង់ និងត្រគាក', subtitle:'ប្រើចលនាសកម្ម ដើម្បីកម្ដៅភ្លៅ គូទ កជើង និងខ្នងក្រោម។',
+  kind:'កម្ដៅខ្លួន', focus:'៥–៦នាទី', title:'ត្រៀមជង្គង់ និងត្រគាក', note:'',
   safety:'ចលនាទាំងអស់ត្រូវគ្មានការឈឺចាក់។ ពេលយោលជើង កាន់ជញ្ជាំង ឬកៅអីឲ្យនឹង។',
   steps:[
    {name:'Knee Lifts',seconds:75,dose:'១នាទី ១៥វិនាទី',how:'ដើរនឹងកន្លែង លើកជង្គង់មធ្យម និងយោលដៃតាមធម្មជាតិ។',video:'knee-lifts'},
@@ -8792,7 +8820,7 @@ const ROUTINES = {
    {name:'RDL Test Set',seconds:60,dose:'១set × ៦–៨ដង',how:'បន្ថែមទម្ងន់បន្តិច ហើយឈប់បើខ្នងចាប់ផ្ដើមកោង។',video:'rdl'} ]
  },
  'warm-upper-b': {
-  kind:'កម្ដៅខ្លួន · ៥នាទី', title:'ត្រៀមខ្នង និងដៃ', subtitle:'បើកចលនាស្មា ហើយភ្ញាក់សាច់ដុំខ្នងមុនចាប់ផ្ដើម row។',
+  kind:'កម្ដៅខ្លួន', focus:'៥នាទី', title:'ត្រៀមខ្នង និងដៃ', note:'',
   safety:'កុំបង្វិល ឬកោងខ្នងដើម្បីទាញ។ Warm-up set ត្រូវស្រាល និងអាចគ្រប់គ្រងបានពេញចលនា។',
   steps:[
    {name:'March in Place',seconds:60,dose:'១នាទី',how:'ឈរនឹងកន្លែង លើកជើងទាបៗឆ្លាស់គ្នា និងដាក់ជើងចុះនឹងដីរាល់ជំហាន។ យោលដៃធម្មតា និងដកដង្ហើមទៀងទាត់។',video:'walk'},
@@ -8803,7 +8831,7 @@ const ROUTINES = {
    {name:'Moderate-Weight Test Set',seconds:60,dose:'១set × ៦–៨ដង',how:'បន្ថែមទម្ងន់បន្តិច ហើយពិនិត្យថាខ្នងមិនកោង និងដងមិនគ្រវី។',video:'bent-over-row'} ]
  },
  'warm-lower-b': {
-  kind:'កម្ដៅខ្លួន · ៥–៦នាទី', title:'ត្រៀមភ្លៅក្រោយ និងគូទ', subtitle:'កម្ដៅត្រគាក កជើង និងតុល្យភាពមុន single-leg RDL និង lunge។',
+  kind:'កម្ដៅខ្លួន', focus:'៥–៦នាទី', title:'ត្រៀមភ្លៅក្រោយ និងគូទ', note:'',
   safety:'កាន់កៅអីពេលធ្វើលើជើងម្ខាង។ បន្ថយជម្រៅបើខ្នងក្រោម ឬជង្គង់មិនស្រួល។',
   steps:[
    {name:'Knee Lifts',seconds:75,dose:'១នាទី ១៥វិនាទី',how:'ចាប់ផ្ដើមយឺត ហើយបង្កើនល្បឿនដល់ដង្ហើមកក់ក្ដៅ។',video:'knee-lifts'},
@@ -8817,7 +8845,7 @@ const ROUTINES = {
    {name:'Single-Leg RDL · Left Leg',seconds:30,dose:'៣ដង',how:'ឈរលើជើងឆ្វេង កាន់កៅអីបើចាំបាច់ រក្សាត្រគាកស្មើ និងចលនាយឺត។',video:'single-leg-rdl',flip:true} ]
  },
  stretch: {
-  kind:'ថ្ងៃទី៣ · ស្ដារកម្លាំង', title:'លាតសាច់ដុំទាំងខ្លួន', subtitle:'ប្រហែល ៨នាទី · មើលវីដេអូ ហើយធ្វើតាមដោយស្ងប់ មិនលោត។',
+  kind:'ស្ដារកម្លាំង', focus:'ប្រហែល ៨នាទី', title:'លាតសាច់ដុំទាំងខ្លួន', note:'ធ្វើតាមវីដេអូដោយស្ងប់ មិនលោត។',
   safety:'អារម្មណ៍តឹងស្រាលគឺធម្មតា ប៉ុន្តែមិនត្រូវឈឺចាក់ ស្ពឹក ឬវិលមុខ។ បើមានអាការៈទាំងនេះ សូមឈប់។',
   steps:[
    {name:'Light Walk',seconds:60,dose:'១នាទី',how:'ដើរយឺតៗនៅខាងក្រៅលើផ្លូវរាបស្មើ ខ្នងត្រង់ យោលដៃធម្មតា ដើម្បីកម្ដៅខ្លួនបន្តិចមុនលាត។',video:'walk-outdoor',
@@ -8834,7 +8862,7 @@ const ROUTINES = {
    {name:'Calm Breathing',seconds:60,dose:'១នាទី',how:'នៅស្ងៀម បន្ធូរស្មា ដាក់ដៃលើទ្រូង ស្រូបតាមច្រមុះ ៤វិនាទី ហើយដកចេញ ៦វិនាទី។',video:'breathing'} ]
  },
  cardio: {
-  kind:'ថ្ងៃទី៦ · Cardio', title:'Cardio ២០នាទី', subtitle:'ដើរ លើកជង្គង់ និង jog ស្រាល · រក្សាកម្រិតដែលនៅអាចនិយាយប្រយោគខ្លីបាន។',
+  kind:'Cardio', focus:'ដើរ · លើកជង្គង់ · jog ស្រាល', title:'Cardio ២០នាទី', note:'រក្សាកម្រិតដែលនៅអាចនិយាយប្រយោគខ្លីបាន។',
   safety:'បន្ថយល្បឿនភ្លាម បើវិលមុខ ឈឺទ្រូង ដង្ហើមមិនទាន់ ឬឈឺសន្លាក់។ អាចកាន់កៅអីពេលត្រូវការតុល្យភាព។',
   steps:[
    {name:'Warm-up Walk',seconds:180,dose:'៣នាទី',how:'ដើរនៅខាងក្រៅលើផ្លូវរាបស្មើ។ ខ្នងត្រង់ ភ្នែកមើលទៅមុខ យោលដៃធម្មតា។ ចាប់ផ្ដើមយឺត ហើយបង្កើនល្បឿនបន្តិចៗ។',video:'walk-outdoor',
@@ -8847,7 +8875,7 @@ const ROUTINES = {
     treadmill:{how:'បន្ថយល្បឿនបន្តិចៗ រហូតដង្ហើមចាប់ផ្ដើមស្រួល។ ចាំខ្សែក្រវាត់ឈប់សិន សឹមចុះពីម៉ាស៊ីន។',video:'walk-treadmill'}} ]
  },
  cooldown: {
-  kind:'បិទវគ្គ · ៧នាទី', title:'Cool-down ក្រោយហាត់', subtitle:'វីដេអូខាងក្រោមចាក់ជា loop ដើម្បីឲ្យអាចធ្វើតាមរហូត timer ចប់។',
+  kind:'បិទវគ្គ', focus:'៧នាទី', title:'Cool-down ក្រោយហាត់', note:'',
   safety:'កុំឈប់ភ្លាមបន្ទាប់ពី set ចុងក្រោយ។ លាតត្រឹមអារម្មណ៍តឹងស្រាល មិនលោត និងមិនបង្ខំឲ្យឈឺ។',
   steps:[
    {name:'March in Place',seconds:120,dose:'២នាទី',how:'ឈរនឹងកន្លែង លើកជើងទាបៗឆ្លាស់គ្នា និងដាក់ជើងចុះទន់ៗ។ បន្ថយចង្វាក់បន្តិចៗ រហូតដង្ហើមស្រួល។',video:'walk'},
@@ -9421,35 +9449,63 @@ function finishRoutine() {
  clearInterval(routine.timer);routine.running=false;
  view=routine.returnView||'plan';render();
 }
+// Area each guided step warms up or stretches; pictures are the workout pages' own.
+const ROUTINE_MUSCLE = {
+ 'walk':['section-calves-openai-focus-v2','target-map','កំភួនជើង'],
+ 'jog':['section-goblet-gray-overlay-openai','target-map gray-panel','ភ្លៅមុខ'],
+ 'knee-lifts':['section-goblet-gray-overlay-openai','target-map gray-panel','ភ្លៅមុខ'],
+ 'bodyweight-squat':['section-goblet-gray-overlay-openai','target-map gray-panel','ភ្លៅមុខ'],
+ 'cross-body-stretch':['section-rear-delt-openai','target-map','ស្មាក្រោយ'],
+ 'side-bend':['section-dead-bug-openai-focus','target-map','ចំហៀងពោះ'],
+ 'yoga-lunge':['section-bss-gray-overlay-openai','target-map gray-panel','ត្រគាក · ភ្លៅមុខ'],
+ 'downward-dog':['section-rdl-gray-overlay-openai','target-map rdl-skin-overlay gray-panel','ភ្លៅក្រោយ · ខ្នងក្រោម'],
+ 'lunge-to-downward-dog':['section-reverse-lunge-gray-overlay-openai','target-map gray-panel','ត្រគាក · ភ្លៅ'],
+ 'breathing':['section-crunch-openai','target-map','ពោះ · ដង្ហើម'],
+ 'arm-circles':['section-shoulder-openai-focus','target-map','ស្មា'],
+ 'upper-mobility':['section-shoulder-openai-focus','target-map','ស្មា · ដៃ'],
+ 'bodyweight-hip-hinge':['section-rdl-gray-overlay-openai','target-map rdl-skin-overlay gray-panel','ភ្លៅក្រោយ · គូទ'],
+ 'rdl':['section-rdl-gray-overlay-openai','target-map rdl-skin-overlay gray-panel','ភ្លៅក្រោយ · គូទ'],
+ 'single-leg-rdl':['section-single-leg-rdl-gray-overlay-openai','target-map gray-panel','ភ្លៅក្រោយ · គូទ'],
+ 'bodyweight-lunge':['section-reverse-lunge-gray-overlay-openai','target-map gray-panel','ភ្លៅមុខ · គូទ'],
+ 'bent-over-row':['section-row-openai-focus','target-map','ខ្នង · ស្មាក្រោយ'],
+ 'one-arm-row':['section-row-openai-focus','target-map','ខ្នង · ស្មាក្រោយ'],
+ 'floor-press':['section-chest-openai-focus','target-map','ទ្រូង · ស្មាមុខ'],
+ 'shoulder-press':['section-shoulder-openai-focus','target-map','ស្មា']
+};
+const routineMuscle=video=>ROUTINE_MUSCLE[video]||ROUTINE_MUSCLE[video.replace(/-(outdoor|treadmill|stock)$/,'')]||ROUTINE_MUSCLE.walk;
 function routineView() {
  const data=routineData(routine.id),step=data.steps[routine.step];
- const themeClass=routine.id.startsWith('warm-')?' routine-warmup':'';
+ const planned={stretch:3,cardio:6}[routine.id];
  const total=data.steps.reduce((n,s)=>n+s.seconds,0);
  const done=data.steps.slice(0,routine.step).reduce((n,s)=>n+s.seconds,0)+(step.seconds-routine.left);
  const progress=Math.max(0,Math.min(100,done/total*100));
- const list=data.steps.map((s,i)=>'<button class="routine-step" data-rstep="'+i+'" aria-current="'+(i===routine.step)+'">' +
-  '<span class="rsn">'+String(i+1).padStart(2,'0')+'</span><span><b>'+esc(s.name)+'</b></span>' +
-  '<span class="rtime">'+esc(s.dose)+'</span></button>').join('');
- const backLabel=routine.id==='cooldown'?'រំលងទៅប្រវត្តិ':'← ត្រឡប់';
+ const list=data.steps.map((s,i)=>{
+  const [name,side]=s.name.split(' · ');
+  return '<button class="routine-step lifting-step" data-rstep="'+i+'" aria-current="'+(i===routine.step)+'">' +
+  '<span class="rsn">'+String(i+1).padStart(2,'0')+'</span><span><b>'+esc(name)+'</b>'+(side?'<span class="step-side">'+esc(side)+'</span>':'')+'</span></button>';
+ }).join('');
+ const backLabel=routine.id==='cooldown'?'រំលងទៅប្រវត្តិ':planned?'← តារាង':'← ត្រឡប់';
  const leftVideo=step.flip&&ROUTINE_MEDIA[step.video+'-left'];
  const video=leftVideo||ROUTINE_MEDIA[step.video]||'';
  const flip=!!step.flip&&!leftVideo;
  const placeSwitch=step.treadmill?'<div class="equipment-switch place-switch" role="group" aria-label="Outdoor ឬ ម៉ាស៊ីនរត់">'+
   [['outdoor','Outdoor'],['treadmill','ម៉ាស៊ីន']].map(([id,label])=>'<button type="button" data-cardio-place="'+id+'" aria-pressed="'+(cardioPlace===id)+'">'+label+'</button>').join('')+'</div>':'';
  const [stepName,stepSide]=step.name.split(' · ');
- return '<section class="routine-view guided-view routine-'+esc(routine.id)+themeClass+'"><header class="routine-head"><button class="ghost" id="routineback">'+backLabel+'</button>' +
-  '<span class="lab">'+esc(data.kind)+'</span><div class="routine-head-copy"><h2>'+esc(data.title)+'</h2><p>'+esc(data.subtitle)+'</p></div></header>' +
- '<div class="routine-layout"><article class="routine-main guided-main"><div class="routine-demo guided-demo"><div class="guided-stage"><video class="routine-video" data-flip="'+(flip?'true':'false')+'" src="'+esc(video)+'" autoplay muted loop playsinline preload="auto"></video></div>' +
+ const muscle=routineMuscle(step.video);
+ return '<section class="routine-view lifting-view guided-view routine-'+esc(routine.id)+'"><header class="routine-head lifting-head">' +
+  '<div class="lifting-toolbar"><button class="ghost" id="routineback">'+backLabel+'</button><div class="lifting-heading-row"><span class="lab session-day-tag"><span class="session-day-main"><span class="session-day-prefix">ថ្ងៃទី</span><span class="session-day-number">'+(planned||[1,2,4,5][dayIdx])+'</span></span></span>' +
+  '<div class="lifting-title"><h2>'+esc(data.title)+'</h2><p><span class="lifting-session-kind">'+esc(data.kind)+'<i aria-hidden="true">·</i></span><span class="lifting-focus">'+esc(data.focus)+'</span><span aria-hidden="true"> · </span><span class="lifting-exercise-count"><strong>'+data.steps.length+'</strong> ជំហាន</span></p></div></div></div></header>' +
+  '<div class="routine-layout lifting-layout"><article class="routine-main lifting-main">' +
+  '<div class="routine-demo lifting-demo guided-demo"><div class="guided-stage"><video class="routine-video" data-flip="'+(flip?'true':'false')+'" src="'+esc(video)+'" autoplay muted loop playsinline preload="auto"></video></div>' +
   '<h3 class="video-exercise-title" style="--title-len:'+Math.max(9,stepName.length)+'">'+esc(stepName)+(stepSide?'<span class="title-side">'+esc(stepSide)+'</span>':'')+'</h3></div>' +
-  '<div class="guided-side"><div class="routine-copy"><span class="routine-kicker">ជំហាន '+(routine.step+1)+' / '+data.steps.length+'</span>' +
-  placeSwitch+'<p class="routine-instruction">'+esc(step.how)+'</p><div class="routine-dose">'+esc(step.dose)+'</div></div>' +
-  '<div class="routine-list">'+list+'</div></div>' +
-  '<div class="routine-run guided-run">' +
-  '<div class="routine-clock" id="routineclock">'+(routine.left?routineTime(routine.left):'រួចរាល់')+'</div>' +
-  '<div class="routine-progress"><i id="routinebar" style="width:'+progress.toFixed(1)+'%"></i></div>' +
-  '<div class="routine-actions"><button id="routineprev"'+(routine.step===0?' disabled':'')+'>← មុន</button>' +
-  '<button class="routine-play" id="routineplay" aria-pressed="'+routine.running+'">'+(routine.running?'❙❙ ផ្អាក':'▶ ចាប់ផ្ដើម')+'</button>' +
-  '<button id="routinenext">'+(routine.step===data.steps.length-1?'បញ្ចប់':'បន្ទាប់ →')+'</button></div></div></article></div></section>';
+  '<div class="routine-copy lifting-copy"><div class="exercise-intro"></div>' +
+  '<div class="muscle-art-frame"><img class="exercise-muscle-art '+muscle[1].split(' ').map(name=>'muscle-'+name).join(' ')+'" src="'+esc(MUSCLE_ART[muscle[0]]||'')+'" alt="សាច់ដុំគោលដៅ: '+esc(muscle[2])+'"><span class="muscle-art-label">'+esc(muscle[2])+'</span></div>' +
+  '<div class="weight-guide timer-panel"><div class="weight-guide-head"><span class="weight-guide-label">ពេលវេលា</span><strong class="weight-amount"><span class="weight-number'+(routine.left?'':' is-text')+'" id="routineclock">'+(routine.left?routineTime(routine.left):'រួចរាល់')+'</span></strong></div>' +
+  '<div class="weight-guide-actions"><button id="routineplay" aria-pressed="'+routine.running+'">'+(routine.running?'❙❙ ផ្អាក':'▶ ចាប់ផ្ដើម')+'</button></div><div class="timer-progress"><i id="routinebar" style="width:'+progress.toFixed(1)+'%"></i></div></div>' +
+  '<div class="tracker how-panel"><div class="thead"><span class="lab">របៀបធ្វើ</span><span class="prescribe">'+esc(step.dose)+'</span></div><div class="how-copy"><p>'+esc(step.how)+'</p>'+(data.note?'<p class="how-note">'+esc(data.note)+'</p>':'')+'</div></div></div>' +
+  '<div class="routine-run lifting-run"><div class="controls"><div class="sp sp-before-equipment"></div>'+placeSwitch+'<div class="sp"></div><div class="navrow">' +
+  '<button id="routineprev"'+(routine.step===0?' disabled':'')+'>← មុន</button><button id="routinenext" class="primary">'+(routine.step===data.steps.length-1?'បញ្ចប់':'បន្ទាប់ →')+'</button></div></div></div>' +
+  '</article><div class="routine-list lifting-list">'+list+'</div></div></section>';
 }
 function bindRoutine() {
  const boundId=routine.id,boundStep=routine.step;
@@ -9462,6 +9518,7 @@ function bindRoutine() {
   if(!clock)return;
   const step=data.steps[routine.step],total=data.steps.reduce((n,s)=>n+s.seconds,0);
   const done=data.steps.slice(0,routine.step).reduce((n,s)=>n+s.seconds,0)+(step.seconds-routine.left);
+  clock.classList.toggle('is-text',exiting||!routine.left);
   clock.textContent=exiting?'កំពុងក្រោកឡើង':(routine.left?routineTime(routine.left):'រួចរាល់');
   bar.style.width=Math.max(0,Math.min(100,done/total*100)).toFixed(1)+'%';
   play.textContent=routine.running?'❙❙ ផ្អាក':(exiting?'▶ បន្ត':(routine.left?'▶ ចាប់ផ្ដើម':'✓ រួចរាល់'));
@@ -9545,7 +9602,7 @@ function sessionView() {
  const warmRoutine=ROUTINES[day.warmup],coolRoutine=ROUTINES.cooldown;
  const warmupEntry=warmRoutine?'<button class="routine-step lifting-step lifting-guide warmup-step" data-session-routine="warmup" aria-current="false">' +
   '<span class="rsn">00</span><span><b>កម្ដៅខ្លួនមុនលើក</b></span>' +
-  '<span class="rtime">'+esc(warmRoutine.kind.replace('កម្ដៅខ្លួន · ',''))+' →</span></button>':'';
+  '<span class="rtime">'+esc(warmRoutine.focus)+' →</span></button>':'';
  const exerciseEntries = day.items.map((it, i) => {
  const e = exerciseFor(day,it);
   const progress=itemProgress(dayIdx,i),done=progress.n===progress.t;
@@ -9556,7 +9613,7 @@ function sessionView() {
  }).join('');
  const cooldownEntry='<button class="routine-step lifting-step lifting-guide cooldown-step" data-session-routine="cooldown" aria-current="false">' +
   '<span class="rsn">'+String(day.items.length+1).padStart(2,'0')+'</span><span><b>Cool-down ក្រោយហាត់</b></span>' +
-  '<span class="rtime">'+esc(coolRoutine.kind.replace('បិទវគ្គ · ',''))+' →</span></button>';
+  '<span class="rtime">'+esc(coolRoutine.focus)+' →</span></button>';
  const list=warmupEntry+exerciseEntries+cooldownEntry;
 
  const selectedVariant = ex.history_variant || '';
@@ -9728,7 +9785,7 @@ function parkTopActions(){document.querySelector('.shell>header.top').append(doc
 function placeTopActions(){document.querySelector('#app .week-head-actions')?.prepend(document.querySelector('.top-actions'));}
 function render() {
  const app = document.getElementById('app');
- const railScroll=renderedView==='session'?app.firstElementChild?.querySelector('.lifting-list')?.scrollLeft:null;
+ const railScroll=renderedView===view&&(view==='session'||view==='routine')?app.firstElementChild?.querySelector('.lifting-list')?.scrollLeft:null;
  cancelAnimationFrame(exerciseRailFrame);exerciseRailFrame=0;
  clearOutgoingExercise();
  const viewChanged=view!==renderedView;
@@ -9781,9 +9838,13 @@ function render() {
  if(view==='history'){anim.on=false;mount(historyView());paintProgress();document.getElementById('progress-ex').onchange=paintProgress;document.getElementById('historyback').onclick=()=>{view='plan';render();};return;}
  if(view==='routine'){
   anim.on=false;mount(routineView());
-  if(matchMedia('(max-width:700px), (max-height:500px) and (max-width:950px)').matches){
-   const list=app.querySelector('.routine-list'),selected=list?.querySelector('.routine-step[aria-current="true"]');
-   if(selected)list.scrollLeft+=selected.getBoundingClientRect().left-list.getBoundingClientRect().left-(list.clientWidth-selected.clientWidth)/2;
+  placeSessionNavigation();
+  const list=app.querySelector('.lifting-list'),selected=list?.querySelector('.lifting-step[aria-current="true"]');
+  if(selected){
+   const from=viewChanged?null:railScroll;
+   list.scrollLeft=from??0;
+   const target=Math.max(0,Math.min(list.scrollWidth-list.clientWidth,list.scrollLeft+selected.getBoundingClientRect().left-list.getBoundingClientRect().left-(list.clientWidth-selected.clientWidth)/2));
+   if(from!=null)moveExerciseRail(list,from,target);else list.scrollLeft=target;
   }
   bindRoutine();return;
  }
@@ -10361,10 +10422,11 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
       context.save();
       context.globalCompositeOperation = 'destination-out';
       const header = Math.max(1, height - demo.clientHeight * density);
-      const clear = Math.min(height, header + pictureHeight * .16);
-      erase(0, 0, 0, clear, [[0, .9], [header * .8 / clear, .76], [(header + (clear - header) * .5) / clear, .22], [1, 0]]);
-      erase(0, height - pictureHeight * .17, 0, height, [[0, 0], [.5, .25], [1, 1]]);
-      if (width < window.innerWidth * density - 2) erase(width * .86, 0, width, 0, [[0, 0], [.5, .4], [1, 1]]);
+      // Shade only what sits behind the header text and a thin rim at the edges:
+      // the person, head to feet, keeps the picture's full brightness.
+      erase(0, 0, 0, header * 1.04, [[0, .86], [.72, .7], [1, 0]]);
+      erase(0, height - pictureHeight * .09, 0, height, [[0, 0], [.55, .3], [1, 1]]);
+      if (width < window.innerWidth * density - 2) erase(width * .94, 0, width, 0, [[0, 0], [.55, .35], [1, 1]]);
       context.restore();
     };
     const drawCover = (source, sourceWidth, sourceHeight) => {
