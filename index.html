@@ -519,7 +519,7 @@ button:not(:disabled):active,.week-card:active{transform:scale(.975)}
 .lifting-main{grid-template-columns:minmax(0,1fr) clamp(260px,20vw,340px);min-height:500px}
 .lifting-main::before{display:none}
 .lifting-demo{min-height:0;align-self:start}
-:is(.lifting-demo,.guided-demo) .video-exercise-title{position:absolute;z-index:5;left:0;top:calc(100% - .14em);margin:0;color:#fff;font-size:var(--name-size);font-weight:900;font-style:italic;line-height:1;letter-spacing:-.045em;white-space:nowrap;text-shadow:0 1px 4px rgba(0,0,0,.7),0 2px 12px rgba(0,0,0,.8),0 0 28px rgba(0,0,0,.55);pointer-events:none}
+:is(.lifting-demo,.guided-demo) .video-exercise-title{position:absolute;z-index:5;left:0;top:calc(100% - .14em);margin:0;color:#fff;font-size:var(--name-size);font-weight:900;line-height:1;letter-spacing:-.035em;white-space:nowrap;text-shadow:0 1px 4px rgba(0,0,0,.7),0 2px 12px rgba(0,0,0,.8),0 0 28px rgba(0,0,0,.55);pointer-events:none}
 .lifting-demo .stagehost{position:absolute;inset:0;min-height:0;width:100%;height:100%}
 .lifting-demo .movwrap{top:0}
 .lifting-demo .movwrap video{width:100%;height:100%;object-fit:cover;object-position:center;background:transparent}
@@ -749,12 +749,11 @@ input[aria-invalid="true"]{outline:2px solid var(--carmine)}
  .lifting-copy .weight-amount{flex:none;justify-content:flex-start;margin-left:0;gap:2px;text-align:left}
  .lifting-run{width:100%;padding:10px 0 0}
  .lifting-run .controls{display:flex;gap:8px;padding:0}
- .lifting-run #side,.lifting-view .navrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex:1 1 100%;width:100%;gap:8px;margin:0;border:0;border-radius:0;overflow:visible}
- .lifting-run #side button,.lifting-view .navrow button{box-sizing:border-box;width:100%;min-width:0;min-height:44px;padding:6px 8px;border:1px solid var(--training-rule);border-radius:5px;background:var(--training-panel-2);color:var(--training-muted);font-family:"Google Sans",system-ui,sans-serif;font-size:14px;font-weight:600;line-height:1.25}
- .lifting-run #side button[aria-pressed="true"],.lifting-view .navrow .primary{border-color:var(--carmine);background:var(--carmine);color:#fff}
+ .lifting-view .navrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex:1 1 100%;width:100%;gap:8px;margin:0;border:0;border-radius:0;overflow:visible}
+ .lifting-view .navrow button{box-sizing:border-box;width:100%;min-width:0;min-height:44px;padding:6px 8px;border:1px solid var(--training-rule);border-radius:5px;background:var(--training-panel-2);color:var(--training-muted);font-family:"Google Sans",system-ui,sans-serif;font-size:14px;font-weight:600;line-height:1.25}
+ .lifting-view .navrow .primary{border-color:var(--carmine);background:var(--carmine);color:#fff}
  .lifting-run #playbtn{display:none}
  .lifting-run .controls .sp{display:none}
- .lifting-run #side{order:1}
  .lifting-view .navrow{order:2}
  .lifting-run .controls>.navrow{display:flex;flex:0 0 auto;width:auto;margin-left:auto}
  .lifting-run .controls>.navrow button{width:auto;padding-inline:12px}
@@ -828,7 +827,7 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
  header.top{padding:11px 0;border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
  .week-card.day.work,.week-card.restday{background:var(--training-card-bg);border-color:var(--card-edge)}
  .week-card .week-action{box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
- .lifting-run #side button,.lifting-view .navrow button,.lifting-copy .mobile-playbtn{border-radius:11px;box-shadow:var(--glass-shadow)}
+ .lifting-view .navrow button,.lifting-copy .mobile-playbtn{border-radius:11px;box-shadow:var(--glass-shadow)}
  .lifting-copy .mobile-playbtn{height:34px;min-height:34px}
  .lifting-copy .muscle-art-frame{border-color:var(--carmine-bright);border-left-width:5px;border-radius:14px}
  .lifting-copy .exercise-muscle-art{border-radius:0}
@@ -982,9 +981,6 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
  .lifting-copy .muscle-art-frame{align-self:stretch;aspect-ratio:auto;min-height:100px}
  .lifting-copy .weight-guide.bodyweight-guide .weight-guide-head{justify-items:center;text-align:center}
  .lifting-run{display:none}
- .lifting-copy .exercise-intro #side{display:flex;flex:none;width:auto;height:34px;margin:0;gap:0;border:1px solid var(--glass-edge);border-radius:11px;overflow:hidden;background:var(--glass-fill);box-shadow:var(--glass-shadow)}
- .lifting-copy .exercise-intro #side button{min-width:38px;height:32px;min-height:32px;padding:4px 6px;border:0;border-radius:10px;background:transparent;color:var(--ink-2);font-size:12px;font-weight:650;line-height:1.2;box-shadow:none}
- .lifting-copy .exercise-intro #side button[aria-pressed="true"]{background:linear-gradient(155deg,#ff4c59,#c81426);color:#fff}
  .lifting-copy .muscle-art-label{left:12px;bottom:9px;max-width:calc(100% - 24px)}
 }
 /* Mid-size windows: the panel takes its full height instead of hiding the log. */
@@ -1192,10 +1188,6 @@ header.top{justify-content:flex-end}
 :is(#app,.edge-back-preview) .ctl:disabled{opacity:.4;cursor:default}
 :is(#app,.edge-back-preview) .ctl.ctl-go{border-color:transparent;background:#e8152a;color:#fff}
 :is(#app,.edge-back-preview) .ctl.ctl-go:hover:not(:disabled){border-color:transparent;background:#fa2338}
-:is(#app,.edge-back-preview) .ctl-switch.ctl-switch{box-sizing:border-box;display:flex;align-items:stretch;gap:3px;flex:none;width:auto;height:var(--ctl-h);min-height:0;margin:0;padding:4px;border:1.5px solid var(--training-rule);border-radius:var(--ctl-r);background:#17212e;box-shadow:none;overflow:visible}
-:is(#app,.edge-back-preview) .ctl-switch.ctl-switch button{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:9px;flex:1 1 auto;width:auto;min-width:0;height:auto;min-height:0;padding:0 calc(var(--ctl-pad) - 4px);border:0;border-radius:calc(var(--ctl-r) - 5px);background:transparent;color:#a9b6c6;box-shadow:none;font-size:var(--ctl-font);font-weight:650;line-height:1.35;white-space:nowrap}
-:is(#app,.edge-back-preview) .ctl-switch.ctl-switch button:hover{color:#fff}
-:is(#app,.edge-back-preview) .ctl-switch.ctl-switch button[aria-pressed="true"]{background:#3a495e;color:#fff}
 /* One line under the video: the exercise name at the left, and previous, pause and next at the right, in the same place on every exercise.
    The name belongs to the video (it slides with it), so it is set over the row's left end. */
 .lifting-view{--row-gap:12px}
@@ -1204,7 +1196,6 @@ header.top{justify-content:flex-end}
 .lifting-demo .video-exercise-title{top:calc(100% + var(--row-gap) + (var(--ctl-h) - 1em)/2)}
 :is(#app,.edge-back-preview) :is(.lifting-run .controls,.exercise-intro){display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;min-height:var(--ctl-h)}
 :is(#app,.edge-back-preview) :is(.lifting-run .controls,.exercise-intro)>.navrow{grid-column:3;grid-row:1;justify-self:end;display:flex;width:auto;margin:0}
-:is(#app,.edge-back-preview) :is(.lifting-run .controls,.exercise-intro)>#side.ctl-switch{grid-column:2;grid-row:1}
 /* Where the picture's faded edge leaves room before the side panel, the buttons move
    a little into it. Registered so its cqw is measured on the page, not inside the row. */
 @property --nav-shift{syntax:'<length>';inherits:true;initial-value:0px}
@@ -1233,7 +1224,6 @@ header.top{justify-content:flex-end}
  .guided-run .routine-clock.is-text{font-size:20px}
  :is(#app,.edge-back-preview){--ctl-h:38px;--ctl-font:13px;--ctl-pad:9px;--ctl-r:12px}
  :is(#app,.edge-back-preview) .exercise-intro .ctl{gap:5px}
- :is(#app,.edge-back-preview) .exercise-intro .ctl-switch.ctl-switch{padding:3px;gap:1px}
 }
 @media (max-width:345px){
  .lifting-view,.guided-view{--name-size:calc(var(--demo-w,360px)*.054)}
@@ -9599,8 +9589,6 @@ function bindRoutine() {
 
 function sessionView() {
  const day = PLAN[dayIdx], item = day.items[exIdx], ex = exerciseFor(day,item);
- const unilateral = !item.side && /ម្ខាង/.test(item.reps || '');
- if (!unilateral) anim.side = 0;
  anim.mode = 'mov';
  const weekDay = [1,2,4,5][dayIdx];
  const muscleFallback = ['upper-a','lower-a','upper-b','lower-b'][dayIdx] || 'upper-a';
@@ -9655,8 +9643,6 @@ function sessionView() {
  const previous=store.previous(day.id,storageKey,item.equipment ? selectedVariant : ex.history_variant);
  const prev=previous ? Object.entries(previous.sets).filter(([k,r])=>k.startsWith(storageKey+'|')&&r.done&&r.r).map(([k,r])=>r.r+(item.ex==='plank'?' វិ':' rep')).join(' · ') : '';
  const playLabel=anim.playing ? ctlLabel('pause','ផ្អាក') : ctlLabel('play','ចាក់');
- const playControls =
-  (anim.mode === 'mov' ? (unilateral ? '<div class="seg ctl-switch" id="side"><button data-s="0" aria-pressed="' + (anim.side === 0) + '">ស្ដាំ</button><button data-s="1" aria-pressed="' + (anim.side === 1) + '">ឆ្វេង</button></div>' : '') : '');
  const weightStep=(id,label,text,off,path)=>'<button id="'+id+'" class="weight-step" aria-label="'+label+'" title="'+text+'"'+(off?' disabled':'')+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg></button>';
  const weightGuide=!recommendation?'':recommendation.guide.bodyweight?
   '<div class="weight-guide bodyweight-guide"><div class="weight-guide-head"><span class="weight-guide-label">ទម្ងន់</span><strong id="recommendedweight" class="weight-amount weight-body">'+esc(recommendation.label)+'</strong></div></div>':
@@ -9679,7 +9665,7 @@ function sessionView() {
     '<div class="exercise-intro"></div><div class="muscle-art-frame"'+(MUSCLE_ART_SIDES[muscleVisual[0]]?' style="background:linear-gradient('+MUSCLE_ART_SIDES[muscleVisual[0]]+')"':'')+'><img decoding="sync" class="exercise-muscle-art muscle-' + muscleVisual[1] + ' muscle-art-' + muscleVisual[0] + '" src="' + esc(MUSCLE_ART[muscleVisual[0]] || '') + '" alt="សាច់ដុំគោលដៅ: ' + esc(ex.target_km || '') + '"><span class="muscle-art-label">' + esc(ex.target_km || '') + '</span></div>' + weightGuide +
     '<div class="tracker'+(item.sides?' paired-tracker':'')+'" data-top-reps="'+topReps(item.reps)+'"><div class="thead"><span class="lab">កត់ត្រា</span><span class="prescribe">' + item.sets + ' × ' + esc(item.reps) + (item.sides?' /ម្ខាង':'') + '</span></div><div class="tracker-sets">' + rows +
     '</div></div></div>' +
-   '<div class="routine-run lifting-run"><div class="controls">' + playControls + '<div class="sp"></div><div class="navrow">' +
+   '<div class="routine-run lifting-run"><div class="controls"><div class="sp"></div><div class="navrow">' +
     '<button id="prevbtn" class="ctl" aria-label="មុន" title="មុន"' + (exIdx === 0 ? ' disabled' : '') + '>'+ctlLabel('prev','មុន')+'</button><button type="button" class="playbtn ctl" id="playbtn" aria-label="ផ្អាក ឬចាក់វីដេអូ" title="ផ្អាក ឬចាក់">'+playLabel+'</button><button id="nextbtn" class="primary ctl ctl-go" title="បន្ទាប់">'+ctlLabel('next','បន្ទាប់',true)+'</button></div></div></div>' +
   '</article><div class="routine-list lifting-list">' + list + '</div></div></section>';
 }
@@ -9780,16 +9766,11 @@ function placeSessionNavigation(){
  const controls=session?.querySelector('.lifting-run .controls'),layout=session?.querySelector('.lifting-layout');
  const nav=session?.querySelector('.navrow'),list=session?.querySelector('.lifting-list');
  const intro=copy?.querySelector('.exercise-intro');
- const side=session?.querySelector('#side');
  if(!copy||!art||!controls||!layout||!nav||!list)return;
  if(compactLiftingMedia.matches){
-  if(intro){
-   if(side)intro.append(side);
-   intro.append(nav);
-  }
+  if(intro)intro.append(nav);
   copy.insertBefore(list,art);
  }else{
-  if(side)controls.insertBefore(side,controls.querySelector('.sp'));
   controls.append(nav);
   controls.closest('.lifting-main').append(list);
  }
@@ -10041,15 +10022,6 @@ function render() {
  document.getElementById('backbtn').onclick = () => { view = 'plan'; render(); };
  const switchExercise=index=>{const next=Math.max(0,Math.min(day.items.length-1,index));exIdx=next;anim.mode='mov';anim.playing=true;render();if(matchMedia('(max-width:700px), (max-height:500px) and (max-width:950px)').matches){document.querySelector('.shell').scrollTo(0,0);window.scrollTo(0,0);}};
  app.querySelectorAll('[data-ex]').forEach(b => { b.onclick = () => switchExercise(+b.dataset.ex); });
- document.querySelectorAll('#side button').forEach(b => {
-  b.onclick = () => {
-   anim.side = +b.dataset.s;
-   document.querySelectorAll('#side button').forEach(x =>
-     x.setAttribute('aria-pressed', String(+x.dataset.s === anim.side)));
-   if (stage.setMirror) stage.setMirror(anim.side === 1);
-   paint();
-  };
- });
 
  const playButtons=[...document.querySelectorAll('#playbtn')];
  const togglePlay=() => {
@@ -10423,7 +10395,7 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
       'dead-bug': [[530, 578]],
       'floor-press': [[308, 384]]
     }[clipName] || [];
-    const floorPatch = document.createElement('canvas');
+    const floorPatch = document.createElement('canvas'), wallEdge = document.createElement('canvas');
     const drawScene = (context, source, sourceWidth, sourceHeight, width, fullHeight) => {
       const under = Math.round((demo.floorBleed ?? 60) * (window.devicePixelRatio || 1)), height = fullHeight - under;
       const below = phone.matches ? height : Math.round(demo.clientHeight * (window.devicePixelRatio || 1));
@@ -10443,16 +10415,19 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
       picture.getContext('2d').drawImage(source, cropX, cropY, cropWidth, cropHeight, 0, 0, pictureWidth, pictureHeight);
       const paintPicture = () => {
         if (top > 0) {
-          // Only the bare wall at the very top is used, stretched when the header is
-          // tall, so raised hands and weights never show up twice.
-          const strip = Math.min(top + 1, pictureHeight * .025);
+          // The wall above is the picture's top edge pulled straight up. Averaging that edge
+          // into one softened row keeps video grain from turning into streaks.
+          const edge = wallEdge.getContext('2d'), rows = Math.max(2, pictureHeight * .005);
+          wallEdge.width = Math.ceil(pictureWidth / 3); wallEdge.height = 1;
+          edge.imageSmoothingQuality = 'high';
+          edge.drawImage(picture, 0, 0, pictureWidth, rows, 0, 0, wallEdge.width, 1);
           context.save();
           context.translate(0, top + 1);
           context.scale(1, -1);
           if (bareWall?.naturalWidth) {
             const perPixel = bareWall.naturalWidth / sourceWidth;
             context.drawImage(bareWall, cropX * perPixel, 0, cropWidth * perPixel, bareWall.naturalHeight, 0, 0, pictureWidth, top + 1);
-          } else context.drawImage(picture, 0, 0, pictureWidth, strip, 0, 0, pictureWidth, top + 1);
+          } else context.drawImage(wallEdge, 0, 0, pictureWidth, top + 1);
           context.restore();
         }
         // The last bit of floor below the feet, stretched, so shoes never show up twice.
@@ -10576,10 +10551,10 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
       context.save();
       context.globalCompositeOperation = 'destination-out';
       const header = Math.max(1, height - under - demo.clientHeight * density);
-      // Shade only the mirrored strip behind the header and a thin rim at the edges:
-      // the person, head to feet, keeps the picture's full brightness.
+      // Shade the wall behind the header and a thin rim at the edges. The shade eases out a
+      // little below the picture's top edge, too faint to see on him, so no line shows there.
       const beside = width < window.innerWidth * density - 2;
-      erase(0, 0, 0, header * 1.04, [[0, 1], [.08, .93], [.3, .68], [.65, .3], [1, 0]]);
+      erase(0, 0, 0, header * 1.4, [[0, 1], [.057, .93], [.21, .68], [.36, .45], [.5, .265], [.62, .14], [.72, .066], [.82, .025], [.91, .006], [1, 0]]);
       erase(0, height - under, 0, height, [[0, 0], [.2, .08], [.45, .42], [.7, .78], [.88, .95], [1, 1]]);
       if (beside) {
         erase(width * .94, 0, width, 0, [[0, 0], [.55, .35], [1, 1]]);
