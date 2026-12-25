@@ -1281,7 +1281,7 @@ header.top{justify-content:flex-end}
  :is(#app,.edge-back-preview) .exercise-intro>.equipment-switch.ctl-switch button[data-equipment]{padding:0 2px}
  :is(#app,.edge-back-preview) .exercise-intro{gap:7px}
  :is(#app,.edge-back-preview) .exercise-intro .navrow{gap:4px}
- .guided-run .routine-actions.routine-actions{gap:4px}
+ .guided-run .routine-actions.routine-actions{gap:8px}
 }
 @media (max-width:424px){
  :is(#app,.edge-back-preview){--ctl-h:38px;--ctl-font:13px;--ctl-pad:9px;--ctl-r:12px}
@@ -1296,6 +1296,13 @@ header.top{justify-content:flex-end}
  :is(#app,.edge-back-preview){--ctl-h:36px;--ctl-font:12px;--ctl-pad:7px}
  :is(#app,.edge-back-preview) .exercise-intro .icon-dumbbells{width:22px}
  :is(#app,.edge-back-preview) .exercise-intro .icon-barbell{width:26px}
+}
+/* The three buttons beside the time are larger and wider: they are pressed mid-exercise. */
+:is(#app,.edge-back-preview) .guided-run{--ctl-h:56px;--ctl-r:16px}
+:is(#app,.edge-back-preview) .guided-run .ctl.ctl{width:82px}
+@media (max-width:700px), (max-height:500px) and (max-width:950px){
+ :is(#app,.edge-back-preview) .guided-run{--ctl-h:52px}
+ :is(#app,.edge-back-preview) .guided-run .ctl.ctl{width:clamp(56px,17.5vw,76px)}
 }
 /* The two header buttons are the same buttons, a little lower to sit beside the title. */
 .routine-head{--ctl-h:46px;--ctl-pad:16px}
