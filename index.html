@@ -193,8 +193,8 @@ body:is([data-view="session"],[data-view="routine"],[data-view="plan"])>.shell{g
 .week-card.day.work::before{inset:0 0 auto;width:auto;height:4px}.week-card.day.work::after{width:150px;height:150px;right:-100px;top:-90px}
 .week-card.day.work:hover{transform:none;outline:2px solid var(--carmine-bright);outline-offset:-2px;box-shadow:0 10px 26px -18px rgba(235,31,42,.72)}
 .week-card .day-copy{z-index:3;width:100%;min-width:0;height:100%;align-items:flex-start}
-.week-card.day .dnum,.week-card.restday .dnum{font-size:22px;font-weight:750;color:var(--carmine-bright);line-height:1}
-.week-card.day .dname{font-size:clamp(23px,1.55vw,30px);line-height:1.16;margin-top:14px;max-width:100%}
+.week-card.day .dnum,.week-card.restday .dnum{font-size:clamp(28px,2.1vw,38px);font-weight:750;color:var(--carmine-bright);line-height:1}
+.week-card.day .dname{font-size:clamp(23px,1.55vw,30px);line-height:1.16;margin-top:8px;max-width:100%}
 .week-card.day .dfocus{font-size:14px;line-height:1.45;margin-top:9px;max-width:100%;color:var(--training-card-muted)}
 .week-card.day .dmeta{position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:43px;margin-top:14px;padding:7px 10px;border-color:color-mix(in srgb,var(--carmine-bright) 52%,transparent);border-radius:8px;background:color-mix(in srgb,var(--carmine) 12%,transparent);color:var(--training-action-ink);font-size:14px;font-weight:700;text-align:center}
 .week-card.day .done{margin-top:1px;font-size:11px;font-weight:600}
@@ -206,7 +206,7 @@ body:is([data-view="session"],[data-view="routine"],[data-view="plan"])>.shell{g
 .week-card.restday .dnum{position:relative;z-index:3}
 .week-card.restday.routine-day::after{display:block;content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:var(--training-card-scrim);filter:none;transform:none}
 .week-card.restday::before{content:"";position:absolute;z-index:0;inset:0 0 auto;height:4px;background:var(--carmine)}
-.week-card.restday .restname{position:relative;z-index:3;font-size:clamp(23px,1.55vw,30px);line-height:1.18;font-weight:700;margin-top:14px}
+.week-card.restday .restname{position:relative;z-index:3;font-size:clamp(23px,1.55vw,30px);line-height:1.18;font-weight:700;margin-top:8px}
 .week-card.restday .note{position:relative;z-index:3;grid-column:auto;color:var(--training-card-muted);font-size:14px;line-height:1.45;white-space:normal;overflow:visible;margin-top:9px}
 .week-card.restday .muscleart-frame{right:-5%;width:110%}
 .week-card.restday .muscleart-card{filter:drop-shadow(0 9px 10px rgba(0,0,0,.36));image-rendering:auto}
