@@ -10374,9 +10374,9 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
     const wall = walls[clipName];
     const bareWall = wall ? new Image() : null;
     if (bareWall) bareWall.src = wall;
-    // In these clips shoes or bench feet reach the last bit of floor that is stretched below
-    // the picture, and would show as long dark streaks. From x to x (in 960ths of the width)
-    // the floor on either side is used instead; 1 adds a shadow where a shoe ends at the edge.
+    // In these clips shoes or bench feet reach the last bit of floor, which colours the floor
+    // below the picture. From x to x (in 960ths of the width) the floor on either side is used
+    // instead; 1 adds a shadow where a shoe ends at the edge.
     const feet = {
       'rdl': [[272, 326], [410, 470, 1], [488, 543, 1], [630, 680]],
       'walk': [[403, 532]],
@@ -10388,7 +10388,7 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
       'dead-bug': [[530, 578]],
       'floor-press': [[308, 384]]
     }[clipName] || [];
-    const floorPatch = document.createElement('canvas'), wallEdge = document.createElement('canvas');
+    const [floorPatch, floorRow, floorTone, floorBlend, wallEdge, sideTone, sideBlend] = Array.from({length: 7}, () => document.createElement('canvas'));
     const drawScene = (context, source, sourceWidth, sourceHeight, width, fullHeight) => {
       const under = Math.round((demo.floorBleed ?? 60) * (window.devicePixelRatio || 1)), height = fullHeight - under;
       const below = phone.matches ? height : Math.round(demo.clientHeight * (window.devicePixelRatio || 1));
@@ -10403,7 +10403,7 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
       // Steps without their own left-side clip show the right-side one mirrored.
       if (video.dataset.flip === 'true') { context.translate(width, 0); context.scale(-1, 1); }
       // Reading a video frame is the slow part: do it once, then reuse that copy for the
-      // picture and all its mirrored edges.
+      // picture and everything around it.
       if (picture.width !== pictureWidth || picture.height !== pictureHeight) { picture.width = pictureWidth; picture.height = pictureHeight; }
       picture.getContext('2d').drawImage(source, cropX, cropY, cropWidth, cropHeight, 0, 0, pictureWidth, pictureHeight);
       const paintPicture = () => {
@@ -10423,21 +10423,36 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
           } else context.drawImage(wallEdge, 0, 0, pictureWidth, top + 1);
           context.restore();
         }
-        // The last bit of floor below the feet, stretched, so shoes never show up twice.
-        const floor = pictureHeight * .04;
-        context.save();
-        context.translate(0, height - 1);
-        context.scale(1, -1);
-        context.drawImage(picture, 0, pictureHeight - floor, pictureWidth, floor, 0, -under - 1, pictureWidth, under + 1);
+        // Below the picture the floor runs on as one soft tone per spot, taken from its last
+        // rows. Stretching those rows as they are would turn their grain into stripes.
+        const floor = pictureHeight * .04, rows = Math.max(2, pictureHeight * .01);
         const across = x => (x / 960 * sourceWidth - cropX) / cropWidth * pictureWidth, sample = pictureWidth * .008;
-        for (const [from, to] of feet) {
-          // One pixel column from each side; stretching the pair blends one into the other.
-          const patch = floorPatch.getContext('2d'), rows = Math.max(1, Math.round(floor));
-          floorPatch.width = 2; floorPatch.height = rows;
-          patch.drawImage(picture, across(from) - sample, pictureHeight - floor, sample, floor, 0, 0, 1, rows);
-          patch.drawImage(picture, across(to), pictureHeight - floor, sample, floor, 1, 0, 1, rows);
-          context.drawImage(floorPatch, .5, 0, 1, rows, across(from), -under - 1, across(to) - across(from), under + 1);
+        // The skirting board of the RDL clip is not floor either.
+        const covered = clipName === 'rdl' ? [...feet, [866, 960]] : feet;
+        const row = floorRow.getContext('2d'), tone = floorTone.getContext('2d');
+        floorRow.width = Math.ceil(pictureWidth / 6); floorRow.height = 1;
+        row.imageSmoothingQuality = 'high';
+        row.drawImage(picture, 0, pictureHeight - rows, pictureWidth, rows, 0, 0, floorRow.width, 1);
+        for (const [from, to] of covered) {
+          // One sample from each side; stretching the pair blends one into the other.
+          const patch = floorPatch.getContext('2d'), left = across(from) - sample, right = to < 960 ? across(to) : left;
+          floorPatch.width = 2; floorPatch.height = 1;
+          patch.drawImage(picture, left, pictureHeight - rows, sample, rows, 0, 0, 1, 1);
+          patch.drawImage(picture, right, pictureHeight - rows, sample, rows, 1, 0, 1, 1);
+          row.drawImage(floorPatch, .5, 0, 1, 1, across(from) / 6, 0, (across(to) - across(from)) / 6, 1);
         }
+        // Growing the light parts and then shrinking them back closes the thin dark tile
+        // joints, which would otherwise hang below the picture as smudges.
+        for (const mode of ['lighten', 'darken']) for (const shift of [1, 2, 4, -1, -2, -4]) {
+          row.globalCompositeOperation = mode;
+          row.drawImage(floorRow, shift, 0);
+        }
+        floorTone.width = 14; floorTone.height = 1;
+        tone.imageSmoothingQuality = 'high';
+        tone.drawImage(floorRow, 0, 0, 14, 1);
+        context.save();
+        context.imageSmoothingQuality = 'high';
+        context.drawImage(floorTone, 0, height - 1, pictureWidth, under + 1);
         context.restore();
         // The skirting board of the RDL clip leaves through the bottom: let it run on at its slope.
         if (clipName === 'rdl') {
@@ -10446,38 +10461,72 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
           context.beginPath();
           context.rect(0, height - 1, pictureWidth, under + 1);
           context.clip();
-          context.drawImage(picture, start - sample * 2, pictureHeight - 2, sample, 1, start - sample, height - 1, rest + sample, under + 1);
           context.transform(1, 0, 1.48, 1, start, height - 1);
           context.drawImage(picture, start, pictureHeight - 2, rest, 1, 0, 0, rest, under + 1);
           context.restore();
         }
-        for (const [from, to, touches] of feet) if (touches) {
+        context.drawImage(picture, 0, top);
+        // The picture's last bit of floor eases into that tone; where something stands, only
+        // the very last rows do, so no hard edge is left under it.
+        const blend = floorBlend.getContext('2d'), ease = blend.createLinearGradient(0, 0, 0, 24);
+        floorBlend.width = 14; floorBlend.height = 24;
+        for (const [offset, amount] of [[0, 0], [.25, .1], [.5, .4], [.75, .8], [.95, 1]]) ease.addColorStop(offset, `rgba(0,0,0,${amount})`);
+        blend.drawImage(floorTone, 0, 0, 14, 24);
+        blend.globalCompositeOperation = 'destination-in';
+        blend.fillStyle = ease;
+        blend.fillRect(0, 0, 14, 24);
+        context.save();
+        context.beginPath();
+        context.rect(0, height - floor, pictureWidth, floor);
+        for (const [from, to] of covered) context.rect(across(from), height - floor, across(to) - across(from), floor);
+        context.clip('evenodd');
+        context.imageSmoothingQuality = 'high';
+        context.drawImage(floorBlend, 0, height - floor, pictureWidth, floor);
+        context.restore();
+        const sole = pictureHeight * .012;
+        for (const [from, to] of feet) {
+          const share = floorBlend.width / pictureWidth, left = across(from), wide = across(to) - left;
+          context.drawImage(floorBlend, left * share, 0, wide * share, 24, left, height - sole, wide, sole);
+        }
+        for (const [from, to, touches] of feet) if (touches) for (const [y, tall] of [[-.5, sole * 2], [0, pictureHeight * .05]]) {
           context.save();
-          context.translate(across((from + to) / 2), height - 1);
-          context.scale(across(to) - across(from), pictureHeight * .05);
+          context.translate(across((from + to) / 2), height);
+          context.scale(across(to) - across(from), tall);
           const shadow = context.createRadialGradient(0, 0, 0, 0, 0, .5);
           for (const [offset, amount] of [[0, .6], [.5, .36], [1, 0]]) shadow.addColorStop(offset, `rgba(0,0,0,${amount})`);
           context.fillStyle = shadow;
-          context.fillRect(-.5, 0, 1, .5);
+          context.fillRect(-.5, y, 1, .5);
           context.restore();
         }
-        context.drawImage(picture, 0, top);
       };
       context.save();
       context.translate(side, 0);
       paintPicture();
       context.restore();
-      // These clips end on a thin slanted strip of door frame; mirror from just inside it,
-      // or it would hang there as a long wedge.
+      // These clips end on a thin slanted strip of door frame; cover it as well.
       const inset = /^(downward-dog|downward-dog-exit|upper-mobility)$/.test(clipName) ? Math.round(pictureWidth * .0125) : 0;
-      if (side) for (const [x, start] of [[side + inset * 2, 0], [width + pictureWidth - side - inset * 2, width - side - inset]]) {
+      // Left and right the room runs on as one soft tone per height, like the floor below. A
+      // mirror image would fold skirting boards and windows into corners that are not there.
+      if (side) for (const right of [false, true]) {
+        const rows = 26, reach = side + inset, soft = Math.round(pictureWidth * .045), strip = Math.max(2, pictureWidth * .008);
+        const tone = sideTone.getContext('2d'), blend = sideBlend.getContext('2d');
+        // The canvas is read as it lies, so a flipped scene has its sides swapped.
+        const readRight = right !== (video.dataset.flip === 'true');
+        sideTone.width = 1; sideTone.height = rows;
+        tone.imageSmoothingQuality = 'high';
+        tone.drawImage(context.canvas, readRight ? width - reach - strip : reach, 0, strip, fullHeight, 0, 0, 1, rows);
+        sideBlend.width = 24; sideBlend.height = rows;
+        const ease = blend.createLinearGradient(24, 0, 0, 0);
+        for (const [offset, amount] of [[0, 0], [.25, .1], [.5, .4], [.75, .8], [.95, 1]]) ease.addColorStop(offset, `rgba(0,0,0,${amount})`);
+        blend.drawImage(sideTone, 0, 0, 24, rows);
+        blend.globalCompositeOperation = 'destination-in';
+        blend.fillStyle = ease;
+        blend.fillRect(0, 0, 24, rows);
         context.save();
-        context.beginPath();
-        context.rect(start, 0, side + inset, fullHeight);
-        context.clip();
-        context.translate(x, 0);
-        context.scale(-1, 1);
-        paintPicture();
+        if (right) { context.translate(width, 0); context.scale(-1, 1); }
+        context.imageSmoothingQuality = 'high';
+        context.drawImage(sideTone, 0, 0, reach, fullHeight);
+        context.drawImage(sideBlend, reach, 0, soft, fullHeight);
         context.restore();
       }
       context.restore();
@@ -10550,8 +10599,8 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
       erase(0, 0, 0, header * 1.4, [[0, 1], [.057, .93], [.21, .68], [.36, .45], [.5, .265], [.62, .14], [.72, .066], [.82, .025], [.91, .006], [1, 0]]);
       erase(0, height - under, 0, height, [[0, 0], [.2, .08], [.45, .42], [.7, .78], [.88, .95], [1, 1]]);
       if (beside) {
-        erase(width * .94, 0, width, 0, [[0, 0], [.55, .35], [1, 1]]);
-        erase(width * .06, 0, 0, 0, [[0, 0], [.55, .35], [1, 1]]);
+        erase(width * .93, 0, width, 0, [[0, 0], [.2, .06], [.45, .32], [.7, .7], [.88, .94], [1, 1]]);
+        erase(width * .07, 0, 0, 0, [[0, 0], [.2, .06], [.45, .32], [.7, .7], [.88, .94], [1, 1]]);
       }
       context.restore();
     };
