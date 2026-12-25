@@ -1281,9 +1281,10 @@ header.top{justify-content:flex-end}
 @media (max-width:700px), (max-height:500px) and (max-width:950px){
  :is(#app,.edge-back-preview){--ctl-h:42px;--ctl-font:14px;--ctl-pad:12px;--ctl-r:13px}
  :is(#app,.edge-back-preview) .ctl.mobile-playbtn{display:inline-flex}
- /* The phone keeps pause and previous as icons, which leaves room for bigger buttons. */
- :is(#app,.edge-back-preview) .exercise-intro :is(.mobile-playbtn,#prevbtn){width:var(--ctl-h);padding:0}
- :is(#app,.edge-back-preview) .exercise-intro :is(.mobile-playbtn,#prevbtn) span{display:none}
+ /* The phone keeps pause as an icon. Previous loses its word only when the row also holds
+    two switches: Form|Loop with Dumbbell|Barbell or with the side choice. */
+ :is(#app,.edge-back-preview) .exercise-intro .mobile-playbtn,:is(#app,.edge-back-preview) .exercise-intro:has(#videomode):has(:is(.equipment-switch,#side)) #prevbtn{width:var(--ctl-h);padding:0}
+ :is(#app,.edge-back-preview) .exercise-intro .mobile-playbtn span,:is(#app,.edge-back-preview) .exercise-intro:has(#videomode):has(:is(.equipment-switch,#side)) #prevbtn span{display:none}
  :is(#app,.edge-back-preview) .exercise-intro{gap:6px}
  :is(#app,.edge-back-preview) .exercise-intro .navrow{gap:6px}
  :is(#app,.edge-back-preview) .guided-run .ctl{height:48px;width:100%;font-size:15px}
