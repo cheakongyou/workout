@@ -996,7 +996,7 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
  .lifting-main>.lifting-list .routine-step{width:auto;max-width:none;grid-template-columns:40px auto;column-gap:clamp(8px,.7vw,14px);padding:6px clamp(10px,.7vw,18px)}
  .lifting-main>.lifting-list .routine-step b{white-space:normal;text-wrap:balance}
 }
-@media (min-width:1500px) and (min-height:501px){.routine-layout.lifting-layout{--below-demo:150px}}
+@media (min-width:1500px) and (min-height:501px){.routine-layout.lifting-layout{--below-demo:158px}}
 /* Lower windows: a tighter log and weight box leave the muscle picture its height. */
 @media (min-width:1081px) and (min-height:501px) and (max-height:900px){
  .lifting-copy{gap:14px}
@@ -1249,6 +1249,51 @@ header.top{justify-content:flex-end}
  .lifting-copy>.weight-guide.bodyweight-guide .weight-guide-label{font-size:12px}
  .lifting-copy>.weight-guide.bodyweight-guide .weight-body{font-size:19px}
 }
+/* Control row under the video, one design for every page: same panel as the boxes beside
+   it, one height, and a single red button for the next thing to do. */
+:is(#app,.edge-back-preview){--ctl-h:52px;--ctl-font:17px;--ctl-pad:20px;--ctl-r:15px}
+:is(#app,.edge-back-preview) :is(.ctl,.ctl.ctl){box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:10px;flex:none;height:var(--ctl-h);min-height:0;min-width:0;padding:0 var(--ctl-pad);border:1.5px solid var(--training-rule);border-radius:var(--ctl-r);background:#17212e;color:#e3e9f1;box-shadow:none;font-size:var(--ctl-font);font-weight:650;line-height:1.35;white-space:nowrap}
+:is(#app,.edge-back-preview) .ctl svg{flex:none;width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+:is(#app,.edge-back-preview) .ctl:hover:not(:disabled){border-color:#5d6d82;background:#202c3c;color:#fff}
+:is(#app,.edge-back-preview) .ctl:disabled{opacity:.4;cursor:default}
+:is(#app,.edge-back-preview) .ctl.ctl-go{min-width:calc(var(--ctl-h)*2.9);border-color:transparent;background:#e8152a;color:#fff}
+:is(#app,.edge-back-preview) .ctl.ctl-go:hover:not(:disabled){border-color:transparent;background:#fa2338}
+:is(#app,.edge-back-preview) .ctl-switch.ctl-switch{box-sizing:border-box;display:flex;align-items:stretch;gap:3px;flex:none;width:auto;height:var(--ctl-h);min-height:0;margin:0;padding:4px;border:1.5px solid var(--training-rule);border-radius:var(--ctl-r);background:#17212e;box-shadow:none;overflow:visible}
+:is(#app,.edge-back-preview) .ctl-switch.ctl-switch button{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:9px;flex:1 1 auto;width:auto;min-width:0;height:auto;min-height:0;padding:0 calc(var(--ctl-pad) - 4px);border:0;border-radius:calc(var(--ctl-r) - 5px);background:transparent;color:#a9b6c6;box-shadow:none;font-size:var(--ctl-font);font-weight:650;line-height:1.35;white-space:nowrap}
+:is(#app,.edge-back-preview) .ctl-switch.ctl-switch button:hover{color:#fff}
+:is(#app,.edge-back-preview) .ctl-switch.ctl-switch button[aria-pressed="true"]{background:#3a495e;color:#fff}
+:is(#app,.edge-back-preview) .ctl.mobile-playbtn{display:none}
+.lifting-run .controls{gap:10px}
+.lifting-run .navrow,.guided-run .routine-actions{gap:10px}
+@media (min-width:701px) and (max-width:1499px) and (min-height:501px), (min-width:951px) and (max-width:1499px){
+ :is(#app,.edge-back-preview){--ctl-h:46px;--ctl-font:16px;--ctl-pad:15px;--ctl-r:14px}
+}
+@media (max-width:700px), (max-height:500px) and (max-width:950px){
+ :is(#app,.edge-back-preview){--ctl-h:42px;--ctl-font:14px;--ctl-pad:12px;--ctl-r:13px}
+ :is(#app,.edge-back-preview) .ctl.mobile-playbtn{display:inline-flex}
+ /* The phone keeps pause and previous as icons, which leaves room for bigger buttons. */
+ :is(#app,.edge-back-preview) .exercise-intro :is(.mobile-playbtn,#prevbtn){width:var(--ctl-h);padding:0}
+ :is(#app,.edge-back-preview) .exercise-intro :is(.mobile-playbtn,#prevbtn) span{display:none}
+ :is(#app,.edge-back-preview) .exercise-intro .ctl-go{min-width:0}
+ :is(#app,.edge-back-preview) .exercise-intro{gap:6px}
+ :is(#app,.edge-back-preview) .exercise-intro .navrow{gap:6px}
+ :is(#app,.edge-back-preview) .guided-run .ctl{height:48px;width:100%;font-size:15px}
+}
+@media (max-width:424px){
+ :is(#app,.edge-back-preview){--ctl-h:38px;--ctl-font:13px;--ctl-pad:9px;--ctl-r:12px}
+ :is(#app,.edge-back-preview) .exercise-intro,:is(#app,.edge-back-preview) .exercise-intro .navrow{gap:4px}
+ :is(#app,.edge-back-preview) .exercise-intro .ctl{gap:5px}
+ :is(#app,.edge-back-preview) .exercise-intro .ctl-switch.ctl-switch{padding:3px;gap:1px}
+ :is(#app,.edge-back-preview) .exercise-intro .ctl-switch.ctl-switch button[data-equipment]{padding:0 2px}
+ :is(#app,.edge-back-preview) .exercise-intro .icon-dumbbells{width:27px;height:22px}
+ :is(#app,.edge-back-preview) .exercise-intro .icon-barbell{width:33px;height:22px}
+}
+@media (max-width:345px){
+ :is(#app,.edge-back-preview){--ctl-h:36px;--ctl-font:12px;--ctl-pad:7px}
+ :is(#app,.edge-back-preview) .exercise-intro .ctl-go svg{display:none}
+ :is(#app,.edge-back-preview) .exercise-intro .icon-dumbbells{width:22px}
+ :is(#app,.edge-back-preview) .exercise-intro .icon-barbell{width:26px}
+}
 /* Suggested weight: the number in the middle, one step lighter or heavier at its sides.
    Each button is as wide as one of four set cards below, so the two boxes line up. */
 .lifting-copy>.weight-guide.weight-stepper{container-type:normal;display:grid;grid-template-columns:calc((100% - 24px)/4) minmax(0,1fr) calc((100% - 24px)/4);grid-template-rows:minmax(0,1fr);align-items:stretch;gap:8px;flex:none;min-height:150px;padding:12px;background:#17212e}
@@ -1258,8 +1303,8 @@ header.top{justify-content:flex-end}
 .weight-stepper .weight-number{display:block;font-size:68px;font-weight:900;font-style:italic;font-variant-numeric:tabular-nums;letter-spacing:-.045em;line-height:.95}
 .weight-stepper .weight-unit{color:#a9b6c6;font-size:15px;font-weight:600;line-height:1.35}
 .weight-stepper .weight-step{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;grid-row:1;min-width:0;min-height:0;padding:6px 4px;border:1px solid var(--glass-edge);border-radius:16px;background:rgba(13,20,32,.5);color:#fff;box-shadow:none;font-size:16px;font-weight:650;line-height:1.35;white-space:nowrap}
-.weight-stepper .weight-step svg{flex:none;width:30px;height:30px;fill:none;stroke:#ff5361;stroke-width:3;stroke-linecap:round}
-.weight-stepper .weight-step:hover:not(:disabled){border-color:rgba(255,83,97,.6);background:rgba(255,83,97,.1)}
+.weight-stepper .weight-step svg{flex:none;width:32px;height:32px;fill:none;stroke:#ff1f2f;stroke-width:3.6;stroke-linecap:round}
+.weight-stepper .weight-step:hover:not(:disabled){border-color:rgba(255,31,47,.65);background:rgba(255,31,47,.12)}
 .weight-stepper .weight-step:disabled{color:#66738a;cursor:default}
 .weight-stepper .weight-step:disabled svg{stroke:#66738a}
 @media (min-width:1081px) and (min-height:501px) and (max-height:900px){
@@ -9184,6 +9229,16 @@ const topReps = target => {
  const range=latinDigits(String(target)).match(/^\s*(\d+)(?:\s*[–-]\s*(\d+))?/);
  return range?range[2]||range[1]:'';
 };
+// Icons of the control row under the video, drawn so they match in weight and size.
+const CTL_ICONS={
+ pause:'<path d="M8 5v14M16 5v14"/>',play:'<path d="M8 5.2v13.6L19 12z" fill="currentColor" stroke-width="2"/>',
+ prev:'<path d="M19 12H5.5M11.5 5.5 5 12l6.5 6.5"/>',next:'<path d="M5 12h13.5M12.5 5.5 19 12l-6.5 6.5"/>',
+ again:'<path d="M5 12a7 7 0 1 0 2.3-5.2M7 3v4h4"/>',done:'<path d="M5 12.8l4.6 4.6L19 7.4"/>'
+};
+const ctlLabel=(icon,text,after)=>{
+ const svg='<svg viewBox="0 0 24 24" aria-hidden="true">'+CTL_ICONS[icon]+'</svg>',word='<span>'+text+'</span>';
+ return after?word+svg:svg+word;
+};
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g,
  c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const itemKey = item => item.key || item.ex;
@@ -9420,7 +9475,7 @@ function routineView() {
  const leftVideo=step.flip&&ROUTINE_MEDIA[step.video+'-left'];
  const video=leftVideo||ROUTINE_MEDIA[step.video]||'';
  const flip=!!step.flip&&!leftVideo;
- const placeSwitch=step.treadmill?'<div class="equipment-switch place-switch" role="group" aria-label="Indoor ឬ Outdoor">'+
+ const placeSwitch=step.treadmill?'<div class="equipment-switch place-switch ctl-switch" role="group" aria-label="Indoor ឬ Outdoor">'+
   [['treadmill','Indoor'],['outdoor','Outdoor']].map(([id,label])=>'<button type="button" data-cardio-place="'+id+'" aria-pressed="'+(cardioPlace===id)+'">'+label+'</button>').join('')+'</div>':'';
  const [stepName,stepSide]=step.name.split(' · ');
  return '<section class="routine-view guided-view routine-'+esc(routine.id)+(routine.id.startsWith('warm-')?' routine-warmup':'')+'"><header class="routine-head lifting-head">' +
@@ -9431,9 +9486,9 @@ function routineView() {
   '<h3 class="video-exercise-title">'+esc(stepName)+(stepSide?'<span class="title-side">'+esc(stepSide)+'</span>':'')+'</h3></div>' +
   '<div class="routine-run guided-run"><div class="routine-clock'+(routine.left?'':' is-text')+'" id="routineclock">'+(routine.left?routineTime(routine.left):'រួចរាល់')+'</div>'+placeSwitch +
   '<div class="routine-progress"><i id="routinebar" style="width:'+progress.toFixed(1)+'%"></i></div>' +
-  '<div class="routine-actions"><button id="routineprev"'+(routine.step===0?' disabled':'')+'>← មុន</button>' +
-  '<button class="routine-play" id="routineplay" aria-pressed="'+routine.running+'">'+(routine.running?'❙❙ ផ្អាក':'▶ ចាប់ផ្ដើម')+'</button>' +
-  '<button id="routinenext">'+(routine.step===data.steps.length-1?'បញ្ចប់':'បន្ទាប់ →')+'</button></div></div>' +
+  '<div class="routine-actions"><button class="ctl" id="routineprev"'+(routine.step===0?' disabled':'')+'>'+ctlLabel('prev','មុន')+'</button>' +
+  '<button class="routine-play ctl ctl-go" id="routineplay" aria-pressed="'+routine.running+'">'+(routine.running?ctlLabel('pause','ផ្អាក'):ctlLabel('play','ចាប់ផ្ដើម'))+'</button>' +
+  '<button class="ctl" id="routinenext">'+(routine.step===data.steps.length-1?ctlLabel('done','បញ្ចប់'):ctlLabel('next','បន្ទាប់',true))+'</button></div></div>' +
   '<div class="routine-list step-list">'+list+'</div></article></div></section>';
 }
 function bindRoutine() {
@@ -9450,7 +9505,8 @@ function bindRoutine() {
   clock.classList.toggle('is-text',exiting||!routine.left);
   clock.textContent=exiting?'កំពុងក្រោកឡើង':(routine.left?routineTime(routine.left):'រួចរាល់');
   bar.style.width=Math.max(0,Math.min(100,done/total*100)).toFixed(1)+'%';
-  play.textContent=routine.running?'❙❙ ផ្អាក':(exiting?'▶ បន្ត':(routine.left?'▶ ចាប់ផ្ដើម':'✓ រួចរាល់'));
+  const playState=routine.running?['pause','ផ្អាក']:exiting?['play','បន្ត']:routine.left?['play','ចាប់ផ្ដើម']:['done','រួចរាល់'];
+  if(play.dataset.state!==playState.join()){play.dataset.state=playState.join();play.innerHTML=ctlLabel(...playState);}
   play.setAttribute('aria-pressed',String(routine.running));
  };
  const advanceStep=()=>{
@@ -9575,13 +9631,13 @@ function sessionView() {
  const storageKey=itemKey(item);
  const previous=store.previous(day.id,storageKey,item.equipment ? selectedVariant : ex.history_variant);
  const prev=previous ? Object.entries(previous.sets).filter(([k,r])=>k.startsWith(storageKey+'|')&&r.done&&r.r).map(([k,r])=>r.r+(item.ex==='plank'?' វិ':' rep')).join(' · ') : '';
- const playLabel=anim.playing ? '❙❙ ផ្អាក' : '▶ ចាក់';
- const videoMode = (formVideo ? '<div class="seg" id="videomode" role="group" aria-label="របៀបវីដេអូ"><button data-mode="tutorial" aria-label="បង្រៀនក្បាច់ Form" aria-pressed="' + (anim.mode === 'tutorial') + '">Form</button><button data-mode="mov" aria-label="វីដេអូហាត់ Loop" aria-pressed="' + (anim.mode === 'mov') + '">Loop</button></div>' : '') +
-  (anim.mode === 'tutorial' ? '<button class="playbtn" id="tutorialplay">▶ ចាក់វីដេអូបង្រៀន</button>' : '') +
-  (anim.mode === 'mov' ? '<button class="playbtn" id="playbtn">' + playLabel + '</button>' +
-   (unilateral ? '<div class="seg" id="side"><button data-s="0" aria-pressed="' + (anim.side === 0) + '">ស្ដាំ</button><button data-s="1" aria-pressed="' + (anim.side === 1) + '">ឆ្វេង</button></div>' : '') : '');
- const mobilePlay=anim.mode==='mov'?'<button type="button" class="playbtn mobile-playbtn" id="mobileplaybtn">'+playLabel+'</button>':
-  (anim.mode==='tutorial'?'<button type="button" class="playbtn mobile-playbtn" id="mobiletutorialplay" aria-label="ផ្អាក ឬចាក់វីដេអូបង្រៀន">▶ ចាក់</button>':'');
+ const playLabel=anim.playing ? ctlLabel('pause','ផ្អាក') : ctlLabel('play','ចាក់');
+ const videoMode = (formVideo ? '<div class="seg ctl-switch" id="videomode" role="group" aria-label="របៀបវីដេអូ"><button data-mode="tutorial" aria-label="បង្រៀនក្បាច់ Form" aria-pressed="' + (anim.mode === 'tutorial') + '">Form</button><button data-mode="mov" aria-label="វីដេអូហាត់ Loop" aria-pressed="' + (anim.mode === 'mov') + '">Loop</button></div>' : '') +
+  (anim.mode === 'tutorial' ? '<button class="playbtn ctl" id="tutorialplay" aria-label="ផ្អាក ឬចាក់វីដេអូបង្រៀន">' + ctlLabel('play','ចាក់') + '</button>' : '') +
+  (anim.mode === 'mov' ? '<button class="playbtn ctl" id="playbtn" aria-label="ផ្អាក ឬចាក់វីដេអូ">' + playLabel + '</button>' +
+   (unilateral ? '<div class="seg ctl-switch" id="side"><button data-s="0" aria-pressed="' + (anim.side === 0) + '">ស្ដាំ</button><button data-s="1" aria-pressed="' + (anim.side === 1) + '">ឆ្វេង</button></div>' : '') : '');
+ const mobilePlay=anim.mode==='mov'?'<button type="button" class="playbtn mobile-playbtn ctl" id="mobileplaybtn" aria-label="ផ្អាក ឬចាក់វីដេអូ">'+playLabel+'</button>':
+  (anim.mode==='tutorial'?'<button type="button" class="playbtn mobile-playbtn ctl" id="mobiletutorialplay" aria-label="ផ្អាក ឬចាក់វីដេអូបង្រៀន">'+ctlLabel('play','ចាក់')+'</button>':'');
  const weightStep=(id,label,text,off,path)=>'<button id="'+id+'" class="weight-step" aria-label="'+label+'"'+(off?' disabled':'')+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg><span>'+text+'</span></button>';
  const weightGuide=!recommendation?'':recommendation.guide.bodyweight?
   '<div class="weight-guide bodyweight-guide"><div class="weight-guide-head"><span class="weight-guide-label">ទម្ងន់</span><strong id="recommendedweight" class="weight-amount weight-body">'+esc(recommendation.label)+'</strong></div></div>':
@@ -9590,7 +9646,7 @@ function sessionView() {
   weightStep('lightweightbtn','ស្រាលពេក បង្កើនទម្ងន់ណែនាំ','ស្រាលពេក',recommendation.next==null,'M5 12h14M12 5v14')+'</div>';
  const lessonSteps=FORM_LESSONS[ex.id];
  const formLesson='<div class="form-lesson" id="formlesson" data-phase="0" role="group" aria-label="ជំហានបង្រៀន '+esc(ex.name_en||ex.name_km)+'"><span class="form-lesson-step" id="formlessonstep">១ / ៣ · '+esc(lessonSteps[0][0])+'</span><p id="formlessoncue" aria-live="polite">'+esc(lessonSteps[0][1])+'</p><span class="form-lesson-dots" aria-hidden="true"><i class="active"></i><i></i><i></i></span></div>';
- const equipmentSwitch=item.equipment?'<div class="equipment-switch" role="group" aria-label="Dumbbell ឬ Barbell">'+
+ const equipmentSwitch=item.equipment?'<div class="equipment-switch ctl-switch" role="group" aria-label="Dumbbell ឬ Barbell">'+
   '<button type="button" data-equipment="dumbbell" aria-label="Dumbbell" title="Dumbbell" aria-pressed="'+(choice==='dumbbell')+'"><i class="equipment-icon icon-dumbbells" aria-hidden="true"></i><span class="equipment-label">Dumbbell</span></button><button type="button" data-equipment="barbell" aria-label="Barbell" title="Barbell" aria-pressed="'+(choice==='barbell')+'"><i class="equipment-icon icon-barbell" aria-hidden="true"></i><span class="equipment-label">Barbell</span></button></div>':'';
  const prescribedReps=choice==='barbell' && item.ex==='goblet-squat'?'8–12':item.reps;
 
@@ -9613,7 +9669,7 @@ function sessionView() {
     '<div class="tracker'+(item.sides?' paired-tracker':'')+'" data-top-reps="'+topReps(prescribedReps)+'"><div class="thead"><span class="lab">កត់ត្រា</span><span class="prescribe">' + item.sets + ' × ' + esc(prescribedReps) + (item.sides?' /ម្ខាង':'') + '</span></div><div class="tracker-sets">' + rows +
     '</div></div></div>' +
    '<div class="routine-run lifting-run"><div class="controls">' + videoMode + '<div class="sp sp-before-equipment"></div>' + equipmentSwitch + '<div class="sp"></div><div class="navrow">' +
-    '<button id="prevbtn"' + (exIdx === 0 ? ' disabled' : '') + '>← មុន</button><button id="nextbtn" class="primary"' + (exIdx === day.items.length - 1 ? ' disabled' : '') + '>បន្ទាប់ →</button></div></div></div>' +
+    '<button id="prevbtn" class="ctl" aria-label="មុន"' + (exIdx === 0 ? ' disabled' : '') + '>'+ctlLabel('prev','មុន')+'</button><button id="nextbtn" class="primary ctl ctl-go"' + (exIdx === day.items.length - 1 ? ' disabled' : '') + '>'+ctlLabel('next','បន្ទាប់',true)+'</button></div></div></div>' +
   '</article><div class="routine-list lifting-list">' + list + '</div></div></section>';
 }
 
@@ -10000,7 +10056,7 @@ function render() {
  const playButtons=[...document.querySelectorAll('#playbtn,#mobileplaybtn')];
  const togglePlay=() => {
   anim.playing = !anim.playing; anim.last = 0;
-  playButtons.forEach(button=>button.textContent=anim.playing ? '❙❙ ផ្អាក' : '▶ ចាក់');
+  playButtons.forEach(button=>button.innerHTML=anim.playing ? ctlLabel('pause','ផ្អាក') : ctlLabel('play','ចាក់'));
   if (anim.mode === 'photo') { if (anim.playing) startFlip(); else showPair(); }
   if (anim.mode === 'mov') { const v = document.getElementById('mov');
    if (v) { if (anim.playing) v.play().catch(() => {}); else v.pause(); } }
@@ -10031,10 +10087,11 @@ function render() {
   });
   tutorial.addEventListener('timeupdate',updateLesson);
   const toggleTutorial = () => { if (tutorial.paused) { if (tutorial.ended) tutorial.currentTime = 0; tutorial.play().catch(() => {}); } else tutorial.pause(); };
+  const tutorialLabel=(icon,text)=>[tpb,mobileTpb].forEach(button=>{if(button)button.innerHTML=ctlLabel(icon,text);});
   tpb.onclick = toggleTutorial;
   if(mobileTpb)mobileTpb.onclick=toggleTutorial;
-  tutorial.addEventListener('play', () => { tpb.textContent = '❙❙ ផ្អាកវីដេអូបង្រៀន';if(mobileTpb)mobileTpb.textContent='❙❙ ផ្អាក'; });
-  tutorial.addEventListener('pause', () => { tpb.textContent = tutorial.ended ? '↻ ចាក់ម្ដងទៀត' : '▶ ចាក់វីដេអូបង្រៀន';if(mobileTpb)mobileTpb.textContent=tutorial.ended?'↻ ចាក់':'▶ ចាក់'; });
+  tutorial.addEventListener('play', () => { tutorialLabel('pause','ផ្អាក'); });
+  tutorial.addEventListener('pause', () => { tutorialLabel(tutorial.ended?'again':'play','ចាក់'); });
   if (anim.mode === 'tutorial') tutorial.play().catch(() => {});
  }
  const go = d => switchExercise(exIdx+d);
