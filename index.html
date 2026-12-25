@@ -1343,7 +1343,7 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
  .lifting-copy .tracker.paired-tracker .paired-set .sn{grid-column:1/-1;grid-row:1}
  .lifting-copy .tracker.paired-tracker .paired-set .rep-field{grid-column:1;grid-row:2}
  .lifting-copy .tracker.paired-tracker .paired-set .rep-field input{padding-inline:3px;font-size:21px}
- .lifting-copy .tracker.paired-tracker .paired-set[data-mixed="true"] .rep-field input{font-size:15px}
+ .lifting-copy .tracker.paired-tracker .paired-set[data-mixed="true"] .rep-field input{font-size:16px}
  .lifting-copy .tracker.paired-tracker .paired-set .rep-field span{padding-right:5px;font-size:11px}
  .lifting-copy .tracker.paired-tracker .paired-set .pair-checks{grid-column:2;grid-row:2;grid-template-columns:repeat(2,36px);gap:6px}
  .lifting-copy .tracker.paired-tracker .paired-set .pair-check .tick-btn{width:36px;height:36px;min-height:36px}
@@ -1539,6 +1539,10 @@ header.top{justify-content:flex-end}
 @media (max-width:700px) and (max-height:610px){
  .week-grid .week-card :is(.dfocus,.note) :is(span,i){display:inline}
  .week-grid .week-card.day .dfocus,.week-grid .week-card.restday:not(.rest-card) .note{font-size:12.5px}
+}
+/* iPhones zoom into any field whose text is under 16px. */
+@media (pointer:coarse),(max-width:700px){
+ #progress-ex,.setrow input{font-size:16px}
 }
 </style>
 
@@ -9306,6 +9310,26 @@ function moveExerciseRail(list,from,to){
  moves.forEach(move=>move.pause());
  requestAnimationFrame(()=>requestAnimationFrame(()=>moves.forEach(move=>move.play())));
 }
+// Some iPhone areas still zoom on a double tap. The second tap is taken over here and
+// passed on as an ordinary click, so quick taps on a button keep counting.
+(()=>{
+ let last=null,start=null;
+ document.addEventListener('touchstart',event=>{
+  const touch=event.touches[0];
+  start=event.touches.length===1?{x:touch.clientX,y:touch.clientY}:null;
+ },{passive:true});
+ document.addEventListener('touchend',event=>{
+  const touch=event.changedTouches[0],target=event.target;
+  const tap=start&&!event.touches.length&&Math.hypot(touch.clientX-start.x,touch.clientY-start.y)<10;
+  if(!tap){last=null;return;}
+  const again=last&&event.timeStamp-last.time<500&&Math.hypot(touch.clientX-last.x,touch.clientY-last.y)<60;
+  last={time:event.timeStamp,x:touch.clientX,y:touch.clientY};
+  if(!again||!event.cancelable||target.closest?.('input,select,textarea'))return;
+  event.preventDefault();
+  if(target.isConnected&&!target.closest?.(':disabled'))target.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window,clientX:touch.clientX,clientY:touch.clientY}));
+ },{passive:false});
+ document.addEventListener('dblclick',event=>event.preventDefault());
+})();
 const routine = { id:'', step:0, left:0, running:false, returnView:'plan', timer:0 };
 const KHMER_DIGITS='០១២៣៤៥៦៧៨៩';
 const latinDigits=s=>String(s).replace(/[០-៩]/g,d=>String(KHMER_DIGITS.indexOf(d)));
