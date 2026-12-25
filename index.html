@@ -10388,15 +10388,39 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
       'dead-bug': [[530, 578]],
       'floor-press': [[308, 384]]
     }[clipName] || [];
-    const [floorPatch, floorRow, floorTone, floorBlend, wallEdge] = Array.from({length: 5}, () => document.createElement('canvas'));
+    const [floorPatch, floorRow, floorTone, floorBlend, wallEdge, frame] = Array.from({length: 6}, () => document.createElement('canvas'));
+    // A window wider than the clip is filled by spreading only the outer parts of the room,
+    // more and more towards the edge; the middle, with the person, keeps its shape.
+    const layout = (width, height) => {
+      const density = window.devicePixelRatio || 1;
+      const below = phone.matches ? height : Math.round(demo.clientHeight * density);
+      const pictureHeight = Math.min(height, below, Math.round(width * 9 / 16));
+      const spare = Math.max(0, Math.floor((width - pictureHeight * 16 / 9) / 2)), natural = width - spare * 2;
+      const zone = natural * .22, gap = Math.min(spare, Math.round(zone * .5));
+      return {pictureHeight, natural, zone, gap, side: spare - gap, pictureWidth: natural + gap * 2};
+    };
+    // From a place in the clip as it is (0 to natural) to its place in the spread picture.
+    const spreadAt = (x, {natural, zone, gap}) => {
+      const out = Math.max(zone - x, x - natural + zone, 0);
+      return x + gap + (x < natural / 2 ? -1 : 1) * gap * Math.min(1, out / zone) ** 2;
+    };
+    const drawSpread = (context, image, x, y, wide, tall, toY, toTall, space) => {
+      const {natural, zone, gap, pictureWidth} = space;
+      if (!gap) { context.drawImage(image, x, y, wide, tall, 0, toY, pictureWidth, toTall); return; }
+      const cuts = [], steps = 32;
+      for (let step = 0; step <= steps; step++) cuts.push(zone * step / steps);
+      for (let step = steps; step >= 0; step--) cuts.push(natural - zone * step / steps);
+      for (let i = 1; i < cuts.length; i++) {
+        const from = Math.round(spreadAt(cuts[i - 1], space)), to = Math.round(spreadAt(cuts[i], space));
+        context.drawImage(image, x + cuts[i - 1] / natural * wide, y, (cuts[i] - cuts[i - 1]) / natural * wide, tall, from, toY, to - from, toTall);
+      }
+    };
     const drawScene = (context, source, sourceWidth, sourceHeight, width, fullHeight) => {
       const under = Math.round((demo.floorBleed ?? 60) * (window.devicePixelRatio || 1)), height = fullHeight - under;
-      const below = phone.matches ? height : Math.round(demo.clientHeight * (window.devicePixelRatio || 1));
-      const pictureHeight = Math.min(height, below, Math.round(width * 9 / 16));
+      const space = layout(width, height), {pictureHeight, pictureWidth, natural, side} = space;
       const top = height - pictureHeight;
-      const side = Math.max(0, Math.floor((width - pictureHeight * 16 / 9) / 2)), pictureWidth = width - side * 2;
-      const scale = Math.max(pictureWidth / sourceWidth, pictureHeight / sourceHeight);
-      const cropWidth = pictureWidth / scale / deadBugZoom, cropHeight = pictureHeight / scale / deadBugZoom;
+      const scale = Math.max(natural / sourceWidth, pictureHeight / sourceHeight);
+      const cropWidth = natural / scale / deadBugZoom, cropHeight = pictureHeight / scale / deadBugZoom;
       const cropX = deadBugZoom > 1 ? at(sourceWidth, cropWidth, .4, .5) : (sourceWidth - cropWidth) / 2;
       const cropY = deadBugZoom > 1 ? at(sourceHeight, cropHeight, video.id === 'mov' ? .77 : .75, video.id === 'mov' ? .62 : .5) : (sourceHeight - cropHeight) / 2;
       context.save();
@@ -10405,7 +10429,11 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
       // Reading a video frame is the slow part: do it once, then reuse that copy for the
       // picture and everything around it.
       if (picture.width !== pictureWidth || picture.height !== pictureHeight) { picture.width = pictureWidth; picture.height = pictureHeight; }
-      picture.getContext('2d').drawImage(source, cropX, cropY, cropWidth, cropHeight, 0, 0, pictureWidth, pictureHeight);
+      if (space.gap) {
+        if (frame.width !== natural || frame.height !== pictureHeight) { frame.width = natural; frame.height = pictureHeight; }
+        frame.getContext('2d').drawImage(source, cropX, cropY, cropWidth, cropHeight, 0, 0, natural, pictureHeight);
+        drawSpread(picture.getContext('2d'), frame, 0, 0, natural, pictureHeight, 0, pictureHeight, space);
+      } else picture.getContext('2d').drawImage(source, cropX, cropY, cropWidth, cropHeight, 0, 0, pictureWidth, pictureHeight);
       const paintPicture = () => {
         if (top > 0) {
           // The wall above is the picture's top edge pulled straight up. Averaging that edge
@@ -10419,14 +10447,14 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
           context.scale(1, -1);
           if (bareWall?.naturalWidth) {
             const perPixel = bareWall.naturalWidth / sourceWidth;
-            context.drawImage(bareWall, cropX * perPixel, 0, cropWidth * perPixel, bareWall.naturalHeight, 0, 0, pictureWidth, top + 1);
+            drawSpread(context, bareWall, cropX * perPixel, 0, cropWidth * perPixel, bareWall.naturalHeight, 0, top + 1, space);
           } else context.drawImage(wallEdge, 0, 0, pictureWidth, top + 1);
           context.restore();
         }
         // Below the picture the floor runs on as one soft tone per spot, taken from its last
         // rows. Stretching those rows as they are would turn their grain into stripes.
         const floor = pictureHeight * .04, rows = Math.max(2, pictureHeight * .01);
-        const across = x => (x / 960 * sourceWidth - cropX) / cropWidth * pictureWidth, sample = pictureWidth * .008;
+        const across = x => spreadAt((x / 960 * sourceWidth - cropX) / cropWidth * natural, space), sample = pictureWidth * .008;
         // The skirting board of the RDL clip is not floor either.
         const covered = clipName === 'rdl' ? [...feet, [866, 960]] : feet;
         const row = floorRow.getContext('2d'), tone = floorTone.getContext('2d');
@@ -10461,7 +10489,7 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
           context.beginPath();
           context.rect(0, height - 1, pictureWidth, under + 1);
           context.clip();
-          context.transform(1, 0, 1.48, 1, start, height - 1);
+          context.transform(1, 0, 1.48 * (across(960) - start) / (86 / 960 * sourceWidth / cropWidth * natural), 1, start, height - 1);
           context.drawImage(picture, start, pictureHeight - 2, rest, 1, 0, 0, rest, under + 1);
           context.restore();
         }
@@ -10574,10 +10602,9 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
       erase(0, height - under, 0, height, [[0, 0], [.2, .08], [.45, .42], [.7, .78], [.88, .95], [1, 1]]);
       // Left and right the picture stays sharp and simply fades out at its own edge. A few
       // clips end on a thin slanted strip of door frame; there the fade starts just inside it.
-      const tall = Math.min(height - under, phone.matches ? height : demo.clientHeight * density, width * 9 / 16);
-      const side = Math.max(0, (width - tall * 16 / 9) / 2);
+      const {side, pictureWidth} = layout(width, height - under);
       if (beside || side > 1) {
-        const edge = side + (/^(downward-dog|downward-dog-exit|upper-mobility)$/.test(clipName) ? tall * 16 / 9 * .0125 : 1), reach = edge + width * .06;
+        const edge = side + (/^(downward-dog|downward-dog-exit|upper-mobility)$/.test(clipName) ? pictureWidth * .0125 : 1), reach = edge + width * .032;
         const stops = [[0, .06], [.2, .06], [.45, .32], [.7, .7], [.88, .94], [1, 1]].map(([at, amount]) => [at * (reach - edge) / reach, at ? amount : 0]);
         erase(reach, 0, 0, 0, [...stops, [1, 1]]);
         erase(width - reach, 0, width, 0, [...stops, [1, 1]]);
