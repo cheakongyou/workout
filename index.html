@@ -1309,6 +1309,17 @@ header.top{justify-content:flex-end}
  :is(#app,.edge-back-preview) .guided-run{--ctl-h:52px}
  :is(#app,.edge-back-preview) .guided-run .ctl.ctl{width:clamp(56px,17.5vw,76px)}
 }
+/* The day and its name stand in the middle of the header, on every page: the side
+   columns are equal, so a missing finish button does not pull them off centre. */
+.lifting-head .lifting-toolbar.lifting-toolbar{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);align-items:center;gap:6px}
+.lifting-toolbar.lifting-toolbar>:is(#backbtn,#routineback){grid-column:1;grid-row:1;justify-self:start}
+.lifting-toolbar.lifting-toolbar>.lifting-heading-row{grid-column:2;grid-row:1;display:flex;flex-wrap:nowrap;align-items:baseline;justify-content:center;gap:9px;min-width:0}
+.lifting-toolbar.lifting-toolbar>.lifting-head-actions{grid-column:3;grid-row:1;justify-self:end;margin:0}
+@media (max-width:359px){
+ .lifting-toolbar.lifting-toolbar>.lifting-heading-row{gap:6px}
+ .lifting-toolbar.lifting-toolbar .lifting-title h2{font-size:14px}
+ .lifting-toolbar.lifting-toolbar :is(.session-day-prefix,.session-day-number){font-size:19px}
+}
 /* The two header buttons are the same buttons, a little lower to sit beside the title. */
 .routine-head{--ctl-h:46px;--ctl-pad:16px}
 @media (max-width:700px), (max-height:500px) and (max-width:950px){
