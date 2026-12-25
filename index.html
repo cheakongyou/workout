@@ -9252,6 +9252,7 @@ const CTL_ICONS={
  prev:'<path d="M19 12H5.5M11.5 5.5 5 12l6.5 6.5"/>',next:'<path d="M5 12h13.5M12.5 5.5 19 12l-6.5 6.5"/>',
  // For pages whose list runs downwards.
  up:'<path d="M12 19V5.5M5.5 11.5 12 5l6.5 6.5"/>',down:'<path d="M12 5v13.5M5.5 12.5 12 19l6.5-6.5"/>',
+ skip:'<path d="M6 5.6v12.8L15.4 12z" fill="currentColor" stroke-width="2"/><path d="M18.6 5.6v12.8"/>',
  history:'<path d="M3.6 12.6A8.5 8.5 0 1 0 6.1 6M3.6 4.2v4.6h4.6M12 7.6V12l3.1 2"/>',
  again:'<path d="M5 12a7 7 0 1 0 2.3-5.2M7 3v4h4"/>',done:'<path d="M5 12.8l4.6 4.6L19 7.4"/>'
 };
@@ -9460,6 +9461,11 @@ function openRoutine(id, returnView) {
  routine.id=id;routine.step=0;routine.left=data.steps[0].seconds;routine.running=false;
  routine.returnView=returnView||'plan';view='routine';render();
 }
+// Where the back button leads: from a warm-up to the home page, elsewhere to the page it was opened from.
+const routineBackView=()=>routine.id.startsWith('warm-')?'plan':routine.returnView||'plan';
+function leaveRoutine() {
+ routine.returnView=routineBackView();finishRoutine();
+}
 function finishRoutine() {
  clearInterval(routine.timer);routine.running=false;
  view=routine.returnView||'plan';render();
@@ -9472,13 +9478,14 @@ function routineView() {
   return '<button class="routine-step" data-rstep="'+i+'" aria-current="'+(i===routine.step)+'">' +
   '<span class="rsn">'+String(i+1).padStart(2,'0')+'</span><span><b>'+esc(name)+'</b>'+(side?'<span class="step-side">'+esc(side)+'</span>':'')+'</span><span class="rtime">'+esc(s.dose)+'</span></button>';
  }).join('');
- const backLabel=routine.id==='cooldown'?ctlLabel('history','រំលងទៅប្រវត្តិ'):ctlLabel('prev',planned?'តារាង':'ត្រឡប់');
+ const backLabel=routine.id==='cooldown'?ctlLabel('history','រំលងទៅប្រវត្តិ'):ctlLabel('prev',routineBackView()==='plan'?'តារាង':'ត្រឡប់');
  const leftVideo=step.flip&&ROUTINE_MEDIA[step.video+'-left'];
  const video=leftVideo||ROUTINE_MEDIA[step.video]||'';
  const flip=!!step.flip&&!leftVideo;
  const [stepName]=step.name.split(' · ');
  return '<section class="routine-view guided-view routine-'+esc(routine.id)+(routine.id.startsWith('warm-')?' routine-warmup':'')+'"><header class="routine-head lifting-head">' +
-  '<div class="lifting-toolbar"><button class="ctl" id="routineback">'+backLabel+'</button><h2 class="sr-only">ថ្ងៃទី '+(planned||[1,2,4,5][dayIdx])+' · '+esc(data.title)+'</h2></div></header>' +
+  '<div class="lifting-toolbar"><button class="ctl" id="routineback">'+backLabel+'</button><h2 class="sr-only">ថ្ងៃទី '+(planned||[1,2,4,5][dayIdx])+' · '+esc(data.title)+'</h2>' +
+  (routine.id.startsWith('warm-')?'<div class="lifting-head-actions"><button class="ctl" id="routineskip" title="រំលង Warm-Up">'+ctlLabel('skip','រំលង Warm-Up')+'</button></div>':'')+'</div></header>' +
   '<div class="routine-layout"><article class="routine-main guided-main">' +
   '<div class="routine-demo guided-demo"><div class="guided-stage"><video class="routine-video" data-flip="'+(flip?'true':'false')+'" src="'+esc(video)+'" autoplay muted loop playsinline preload="auto"></video></div>' +
   '<h3 class="video-exercise-title">'+esc(stepName)+'</h3></div>' +
@@ -9544,7 +9551,8 @@ function bindRoutine() {
   disposed=true;exitPlayAttempt++;clearInterval(routine.timer);detachExit();
   if(exiting)demo?.pause();exiting=false;
  };
- document.getElementById('routineback').onclick=finishRoutine;
+ document.getElementById('routineback').onclick=leaveRoutine;
+ document.getElementById('routineskip')?.addEventListener('click',finishRoutine);
  document.getElementById('routineprev').onclick=()=>{routine.step--;routine.left=data.steps[routine.step].seconds;routine.running=false;render();};
  document.getElementById('routinenext').onclick=()=>{
   if(routine.step===data.steps.length-1){finishRoutine();return;}
@@ -10123,7 +10131,7 @@ function render() {
 let edgeBackGesture=null,edgeBackSettling=false,edgeBackSkipEnter=false;
 const edgeBackButton=()=>document.getElementById({session:'backbtn',routine:'routineback',history:'historyback',equipment:'equipmentback'}[view]||'');
 function edgeBackPreview(){
- const target=view==='routine'?(routine.returnView||'plan'):'plan';
+ const target=view==='routine'?routineBackView():'plan';
  const preview=document.createElement('div');
  preview.className='edge-back-preview';
  preview.dataset.view=target;
