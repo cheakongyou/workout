@@ -988,14 +988,13 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
 }
 @media (min-width:1081px) and (min-height:501px){
  .routine-layout{--name-size:min(3.4vw,(100dvh - 270px)*.085);--name-room:calc(var(--name-size)*.82)}
- .routine-layout.lifting-layout{--name-room:calc(var(--name-size)*.82 + 8px)}
 }
 @media (min-width:1500px) and (min-height:501px){
- .routine-layout{--name-size:min(3.4vw,(100dvh - 195px)*.085)}
+ .routine-layout{--name-size:min(3.4vw,(100dvh - 195px)*.085,72px)}
 }
 @media (max-width:700px), (max-height:500px) and (max-width:950px){
  .lifting-view,.guided-view{--edge:12px;--bleed-right:12px;padding-inline:var(--edge)}
- .lifting-view,.guided-view{--name-size:calc(var(--demo-w,360px)*.0735)}
+ .lifting-view,.guided-view{--name-size:calc(var(--demo-w,360px)*.06)}
 }
 /* Step numbers: the same cut-corner plate on every page and screen size. */
 .routine-view .routine-list .routine-step{--step-number-accent:#8796aa;--plate:40px;--cut:7px}
@@ -1089,12 +1088,9 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
 .guided-run .routine-progress{grid-column:1/-1;margin:0;height:5px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}
 .guided-run .routine-progress i{border-radius:9px;background:var(--routine-accent-bright)}
 /* Each half is just as wide as its word. */
-.guided-view .guided-run .routine-actions{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) minmax(0,1fr);gap:8px;margin:0}
-.guided-view .guided-run .routine-actions button{grid-column:auto;grid-row:1;order:0;width:100%;min-width:0;min-height:48px;padding-inline:8px;white-space:nowrap}
-.guided-view .guided-run .routine-actions #routineprev{grid-column:1;grid-row:1}
-.guided-view .guided-run .routine-actions #routineplay{grid-column:2;grid-row:1}
-.guided-view .guided-run .routine-actions #routinenext{grid-column:3;grid-row:1}
-@media (max-width:1080px), (max-height:500px){.guided-view .guided-run .routine-actions :is(#routineprev,#routineplay,#routinenext){width:100%}}
+/* The three buttons stand at the right of the time, as they do beside the exercise name. */
+.guided-view .guided-run .routine-actions{grid-column:2;grid-row:1;display:flex;align-items:center;margin:0}
+.guided-view .guided-run .routine-actions button{order:0;flex:none}
 .guided-view .step-list .routine-step>span{align-self:center;grid-row:1}
 .guided-view .routine-list.step-list{display:flex;flex-direction:column;gap:8px;min-width:0;margin:0;padding:2px;overflow:visible;scroll-snap-type:none}
 .guided-view .routine-list.step-list .routine-step{flex:0 0 auto;width:100%;min-width:0;min-height:56px;display:grid;grid-template-columns:var(--plate) minmax(0,1fr) auto;grid-template-rows:auto;align-items:center;align-content:center;gap:0 12px;padding:7px 14px 7px 12px;text-align:left}
@@ -1113,11 +1109,9 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
  .guided-view .routine-layout{--side:clamp(300px,25.6vw,448px);--below-demo:88px;container-type:size;min-height:0}
  .guided-view .routine-main.guided-main{grid-template-columns:min(100cqw - var(--side) - 18px,(100cqh - var(--below-demo))*16/9) minmax(0,1fr);grid-template-rows:max-content max-content;align-content:start}
  .guided-main>.guided-demo{max-height:calc(100cqh - var(--below-demo) - var(--name-room))}
- .guided-view .guided-run{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:0 18px}
+ .guided-view .guided-run{gap:0 18px}
  .guided-run .routine-clock{grid-column:1;grid-row:1}
  .guided-run .routine-progress{position:absolute;inset:-9px 0 auto}
- .guided-view .guided-run .routine-actions{grid-column:2;grid-row:1;display:flex}
- .guided-view .guided-run .routine-actions button{width:auto;padding-inline:16px}
  /* The list sits at the middle of the video's height. A list too long for that
     fills the space between the back and play buttons; fitBleed measures it all.
     It is only as wide as its longest name needs, with equal space to the picture's faded
@@ -1253,34 +1247,40 @@ header.top{justify-content:flex-end}
 :is(#app,.edge-back-preview) .ctl-switch.ctl-switch button{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:9px;flex:1 1 auto;width:auto;min-width:0;height:auto;min-height:0;padding:0 calc(var(--ctl-pad) - 4px);border:0;border-radius:calc(var(--ctl-r) - 5px);background:transparent;color:#a9b6c6;box-shadow:none;font-size:var(--ctl-font);font-weight:650;line-height:1.35;white-space:nowrap}
 :is(#app,.edge-back-preview) .ctl-switch.ctl-switch button:hover{color:#fff}
 :is(#app,.edge-back-preview) .ctl-switch.ctl-switch button[aria-pressed="true"]{background:#3a495e;color:#fff}
-/* Previous, pause and next form one group in the middle of the row, on every page, so they
-   never move. The Dumbbell or Barbell choice sits at the left.
-   The row comes first and the exercise name stands below it: each takes the other's place. */
+/* One line under the video: the exercise name at the left, Dumbbell or Barbell in the
+   middle, and previous, pause and next at the right, in the same place on every exercise.
+   The name belongs to the video (it slides with it), so it is set over the row's left end. */
 .lifting-view{--row-gap:12px}
+.lifting-view .routine-layout.lifting-layout{--name-room:0px}
 .lifting-run .controls .sp{display:none}
-@media (max-width:700px), (max-height:500px) and (max-width:950px){.lifting-view{--row-gap:8px}}
-.lifting-run,.lifting-copy .exercise-intro{top:calc(-1*var(--name-room) - 3px)}
-.lifting-copy .exercise-intro{position:relative}
-.lifting-demo .video-exercise-title{top:calc(100% + .01em + var(--ctl-h) + var(--row-gap))}
+.lifting-demo .video-exercise-title{top:calc(100% + var(--row-gap) + (var(--ctl-h) - 1em)/2)}
 :is(#app,.edge-back-preview) :is(.lifting-run .controls,.exercise-intro){display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;min-height:var(--ctl-h)}
-:is(#app,.edge-back-preview) :is(.lifting-run .controls,.exercise-intro)>.navrow{grid-column:2;grid-row:1;display:flex;width:auto;margin:0}
-:is(#app,.edge-back-preview) :is(.lifting-run .controls,.exercise-intro)>.equipment-switch.ctl-switch{grid-column:1;grid-row:1;justify-self:start}
-:is(#app,.edge-back-preview) :is(.lifting-run .controls,.exercise-intro)>#side.ctl-switch{grid-column:3;grid-row:1;justify-self:end}
+:is(#app,.edge-back-preview) :is(.lifting-run .controls,.exercise-intro)>.navrow{grid-column:3;grid-row:1;justify-self:end;display:flex;width:auto;margin:0}
+:is(#app,.edge-back-preview) :is(.lifting-run .controls,.exercise-intro)>:is(.equipment-switch,#side).ctl-switch{grid-column:2;grid-row:1}
+/* Narrow windows: the switch stands beside the buttons, clear of the longest name. */
+@media (max-width:1080px){:is(#app,.edge-back-preview) :is(.lifting-run .controls,.exercise-intro){grid-template-columns:minmax(0,1fr) auto auto}}
+@media (max-width:700px), (max-height:500px) and (max-width:950px){.lifting-view{--row-gap:8px}}
 .lifting-run .controls{gap:10px}
 .lifting-run .navrow,.guided-run .routine-actions{gap:10px}
 @media (min-width:701px) and (max-width:1499px) and (min-height:501px), (min-width:951px) and (max-width:1499px){
  :is(#app,.edge-back-preview){--ctl-h:46px;--ctl-font:16px;--ctl-pad:15px;--ctl-r:14px}
 }
+@media (min-width:701px) and (max-width:1080px) and (min-height:501px), (min-width:951px) and (max-width:1080px){
+ .lifting-view{--name-size:calc(var(--demo-w,360px)*.052);--ctl-h:40px}
+ .lifting-run .navrow.navrow,.lifting-run .controls.controls{gap:6px}
+ :is(#app,.edge-back-preview) .lifting-run .ctl-switch.ctl-switch button[data-equipment]{min-width:0;padding:0 5px}
+}
 @media (max-width:700px), (max-height:500px) and (max-width:950px){
  :is(#app,.edge-back-preview){--ctl-h:42px;--ctl-font:14px;--ctl-pad:12px;--ctl-r:13px}
- :is(#app,.edge-back-preview) .exercise-intro>.equipment-switch.ctl-switch{width:100%;max-width:126px}
- :is(#app,.edge-back-preview) .exercise-intro{gap:6px}
- :is(#app,.edge-back-preview) .exercise-intro .navrow{gap:6px}
- :is(#app,.edge-back-preview) .guided-run .ctl{height:48px;width:100%;font-size:15px}
+ :is(#app,.edge-back-preview) .exercise-intro>.equipment-switch.ctl-switch{width:clamp(54px,calc((100vw - 24px)*.592 - 3*var(--ctl-h) - 22px),110px);padding:3px;gap:1px}
+ /* That width is what the longest name with a switch, Bent-Over Row, leaves beside the buttons. */
+ :is(#app,.edge-back-preview) .exercise-intro>.equipment-switch.ctl-switch button[data-equipment]{padding:0 2px}
+ :is(#app,.edge-back-preview) .exercise-intro{gap:7px}
+ :is(#app,.edge-back-preview) .exercise-intro .navrow{gap:4px}
+ .guided-run .routine-actions.routine-actions{gap:4px}
 }
 @media (max-width:424px){
  :is(#app,.edge-back-preview){--ctl-h:38px;--ctl-font:13px;--ctl-pad:9px;--ctl-r:12px}
- :is(#app,.edge-back-preview) .exercise-intro,:is(#app,.edge-back-preview) .exercise-intro .navrow{gap:4px}
  :is(#app,.edge-back-preview) .exercise-intro .ctl{gap:5px}
  :is(#app,.edge-back-preview) .exercise-intro .ctl-switch.ctl-switch{padding:3px;gap:1px}
  :is(#app,.edge-back-preview) .exercise-intro .ctl-switch.ctl-switch button[data-equipment]{padding:0 2px}
@@ -1288,6 +1288,7 @@ header.top{justify-content:flex-end}
  :is(#app,.edge-back-preview) .exercise-intro .icon-barbell{width:33px;height:22px}
 }
 @media (max-width:345px){
+ .lifting-view,.guided-view{--name-size:calc(var(--demo-w,360px)*.054)}
  :is(#app,.edge-back-preview){--ctl-h:36px;--ctl-font:12px;--ctl-pad:7px}
  :is(#app,.edge-back-preview) .exercise-intro .icon-dumbbells{width:22px}
  :is(#app,.edge-back-preview) .exercise-intro .icon-barbell{width:26px}
