@@ -1140,9 +1140,10 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
  .guided-view .guided-run .routine-actions button{width:auto;padding-inline:16px}
  /* The list sits at the middle of the video's height. A list too long for that
     fills the space between the back and play buttons; fitBleed measures it all.
-    It is only as wide as its longest name needs, and keeps to the page's right edge. The header lets clicks through to it. */
- .guided-view .routine-list.step-list{position:absolute;top:calc(-1*var(--list-rise,58px));left:auto;right:0;width:min(100%,392px);height:var(--list-height,100cqh);gap:6px;padding:var(--list-offset,0px) 2px 0;overflow-y:auto;scrollbar-width:thin}
- .guided-view .routine-list.step-list .routine-step{flex:0 1 clamp(58px,7dvh,66px);min-height:auto;overflow:visible;padding-block:4px}
+    It is only as wide as its longest name needs, with equal space to the picture's faded
+    edge on its left (18px into this column's left gap) and the window's edge on its right. The header lets clicks through to it. */
+ .guided-view .routine-list.step-list{position:absolute;top:calc(-1*var(--list-rise,58px));left:auto;right:max(0px,(100% - 392px)/2 - 18px);width:min(100%,392px);height:var(--list-height,100cqh);gap:6px;padding:var(--list-offset,0px) 2px 0;overflow-y:auto;scrollbar-width:thin}
+ .guided-view .routine-list.step-list .routine-step{flex:0 1 clamp(50px,var(--step-fit,66px),clamp(58px,7dvh,66px));min-height:auto;overflow:visible;padding-block:4px}
  .guided-view .routine-main.guided-main{position:relative}
  .guided-view .routine-head{pointer-events:none}
  .guided-view .routine-head button{pointer-events:auto}
@@ -10659,6 +10660,9 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
         page.style.setProperty('--list-offset', '0px');
         const steps = page.querySelectorAll('.step-list .routine-step'), last = steps[steps.length - 1];
         if (last) {
+          // A long list gets lower steps when that lets it stay within the picture's height.
+          const picture = demo.getBoundingClientRect().bottom - page.getBoundingClientRect().top;
+          page.style.setProperty('--step-fit', (picture - 24 - 6 * (steps.length - 1)) / steps.length + 'px');
           const length = last.offsetTop + last.offsetHeight - steps[0].offsetTop;
           const middle = (page.getBoundingClientRect().top + demo.getBoundingClientRect().bottom) / 2 - start;
           page.style.setProperty('--list-offset', Math.floor(Math.max(0, Math.min(middle - length / 2, height - length))) + 'px');
