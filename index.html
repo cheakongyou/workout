@@ -1386,7 +1386,8 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
 .guided-run .routine-progress{grid-column:1/-1;margin:0;height:5px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}
 .guided-run .routine-progress i{border-radius:9px;background:var(--routine-accent-bright)}
 .guided-run .place-switch{align-items:stretch;margin:0}
-.guided-run .place-switch button{padding:0 16px;white-space:nowrap}
+/* Each half is just as wide as its word. */
+.guided-run .place-switch button{min-width:0;padding:0 12px;font-size:17px;white-space:nowrap}
 .guided-view .guided-run .routine-actions{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) minmax(0,1fr);gap:8px;margin:0}
 .guided-view .guided-run .routine-actions button{grid-column:auto;grid-row:1;order:0;width:100%;min-width:0;min-height:48px;padding-inline:8px;white-space:nowrap}
 .guided-view .guided-run .routine-actions #routineprev{grid-column:1;grid-row:1}
@@ -1429,12 +1430,10 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
  .guided-view .routine-main.guided-main{display:flex;flex-direction:column;gap:12px}
  .guided-run .routine-clock{font-size:54px;line-height:1}
  .guided-run .place-switch{width:auto;height:40px}
- .guided-run .place-switch button{min-height:0;font-size:14px}
+ .guided-run .place-switch button{min-height:0}
 }
 @media (max-width:359px){
  .guided-run .routine-clock{font-size:44px}
- .guided-run .place-switch{width:170px}
- .guided-run .place-switch button{min-width:0;padding:0 6px;font-size:13px}
 }
 /* Phone: one screenful. The steps scroll inside what is left under the buttons. */
 @media (max-width:700px){
@@ -9460,13 +9459,11 @@ function routineTime(seconds) {
  const n=Math.max(0,Math.round(seconds||0));
  return Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
 }
-const CARDIO_PLACE_KEY='hw-cardio-place';
-let cardioPlace='outdoor';
-try{if(localStorage.getItem(CARDIO_PLACE_KEY)==='treadmill')cardioPlace='treadmill';}catch{}
+// Every routine opens on Indoor (treadmill); the choice lasts until it is left.
+let cardioPlace='treadmill';
 function setCardioPlace(place) {
  if(place===cardioPlace)return;
  cardioPlace=place;
- try{localStorage.setItem(CARDIO_PLACE_KEY,place);}catch{}
  render();
  document.querySelector('[data-cardio-place="'+place+'"]')?.focus({preventScroll:true});
 }
@@ -9482,6 +9479,7 @@ function routineData(id) {
  }:step)};
 }
 function openRoutine(id, returnView) {
+ cardioPlace='treadmill';
  const data=routineData(id);if(!data)return;
  clearInterval(routine.timer);
  routine.id=id;routine.step=0;routine.left=data.steps[0].seconds;routine.running=false;
@@ -9506,8 +9504,8 @@ function routineView() {
  const leftVideo=step.flip&&ROUTINE_MEDIA[step.video+'-left'];
  const video=leftVideo||ROUTINE_MEDIA[step.video]||'';
  const flip=!!step.flip&&!leftVideo;
- const placeSwitch=step.treadmill?'<div class="equipment-switch place-switch" role="group" aria-label="Outdoor ឬ ម៉ាស៊ីនរត់">'+
-  [['outdoor','Outdoor'],['treadmill','ម៉ាស៊ីន']].map(([id,label])=>'<button type="button" data-cardio-place="'+id+'" aria-pressed="'+(cardioPlace===id)+'">'+label+'</button>').join('')+'</div>':'';
+ const placeSwitch=step.treadmill?'<div class="equipment-switch place-switch" role="group" aria-label="Indoor ឬ Outdoor">'+
+  [['treadmill','Indoor'],['outdoor','Outdoor']].map(([id,label])=>'<button type="button" data-cardio-place="'+id+'" aria-pressed="'+(cardioPlace===id)+'">'+label+'</button>').join('')+'</div>':'';
  const [stepName,stepSide]=step.name.split(' · ');
  return '<section class="routine-view guided-view routine-'+esc(routine.id)+(routine.id.startsWith('warm-')?' routine-warmup':'')+'"><header class="routine-head lifting-head">' +
   '<div class="lifting-toolbar"><button class="ghost" id="routineback">'+backLabel+'</button><div class="lifting-heading-row"><span class="lab session-day-tag"><span class="session-day-main"><span class="session-day-prefix">ថ្ងៃទី</span><span class="session-day-number">'+(planned||[1,2,4,5][dayIdx])+'</span></span></span>' +
