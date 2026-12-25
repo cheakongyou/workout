@@ -1387,7 +1387,8 @@ header.top{justify-content:flex-end}
  .week-grid .week-card.week-card .dnum.dnum{font-size:max(26px,2.6vw);line-height:1.3}
  .week-grid .week-card .week-list{display:none}
  .week-grid .note .keep{white-space:nowrap}
- .week-grid .week-card .day-copy{display:flex;flex-direction:column}
+ .week-grid .week-card .day-copy{display:flex;flex-direction:column;align-items:center;align-self:stretch;text-align:center;text-wrap:balance}
+ .week-grid .week-card.restday :is(.dnum,.restname,.note){align-self:center;text-align:center;text-wrap:balance}
  .week-grid .week-card.day .dname,.week-grid .week-card.restday .restname{max-width:none;margin-top:2px;font-size:clamp(17px,calc(1.9vw - 6.9px),40px);line-height:1.35}
  .week-grid .week-card.day .dfocus,.week-grid .week-card.restday .note{max-width:none;margin-top:3px;font-size:clamp(14px,1.02vw,24px);line-height:1.45}
  .week-grid .week-card.week-card .muscleart-frame{inset:0;width:auto;background:none;container-type:size}
