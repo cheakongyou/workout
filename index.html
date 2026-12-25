@@ -1128,7 +1128,14 @@ header.top{justify-content:flex-end}
  /* The figure fills the card from just under the top edge to just above the bottom one;
     on a narrow or tall card it stays smaller so that it clears the day's name. */
  .week-grid .week-card .muscleart-frame{inset:0;width:auto;container-type:size}
- .week-grid .week-card .muscleart-card,.week-grid .week-card.day.work:hover .muscleart-card,.week-grid .week-card.restday:hover .muscleart-card{--h:clamp(100cqh,130cqw,114cqh);inset:50.3% calc(-8cqw - (var(--h) - 100cqh)*.3) auto auto;width:auto;height:var(--h);max-width:none;max-height:none;object-fit:fill;transform:translateY(-50.8%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 88%,transparent)}
+ /* --head and --shoe: where his hair starts and his soles end in the picture, so every day keeps
+    the same room above and below him. --mid: his centre across the picture. */
+ .week-grid .week-card{--head:.1256;--shoe:.8965;--mid:.49}
+ .week-grid .week-card[data-week="02"]{--head:.1238;--shoe:.8785}
+ .week-grid .week-card[data-week="03"]{--mid:.5}
+ .week-grid .week-card:is([data-week="04"],[data-week="05"]){--head:.1267;--shoe:.9099;--mid:.502}
+ .week-grid .week-card[data-week="06"]{--head:.1198;--shoe:.9174;--mid:.5}
+ .week-grid .week-card .muscleart-card,.week-grid .week-card.day.work:hover .muscleart-card,.week-grid .week-card.restday:hover .muscleart-card{--h:min(calc((100cqh - 24px)/(var(--shoe) - var(--head))),172cqw);inset:calc(50cqh - var(--h)*(var(--head) + var(--shoe))/2) auto auto calc(100cqw - 8px - var(--h)*(.1453 + var(--mid)*.59535));width:auto;height:var(--h);max-width:none;max-height:none;object-fit:fill;transform:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 88%,transparent)}
  .week-grid .week-card.day.work .muscleart-frame::after,.week-grid .week-card.restday .muscleart-frame::after{background:linear-gradient(90deg,rgba(12,13,16,.82) 0%,rgba(12,13,16,.6) 32%,transparent 54%)}
  .week-grid .week-card.rest-card{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px;padding:0 14px}
  .week-grid .week-card.rest-card .restname,.week-grid .week-card.rest-card .note{max-width:none;margin:0;white-space:nowrap}
@@ -10395,7 +10402,7 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
     // In these clips the head reaches the very top of the frame, so the wall above it is
     // painted from a strip of the same shot taken while the head is lower.
     const walls = {
-      'reverse-lunge': 'data:image/webp;base64,UklGRkYDAABXRUJQVlA4IDoDAADwFACdASrAAw4APj0ejkSiIaGSKgRQIAPEtIOL9JjwI5KYHqczFwwS0J+yvon766KQsCfsO+MuzbWL/Qwc71I7M/DlnRv3qkdeWJ0epXv5HlRUl6vEEu862Yn5j1U4JKnY0F47hT6suyhOl6aC/JHwhac1UimxowZNmOHVN6Rlg+nnkeuVTCTpjuqxxz6XFIl+zRrvwT4+ZDdru/54T5Dk1tD/VCu5Znf9W43sofdngAD+/kthAMi//Q2/+SOP/lX/zp8o4dUf+OXrYpMpaZW6NMhH9BsvTpp6hNz5n4uXQPCosK37ROrh9x/+XG6WU/wLIVJJSuTI8kNzpRBlRzpvu/Q2hqPZ+XFovx/lbJTYNGSGwsaZ+JSkXELy02y7Sw6Hz2ZYpG0LoflsEamz0upCJOWSIJP+tm0mMyDb+gurYLjbnkWQS2FLh8HJ+PKjofM9SwLpp7GrE++Cj6dU6SrLkSqxYxs/XhK+AXhKxt/7+ynU/i2VrWP8nyChStlmRe3urjfHKQ7y59lOuRzmbzzW3dNeBL1j1E376Il2zg4Ibr89MljogS9yUyYOinfCT9EB9lAfeVYANknKQMhj3H0nOIr+e7w+ItrxzEX6c99Z96RLj03P8124QCJjh5GexUXQpXRS2XLO64x3HVbjE9hr098BDWfPWOyv5YzlvUi52KCzPNmMnobOJAlTNYzoJBFjJF6lrQYUOJsjO6qim3nk0pgMTyYFIpGJqXzJHuYzAYbhrlsro+sKyGM+2E8UI65QHSpafGmLKCe3ALQQUI3t990HEYh7ChGSA8y1zNBj2/G2keWXBo6XlrkTSRyDrVjwzW3V2DdeotNr4u/WXOA6Dl3V+MdM21vL3j7OtoKxDG5bVgfIxjvm3idvfdfiqxYIjCq4SV545Z78Xad50xyMQ2XTpFWVJhb0MToiYU4f3YuA8rzrH9RI8PJWm5jaCQaSI0eTYLdYZjJWFytriZ18xDjNgFpLLN0HcZHgNcpDeUFdwM7tfNp96GO1seNtajb99g/UfLACVK9pyGGJQQLcoGJ6550hJRSKlEkVewB96SK326v+4307UmsyzNx6XTF7gjF2nIUkgAAA',
+      'reverse-lunge': 'data:image/webp;base64,UklGRp4CAABXRUJQVlA4IJICAABwFQCdASrAAw4APhkMhUGhBJuNAAQAYS0hDgDgAcADQ/8RLggGx/xqAd3L5+Zm+SlvPn/z/+n/6f9t83QDe/6Qj+MFfE/IDrt3/9qG/u/5AWP/x/4JsGEVeyxVbsooUr698bCT5r7oifCm/z1Ee/jnjfbpjVUpoJCuR9q7hykMjMgtvcy3Uo7enJiRJc9IligkInE+J8SVzVfVAqJfwEMaiBmMMB/JJP1kpfkLiMLgVt3spAAA/v869qLtSox/AnfDpnTwqQw1peifkpNfjkDuK60cH+Pb+1nBMtGcNmRWDpnUPfVrpTD8eE9PLVv/l9+6qEefO13nqurv4xQIci9+Xqo6a/HW05GtYdMD85TE2w754Ol5lWKBf8Mt3gUG2OP73fqxE//F/ZqCCbHrz3ql/LV8wSPX4WasYco4yejF53W8UEf/kN/90LIdrbzDlczMLevbR5/cvPb3fS1mfpv7osWJ8oyAXgw5VLM6GwedI7vSmGFkgAppOl1+4bl/XitJGV98tfF31QKRC6PMrQUO/4qslfIChhf6gsQm6XlKk4VA5sKLUrGJ9Dzgzm4phSh40yHvDFk+HlSgN7WJOJ0rf9OkWJvdzMUev6obOBY+Oye3k70sR4BGxGuM80mxC74VGihuwH70a1AAfVktfqW1TBtCbmpWB3kU+ZJjeipz0k0UoKCLJlJKYdEAb4gTGifhn7vLS9up/dYKBSjdZ0FEDzJrEEZHgvbRPrRjqYP++J2DVuRMF/ByLonI1MlZkRAf9/McAxdJUx/vrBFJmG1oPEawNHEO9zxNIaqFIo/7L2X5gKpqUmOTqxRN5r6s/FSkwzm8xTHKEksf+S/OSKGjOspZP1wzKtpYePxBpXQHAAAA',
       'calf-raise': 'data:image/webp;base64,UklGRuQBAABXRUJQVlA4INgBAACQDwCdASqABw4APm02mUkkIyghI11YOQANiWlu3V45A0RLV1p/6mChG2Kxe/zi1leTNMPaWEL6tW3/1lG9ErZSMiB20Hpn1ugCi/H6XgyS3v+aImR48R8MCvNgVbH9UjHiNJGHOSg5K3v+aIlrGPEaSMeI0kY8RpIx4jRuiD4X0yEaKKwAAP77IYA51sLFiJSKQ1ChGMp3w1Yi951nUT5xp3q+uPq5SlwdyhgoFyPX37Fujnb0M7J6nX5tntXQV3i7hz74j8fPNEU/QcKDt+X8E9ijIEj/fClE30A32tDFnFMfVGddfQ+DB5Ty++Y97kifn7P2qm7azYAUNjuulNh/J5njs59tleMTSYaphG9GPmbNdtP0aFS4ynltpc7sVpkLKkt81N6umUj1Nx6Prv0nT0Ib4Fdkpiev97pMSXLEub6TPI4sBQC0yrujAfe9XWO+diO7mQ9HOQqmD5lIWRGLEZG0qDHJhMCW/s8Fw+c9z36yURf0HZPAmIG+AobMAANCk2zmBElEWaVEXrzGJUmS8K8/zCSODUZcjddxtuq/yqbKHrYnnSU5C1wLYG8gB24mdJHDyQM1SBSYGnBdcNnW5QNOS7/o+6TrDZri6uLfIzanF0XPTAAA'
     };
     const clipName = /\/([\w-]+)\.mp4/.exec(video.currentSrc || video.src)?.[1];
@@ -10488,18 +10495,23 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
         }
         context.drawImage(picture, 0, top);
       };
-      if (side) for (const [x, start] of [[side, 0], [width + pictureWidth - side, width - side]]) {
+      context.save();
+      context.translate(side, 0);
+      paintPicture();
+      context.restore();
+      // These clips end on a thin slanted strip of door frame; mirror from just inside it,
+      // or it would hang there as a long wedge.
+      const inset = /^(downward-dog|downward-dog-exit|upper-mobility)$/.test(clipName) ? Math.round(pictureWidth * .0125) : 0;
+      if (side) for (const [x, start] of [[side + inset * 2, 0], [width + pictureWidth - side - inset * 2, width - side - inset]]) {
         context.save();
         context.beginPath();
-        context.rect(start, 0, side, fullHeight);
+        context.rect(start, 0, side + inset, fullHeight);
         context.clip();
         context.translate(x, 0);
         context.scale(-1, 1);
         paintPicture();
         context.restore();
       }
-      context.translate(side, 0);
-      paintPicture();
       context.restore();
     };
     // Next and previous: the new scene pushes the last one out like a strip of film. It
