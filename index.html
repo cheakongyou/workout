@@ -668,6 +668,9 @@ input[aria-invalid="true"]{outline:2px solid var(--carmine)}
  .edge-back-preview[data-view="plan"] .top-actions>.ghost{width:100%;min-width:0}
  #app>.edge-back-drag,#app>.edge-back-release{position:relative;z-index:2;animation:none!important;background:var(--ground);box-shadow:-16px 0 28px rgba(0,0,0,.3);will-change:transform}
  #app>.edge-back-drag{transition:none!important}
+ /* The dragged page covers the whole height, also when it is shorter than the screen. */
+ #app>:is(.edge-back-drag,.edge-back-release)::after{content:"";position:absolute;z-index:-1;top:0;left:0;right:0;height:max(100%,100lvh);background:var(--ground);pointer-events:none}
+ #app>:is(.edge-back-drag,.edge-back-release):not(.lifting-view)::after{top:-12px;left:-12px;height:max(100% + 24px,100lvh)}
  #app>.edge-back-release,.edge-back-preview.edge-back-release{transition:transform var(--edge-back-duration,.32s) cubic-bezier(.22,1,.36,1)}
  .edge-back-preview.edge-back-handoff{transition:opacity .18s ease-out}
  #app>.edge-back-release{pointer-events:none}
@@ -1097,10 +1100,15 @@ header.top{justify-content:flex-end}
 }
 /* Phone home is one screenful: days 1-6 two by two, the rest day as a low row. */
 @media (max-width:700px){
- body[data-view="plan"]>.shell{display:flex;flex-direction:column;min-height:100svh;padding-bottom:8px}
+ /* --page-end: the gap under the page. The page shown while swiping back uses it too, so
+    nothing moves when the real page takes over. */
+ :root{--page-end:8px}
+ body[data-view="plan"]>.shell{display:flex;flex-direction:column;min-height:100svh;padding-bottom:var(--page-end)}
  body[data-view="plan"] #app{flex:1;display:flex;flex-direction:column}
  .week-plan.plan{flex:1;display:flex;flex-direction:column;gap:0;padding-top:10px}
- .edge-back-preview[data-view="plan"] .edge-back-preview-main{display:flex;flex-direction:column;min-height:calc(100svh - 8px)}
+ .edge-back-preview.edge-back-preview:is([data-view="plan"],[data-view="session"],[data-view="routine"]){padding-bottom:var(--page-end)}
+ .edge-back-preview:is([data-view="plan"],[data-view="session"],[data-view="routine"]) .edge-back-preview-main{display:flex;flex-direction:column;min-height:calc(100svh - var(--page-end))}
+ .edge-back-preview-main>.lifting-view{flex:1 0 auto;display:flex;flex-direction:column}
  /* The header follows the two card columns: title over the left one, buttons filling the right one. */
  .week-plan .week-head{flex:none;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:10px}
  .week-plan .week-head h2{font-size:clamp(17px,calc((50vw - 20px)/7.6),26px)}
@@ -1155,7 +1163,7 @@ header.top{justify-content:flex-end}
 }
 /* iPhones zoom into any field whose text is under 16px. */
 @media (pointer:coarse),(max-width:700px){
- #progress-ex{font-size:16px}
+ #progress-ex,.edge-back-preview .history select{font-size:16px}
 }
 /* Bodyweight moves have no number to change, only the same quiet label and white value. */
 .lifting-copy>.weight-guide.bodyweight-guide{flex:none;background:#17212e}
@@ -1391,7 +1399,8 @@ header.top{justify-content:flex-end}
 /* Opened from the iPhone Home Screen there is no browser bar: the page reaches the end of
    the screen, so it stops above the home line. */
 @media (display-mode:standalone) and (max-width:700px){
- body:is([data-view="plan"],[data-view="session"],[data-view="routine"])>.shell.shell,.edge-back-preview.edge-back-preview{padding-bottom:max(34px,env(safe-area-inset-bottom))}
+ :root{--page-end:20px}
+ body:is([data-view="plan"],[data-view="session"],[data-view="routine"])>.shell.shell{padding-bottom:var(--page-end)}
 }
 /* A tall phone screen (opened as an app) keeps the set log low; the room left over goes
    above the video, between the boxes and into the row of exercises. */
@@ -9186,6 +9195,13 @@ addEventListener('resize', () => {
 /* ═══ VIEW STATE ═══ */
 let view = 'plan', renderedView = null, renderedExercise = null, renderedMode = null, renderedPlace = null, dayIdx = 0, exIdx = 0, cleanupView=()=>{};
 // Where the list appears to be, counting a move that is still running.
+// Where the exercise row rests so the open exercise sits in the middle.
+function railTarget(list,selected){
+ const max=list.scrollWidth-list.clientWidth;
+ const left=list.scrollLeft+selected.getBoundingClientRect().left-list.getBoundingClientRect().left;
+ // The last exercise shows as much of Cool-down as fits without being cut itself.
+ return Math.max(0,Math.min(max,exIdx===PLAN[dayIdx].items.length-1?left-3:left-(list.clientWidth-selected.clientWidth)/2));
+}
 function railPosition(list){
  const card=list?.firstElementChild;
  return card?list.scrollLeft-new DOMMatrix(getComputedStyle(card).transform).m41:null;
@@ -9873,10 +9889,7 @@ function render() {
   const list=app.querySelector('.lifting-list'),selected=list?.querySelector('.lifting-step[aria-current="true"]');
   if(selected){
    if(railScroll!=null)list.scrollLeft=railScroll;
-   const max=list.scrollWidth-list.clientWidth;
-   const left=list.scrollLeft+selected.getBoundingClientRect().left-list.getBoundingClientRect().left;
-   // The last exercise shows as much of Cool-down as fits without being cut itself.
-   const target=Math.max(0,Math.min(max,exIdx===PLAN[dayIdx].items.length-1?left-3:left-(list.clientWidth-selected.clientWidth)/2));
+   const target=railTarget(list,selected);
    if(selectionChanged&&railScroll!=null)moveExerciseRail(list,railSeen,target);
    else if(railScroll==null)list.scrollLeft=target;
   }
@@ -10162,6 +10175,10 @@ function edgeBackPreview(){
  preview.querySelectorAll('[id]').forEach(node=>node.removeAttribute('id'));
  preview.querySelectorAll('video').forEach(video=>{video.pause();video.preload='none';});
  document.querySelector('.shell').insertBefore(preview,document.getElementById('app'));
+ if(target==='session'){
+  const list=preview.querySelector('.lifting-list'),selected=list?.querySelector('.lifting-step[aria-current="true"]');
+  if(selected)list.scrollLeft=railTarget(list,selected);
+ }
  preview.scrollTop=saved?.scrollTop||0;
  return {node:preview,scrollTop:preview.scrollTop};
 }
