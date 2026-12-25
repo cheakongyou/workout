@@ -573,6 +573,8 @@ button:not(:disabled):active,.week-card:active{transform:scale(.975)}
 .equipment-switch{display:flex;align-items:stretch;gap:0;overflow:hidden;border:1px solid var(--glass-edge);border-radius:12px;background:var(--glass-fill);box-shadow:var(--glass-shadow)}
 .equipment-switch button{min-height:38px;min-width:108px;padding:7px 14px;border:0;border-radius:11px;background:transparent;color:var(--ink-2);font-size:16px;font-weight:700;box-shadow:none}
 .equipment-switch button[aria-pressed="true"]{background:linear-gradient(155deg,#ff4c59,#c81426);color:#fff}
+.place-switch{width:max-content;max-width:100%;margin:8px 0 10px}
+.place-switch button{min-height:44px}
 .lifting-demo .stagehost{position:absolute;inset:0;min-height:0;width:100%;height:100%}
 .lifting-demo .movwrap,.lifting-demo .tutorialwrap{top:0}
 .lifting-demo .movwrap video,.lifting-demo .tutorialwrap video{width:100%;height:100%;object-fit:cover;object-position:center;background:transparent}
@@ -8605,7 +8607,7 @@ const FORM_LESSONS = {"floor-press":[["រៀបចំ","ដេកលើកៅ�
 const FUTURE = [];
 const PLAN = [{"id":"upperA","name_km":"ដងខ្លួនលើ មុខ","focus_km":"ទ្រូង · ស្មា · triceps","warmup":"warm-upper-a","warm_km":"វិលស្មាមុខ-ក្រោយ ១០ជុំ · រុញជញ្ជាំង ១៥ដង · លើក dumbbell ស្រាល ១set ១៥ដង មុនsetធ្ងន់","items":[{"ex":"floor-press","equipment":{"dumbbell":"floor-press","barbell":"barbell-bench-press"},"sets":4,"reps":"8–12","rest":120},{"ex":"incline-dumbbell-press","legacyIndex":false,"sets":3,"reps":"8–12","rest":90},{"ex":"shoulder-press","legacyIndex":1,"sets":3,"reps":"10–12","rest":90},{"ex":"one-arm-row","sides":{"right":"one-arm-row-right","left":"one-arm-row-left"},"legacyIndex":2,"legacySideIndex":3,"sets":3,"reps":"10–12","rest":90},{"ex":"lateral-raise","legacyIndex":4,"sets":3,"reps":"15–20","rest":60},{"ex":"overhead-triceps-ext","legacyIndex":5,"sets":3,"reps":"12–15","rest":60}]},{"id":"lowerA","name_km":"ដងខ្លួនក្រោម មុខ","focus_km":"ភ្លៅមុខ · គូទ · កំភួនជើង · ពោះ","warmup":"warm-lower-a","warm_km":"ដើរនឹងកន្លែង ២នាទី · អង្គុយចុះឡើងទទេ ១៥ដង · យោលជើងមុខ-ក្រោយ ១០ដង/ម្ខាង","items":[{"ex":"bulgarian-split-squat","sides":{"right":"bulgarian-split-squat-right","left":"bulgarian-split-squat-left"},"legacyIndex":0,"legacySideIndex":1,"sets":4,"reps":"10–12","rest":120},{"ex":"rdl","legacyIndex":2,"sets":4,"reps":"10–12","rest":120},{"ex":"goblet-squat","legacyIndex":3,"equipment":{"dumbbell":"goblet-squat","barbell":"barbell-squat"},"sets":3,"reps":"15–20","rest":90},{"ex":"calf-raise","legacyIndex":4,"sets":3,"reps":"15–20","rest":60},{"ex":"plank","legacyIndex":5,"sets":3,"reps":"45 វិនាទី","rest":60},{"ex":"weighted-crunch","legacyIndex":6,"sets":3,"reps":"10–15","rest":60}]},{"id":"upperB","name_km":"ដងខ្លួនលើ ក្រោយ","focus_km":"ខ្នង · ក្រោយស្មា · biceps","warmup":"warm-upper-b","warm_km":"វិលស្មា ១០ជុំ · ច្របាច់ស្មាចូលគ្នា ១៥ដង · ទាញដុំដែកស្រាលដោយឱនខ្លួន ១set ១៥ដង","items":[{"ex":"bent-over-row","equipment":{"dumbbell":"dumbbell-bent-over-row","barbell":"bent-over-row"},"defaultEquipment":"barbell","sets":4,"reps":"8–12","rest":120},{"ex":"db-pullover","sets":3,"reps":"12–15","rest":90},{"ex":"floor-fly","sets":3,"reps":"12–15","rest":90},{"ex":"rear-delt-fly","sets":3,"reps":"15–20","rest":60},{"ex":"biceps-curl","sets":3,"reps":"10–12","rest":60},{"ex":"hammer-curl","sets":3,"reps":"10–12","rest":60}]},{"id":"lowerB","name_km":"ដងខ្លួនក្រោម ក្រោយ","focus_km":"ភ្លៅក្រោយ · គូទ · ពោះ","warmup":"warm-lower-b","warm_km":"ដើរនឹងកន្លែង ២នាទី · លាតភ្លៅក្រោយស្រាល · ជើងម្ខាងឈរឲ្យនឹង ៣០វិ/ម្ខាង","items":[{"ex":"single-leg-rdl","sides":{"right":"single-leg-rdl-right","left":"single-leg-rdl-left"},"legacyIndex":0,"legacySideIndex":1,"sets":3,"reps":"10–12","rest":90},{"ex":"reverse-lunge","sides":{"right":"reverse-lunge-right","left":"reverse-lunge-left"},"legacyIndex":2,"legacySideIndex":3,"sets":4,"reps":"10–12","rest":120},{"ex":"goblet-squat","legacyIndex":4,"equipment":{"dumbbell":"goblet-squat","barbell":"barbell-squat"},"sets":3,"reps":"12 · ចុះយឺត 3វិ","rest":90},{"ex":"calf-raise","legacyIndex":5,"sets":3,"reps":"20","rest":60},{"ex":"lying-leg-raise","legacyIndex":6,"sets":3,"reps":"15","rest":60},{"ex":"dead-bug","legacyIndex":7,"sets":3,"reps":"16 (8/ម្ខាង)","rest":60}]}];
 const WEEK = [{"day":0},{"day":1},{"routine":"stretch","name_km":"លាតសាច់ដុំ","note":"១០នាទី · ស្ដារកម្លាំង"},{"day":2},{"day":3},{"routine":"cardio","name_km":"Cardio ស្រាល","note":"២០នាទី · មិនលោត"},{"rest":true,"name_km":"សម្រាកពេញ","note":"គេងឲ្យគ្រប់ និងដើរស្រាលៗ"}];
-const ROUTINE_MEDIA = {"arm-circles":"routine/home-gym/arm-circles.mp4","walk":"routine/home-gym/walk.mp4","knee-lifts":"routine/home-gym/knee-lifts.mp4","bodyweight-squat":"routine/home-gym/bodyweight-squat.mp4","bodyweight-lunge":"routine/home-gym/bodyweight-lunge.mp4","upper-mobility":"routine/home-gym/upper-mobility.mp4","cross-body-stretch":"routine/home-gym/cross-body-stretch.mp4","side-bend":"routine/home-gym/side-bend.mp4","yoga-lunge":"routine/home-gym/yoga-lunge.mp4","downward-dog":"routine/home-gym/downward-dog.mp4","breathing":"routine/home-gym/breathing.mp4","cardio-jog":"routine/home-gym/walk.mp4","floor-press":"video/home-gym/floor-press.mp4","shoulder-press":"video/home-gym/shoulder-press.mp4","rdl":"video/home-gym/rdl.mp4","bent-over-row":"video/home-gym/bent-over-row.mp4","dumbbell-bent-over-row":"video/home-gym/dumbbell-bent-over-row.mp4","single-leg-rdl":"video/home-gym/single-leg-rdl.mp4","bodyweight-hip-hinge":"routine/home-gym/bodyweight-hip-hinge.mp4","bodyweight-lunge-left":"routine/home-gym/bodyweight-lunge-left.mp4","cross-body-stretch-left":"routine/home-gym/cross-body-stretch-left.mp4","side-bend-left":"routine/home-gym/side-bend-left.mp4","single-leg-rdl-left":"routine/home-gym/single-leg-rdl-left.mp4","yoga-lunge-left":"routine/home-gym/yoga-lunge-left.mp4"};
+const ROUTINE_MEDIA = {"arm-circles":"routine/home-gym/arm-circles.mp4","walk":"routine/home-gym/walk.mp4","walk-outdoor":"routine/home-gym/walk-outdoor.mp4","walk-treadmill":"routine/home-gym/walk-treadmill.mp4","jog-outdoor":"routine/home-gym/jog-outdoor.mp4","jog-treadmill":"routine/home-gym/jog-treadmill.mp4","knee-lifts":"routine/home-gym/knee-lifts.mp4","bodyweight-squat":"routine/home-gym/bodyweight-squat.mp4","bodyweight-lunge":"routine/home-gym/bodyweight-lunge.mp4","upper-mobility":"routine/home-gym/upper-mobility.mp4","cross-body-stretch":"routine/home-gym/cross-body-stretch.mp4","side-bend":"routine/home-gym/side-bend.mp4","yoga-lunge":"routine/home-gym/yoga-lunge.mp4","downward-dog":"routine/home-gym/downward-dog.mp4","breathing":"routine/home-gym/breathing.mp4","floor-press":"video/home-gym/floor-press.mp4","shoulder-press":"video/home-gym/shoulder-press.mp4","rdl":"video/home-gym/rdl.mp4","bent-over-row":"video/home-gym/bent-over-row.mp4","dumbbell-bent-over-row":"video/home-gym/dumbbell-bent-over-row.mp4","single-leg-rdl":"video/home-gym/single-leg-rdl.mp4","bodyweight-hip-hinge":"routine/home-gym/bodyweight-hip-hinge.mp4","bodyweight-lunge-left":"routine/home-gym/bodyweight-lunge-left.mp4","cross-body-stretch-left":"routine/home-gym/cross-body-stretch-left.mp4","side-bend-left":"routine/home-gym/side-bend-left.mp4","single-leg-rdl-left":"routine/home-gym/single-leg-rdl-left.mp4","yoga-lunge-left":"routine/home-gym/yoga-lunge-left.mp4","lunge-to-downward-dog":"routine/home-gym/lunge-to-downward-dog.mp4","lunge-to-downward-dog-left":"routine/home-gym/lunge-to-downward-dog-left.mp4"};
 
 const ROUTINES = {
  'warm-upper-a': {
@@ -8677,11 +8679,14 @@ const ROUTINES = {
   kind:'ថ្ងៃទី៦ · Cardio', title:'Cardio ២០នាទី', subtitle:'ដើរ លើកជង្គង់ និង jog ស្រាល · រក្សាកម្រិតដែលនៅអាចនិយាយប្រយោគខ្លីបាន។',
   safety:'បន្ថយល្បឿនភ្លាម បើវិលមុខ ឈឺទ្រូង ដង្ហើមមិនទាន់ ឬឈឺសន្លាក់។ អាចកាន់កៅអីពេលត្រូវការតុល្យភាព។',
   steps:[
-   {name:'Warm-up March in Place',seconds:180,dose:'៣នាទី',how:'ឈរនឹងកន្លែង លើកជើងទាបៗឆ្លាស់គ្នា និងដាក់ជើងចុះនឹងដីរាល់ជំហាន។ ចាប់ផ្ដើមយឺត ហើយបង្កើនចង្វាក់បន្តិចៗ។',video:'walk'},
+   {name:'Warm-up Walk',seconds:180,dose:'៣នាទី',how:'ដើរនៅខាងក្រៅលើផ្លូវរាបស្មើ។ ខ្នងត្រង់ ភ្នែកមើលទៅមុខ យោលដៃធម្មតា។ ចាប់ផ្ដើមយឺត ហើយបង្កើនល្បឿនបន្តិចៗ។',video:'walk-outdoor',
+    treadmill:{how:'ពាក់ខ្សែសុវត្ថិភាព បើម៉ាស៊ីនមាន។ ដើរនៅកណ្ដាលខ្សែក្រវាត់ ខ្នងត្រង់ ភ្នែកមើលទៅមុខ កុំតោងដៃកាន់ជាប់។ ចាប់ផ្ដើមយឺត ហើយបង្កើនល្បឿនបន្តិចៗ។',video:'walk-treadmill'}},
    {name:'Alternating Knee Lifts',seconds:240,dose:'៤នាទី',how:'លើកជង្គង់ឆ្លាស់គ្នា និងយោលដៃ។ បន្ថយកម្ពស់ជង្គង់បើធ្ងន់ពេក។',video:'knee-lifts'},
-   {name:'Light Jog or Fast March',seconds:300,dose:'៥នាទី',how:'ជ្រើសរើស jog ស្រាលនឹងកន្លែង ឬលើកជើងទាបៗឆ្លាស់គ្នាលឿន និងដាក់ជើងចុះទន់ៗរាល់ជំហាន។ រក្សាចង្វាក់ដែលអាចគ្រប់គ្រងបាន។',video:'cardio-jog'},
+   {name:'Light Jog',seconds:300,dose:'៥នាទី',how:'រត់យឺតៗលើផ្លូវរាបស្មើ។ បោះជំហានខ្លី ចុះជើងទន់ៗ បន្ធូរស្មា។ បើហត់ពេក ប្ដូរទៅដើរលឿន។',video:'jog-outdoor',
+    treadmill:{how:'បង្កើនល្បឿនបន្តិចៗ រហូតរត់យឺតៗបានស្រួល។ នៅកណ្ដាលខ្សែក្រវាត់ បោះជំហានខ្លី ចុះជើងទន់ៗ។ បើហត់ពេក បន្ថយល្បឿនមកដើរ។',video:'jog-treadmill'}},
    {name:'Alternating Knee Lifts',seconds:240,dose:'៤នាទី',how:'រក្សាចង្វាក់ថេរ និងចុះជើងទន់ៗ។ អាចកាន់កៅអីបើត្រូវការតុល្យភាព។',video:'knee-lifts'},
-   {name:'Cool-down March in Place',seconds:240,dose:'៤នាទី',how:'ឈរនឹងកន្លែង លើកជើងទាបៗឆ្លាស់គ្នា និងដាក់ជើងចុះទន់ៗ។ បន្ថយចង្វាក់ជាបន្តបន្ទាប់ រហូតដង្ហើមចាប់ផ្ដើមស្រួល។',video:'walk'} ]
+   {name:'Cool-down Walk',seconds:240,dose:'៤នាទី',how:'ដើរស្រួលៗលើផ្លូវរាបស្មើ។ បន្ថយល្បឿនបន្តិចៗ រហូតដង្ហើមចាប់ផ្ដើមស្រួល។',video:'walk-outdoor',
+    treadmill:{how:'បន្ថយល្បឿនបន្តិចៗ រហូតដង្ហើមចាប់ផ្ដើមស្រួល។ ចាំខ្សែក្រវាត់ឈប់សិន សឹមចុះពីម៉ាស៊ីន។',video:'walk-treadmill'}} ]
  },
  cooldown: {
   kind:'បិទវគ្គ · ៧នាទី', title:'Cool-down ក្រោយហាត់', subtitle:'វីដេអូខាងក្រោមចាក់ជា loop ដើម្បីឲ្យអាចធ្វើតាមរហូត timer ចប់។',
@@ -9225,8 +9230,19 @@ function routineTime(seconds) {
  const n=Math.max(0,Math.round(seconds||0));
  return Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
 }
+const CARDIO_PLACE_KEY='hw-cardio-place';
+let cardioPlace='outdoor';
+try{if(localStorage.getItem(CARDIO_PLACE_KEY)==='treadmill')cardioPlace='treadmill';}catch{}
+function setCardioPlace(place) {
+ if(place===cardioPlace)return;
+ cardioPlace=place;
+ try{localStorage.setItem(CARDIO_PLACE_KEY,place);}catch{}
+ render();
+ document.querySelector('[data-cardio-place="'+place+'"]')?.focus({preventScroll:true});
+}
 function routineData(id) {
  const data=ROUTINES[id];
+ if(id==='cardio')return cardioPlace==='treadmill'?{...data,steps:data.steps.map(step=>step.treadmill?{...step,...step.treadmill}:step)}:data;
  if(id!=='warm-upper-b' || store.equipment('upperB','bent-over-row')!=='dumbbell')return data;
  return {...data,steps:data.steps.map(step=>step.video==='bent-over-row'?{
   ...step,
@@ -9258,11 +9274,13 @@ function routineView() {
  const leftVideo=step.flip&&ROUTINE_MEDIA[step.video+'-left'];
  const video=leftVideo||ROUTINE_MEDIA[step.video]||'';
  const flip=!!step.flip&&!leftVideo;
+ const placeSwitch=step.treadmill?'<div class="equipment-switch place-switch" role="group" aria-label="Outdoor ឬ ម៉ាស៊ីនរត់">'+
+  [['outdoor','Outdoor'],['treadmill','ម៉ាស៊ីន']].map(([id,label])=>'<button type="button" data-cardio-place="'+id+'" aria-pressed="'+(cardioPlace===id)+'">'+label+'</button>').join('')+'</div>':'';
  return '<section class="routine-view routine-'+esc(routine.id)+themeClass+'"><header class="routine-head"><button class="ghost" id="routineback">'+backLabel+'</button>' +
   '<span class="lab">'+esc(data.kind)+'</span><div class="routine-head-copy"><h2>'+esc(data.title)+'</h2><p>'+esc(data.subtitle)+'</p></div></header>' +
  '<div class="routine-layout"><article class="routine-main"><div class="routine-demo"><video class="routine-video" data-flip="'+(flip?'true':'false')+'" src="'+esc(video)+'" autoplay muted loop playsinline preload="auto"></video></div>' +
   '<div class="routine-copy"><span class="routine-kicker">ជំហាន '+(routine.step+1)+' / '+data.steps.length+'</span>' +
-  '<h3>'+esc(step.name)+'</h3><p class="routine-instruction">'+esc(step.how)+'</p><div class="routine-dose">'+esc(step.dose)+'</div></div>' +
+  placeSwitch+'<h3>'+esc(step.name)+'</h3><p class="routine-instruction">'+esc(step.how)+'</p><div class="routine-dose">'+esc(step.dose)+'</div></div>' +
   '<div class="routine-run">' +
   '<div class="routine-clock" id="routineclock">'+(routine.left?routineTime(routine.left):'រួចរាល់')+'</div>' +
   '<div class="routine-progress"><i id="routinebar" style="width:'+progress.toFixed(1)+'%"></i></div>' +
@@ -9343,6 +9361,7 @@ function bindRoutine() {
   if(!routine.left&&routine.step===data.steps.length-1){finishRoutine();return;}
   routine.running=!routine.running;paint();startTimer();
  };
+ document.querySelectorAll('[data-cardio-place]').forEach(b=>b.addEventListener('click',()=>setCardioPlace(b.dataset.cardioPlace)));
  document.querySelectorAll('[data-rstep]').forEach(b=>b.onclick=()=>{
   routine.step=+b.dataset.rstep;routine.left=data.steps[routine.step].seconds;routine.running=false;render();
  });
