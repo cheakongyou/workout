@@ -10619,4 +10619,59 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
   new MutationObserver(attach).observe(document.body, {childList:true, subtree:true});
   attach();
 })();
+</script><style>.week-plan .week-head .app-mark::after{content:var(--offline-note,none);position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);white-space:pre;color:#aeb9c9;font-size:13px;font-weight:600;line-height:1.45;letter-spacing:0}</style>
+<script>
+// Website only. Opened from the Home Screen, the app saves every file on the device so it
+// works without a connection. In a browser tab nothing large is downloaded.
+(async () => {
+  if (!('serviceWorker' in navigator)) return;
+  const say = text => {
+    if (text) document.documentElement.style.setProperty('--offline-note', JSON.stringify(text).replace('\\n', '\\a '));
+    else document.documentElement.style.removeProperty('--offline-note');
+  };
+  try { await navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}); } catch { return; }
+  if (!matchMedia('(display-mode: standalone)').matches && !navigator.standalone) return;
+
+  let busy = false, saved = 0;
+  async function save() {
+    if (busy) return;
+    busy = true;
+    try {
+      const worker = (await navigator.serviceWorker.ready).active;
+      const files = await new Promise(resolve => {
+        const channel = new MessageChannel();
+        channel.port1.onmessage = event => resolve(event.data);
+        worker.postMessage('files', [channel.port2]);
+      });
+      const cache = await caches.open('uweightwork');
+      const have = new Set((await cache.keys()).map(request => request.url));
+      const missing = files.filter(([url]) => !have.has(url));
+      if (!missing.length) return;
+      navigator.storage?.persist?.().catch(() => {});
+      const total = files.reduce((sum, file) => sum + file[1], 0);
+      let done = total - missing.reduce((sum, file) => sum + file[1], 0);
+      const show = () => say('កំពុងទុក offline\n' + Math.floor(done / total * 100) + '%');
+      show();
+      const next = async () => {
+        for (let file; (file = missing.shift());) {
+          const response = await fetch(file[0]);
+          if (response.status !== 200) throw new Error(file[0] + ' ' + response.status);
+          await cache.put(file[0], response);
+          done += file[1]; saved++;
+          show();
+        }
+      };
+      await Promise.all([next(), next(), next()]);
+      say('ប្រើ offline\nបានហើយ');
+      setTimeout(say, 6000);
+    } catch (error) {
+      // Lost connection: what is saved stays saved, the rest continues later.
+      say(error?.name === 'QuotaExceededError' ? 'iPhone អស់កន្លែង\nទុក offline មិនគ្រប់' : '');
+    } finally { busy = false; }
+  }
+  addEventListener('online', save);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) save(); });
+  navigator.serviceWorker.addEventListener('controllerchange', save);
+  setTimeout(save, 1500);
+})();
 </script></html>
