@@ -91,8 +91,8 @@ body:is([data-view="session"],[data-view="routine"],[data-view="plan"])>.shell{g
 .brand h1{font-family:"Google Sans",system-ui,sans-serif; font-size:25px; line-height:1; font-weight:600}
 .top .sp{flex:1}
 .top-actions{width:220px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;justify-content:flex-end;gap:8px}
-.top-actions>.ghost,.top-actions>.data-menu,.top-actions>.data-menu>summary{width:100%;min-width:0}
-.top-actions>.ghost,.top-actions>.data-menu>summary{display:flex;align-items:center;justify-content:center;min-height:38px;text-align:center}
+.top-actions>.ghost{width:100%;min-width:0}
+.top-actions>.ghost{display:flex;align-items:center;justify-content:center;min-height:38px;text-align:center}
 .ghost{border:1px solid var(--rule); padding:5px 11px; border-radius:3px; font-size:12.5px; color:var(--ink-2)}
 .ghost:hover{border-color:var(--ink-3); color:var(--ink)}
 
@@ -108,6 +108,13 @@ body:is([data-view="session"],[data-view="routine"],[data-view="plan"])>.shell{g
 .confirm-actions .confirm-cancel:hover{border-color:var(--ink-3);color:var(--ink);background:var(--surface-2)}
 .confirm-actions .confirm-accept{border:1px solid var(--carmine);color:#fff;background:var(--carmine);box-shadow:0 8px 18px color-mix(in srgb,var(--carmine) 26%,transparent)}
 .confirm-actions .confirm-accept:hover{background:var(--carmine-bright);border-color:var(--carmine-bright)}
+.data-choices{display:grid;gap:9px;margin-top:20px}
+.data-choices button{display:flex;align-items:center;gap:13px;width:100%;min-height:54px;padding:10px 16px;border:1px solid var(--glass-edge);border-radius:12px;background:rgba(255,255,255,.045);color:var(--ink);font-size:17px;font-weight:650;line-height:1.35;text-align:left}
+.data-choices button:hover{border-color:rgba(255,255,255,.43);background:rgba(255,255,255,.09)}
+.data-choices svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;color:var(--ink-2)}
+.data-choices .danger,.data-choices .danger svg{color:var(--carmine-bright)}
+@media (max-width:480px){.data-dialog .confirm-actions{grid-template-columns:1fr}}
+@media (max-height:440px) and (min-width:560px){.data-dialog{width:min(720px,100%);padding-block:18px}.data-choices{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}.data-choices button{gap:9px;padding:10px 12px;font-size:15px}.data-dialog .confirm-actions{margin-top:14px}}
 @keyframes confirm-fade{from{opacity:0}to{opacity:1}}
 @keyframes confirm-pop{from{opacity:0;transform:translateY(7px) scale(.985)}to{opacity:1;transform:none}}
 @media (max-width:480px){.confirm-dialog{padding:23px 20px 19px}.confirm-dialog h2{font-size:22px}.confirm-actions{display:grid;grid-template-columns:1fr 1fr}.confirm-actions button{min-width:0}}
@@ -738,11 +745,6 @@ button,summary,select,input{min-height:44px}
 input{min-width:0}
 input[aria-invalid="true"]{outline:2px solid var(--carmine)}
 .brand{flex-wrap:wrap}.top{flex-wrap:wrap}
-.data-menu{position:relative}.data-menu summary{cursor:pointer;display:flex;align-items:center}
-.data-menu>div{position:absolute;right:0;top:calc(100% + 7px);z-index:20;display:grid;gap:8px;width:min(300px,calc(100vw - 24px));padding:12px;background:var(--surface);border:1px solid var(--training-rule);border-radius:10px;box-shadow:0 18px 38px rgba(0,0,0,.32)}
-.data-menu[open]>summary{border-color:var(--carmine);color:var(--ink)}
-.data-menu>div button{min-height:44px;padding:8px 12px;text-align:left;color:var(--ink);font-size:14px;line-height:1.3;white-space:normal}
-.data-menu>div #resetbtn{color:var(--carmine-bright)}
 .save-status.error{position:fixed;bottom:12px;left:12px;right:12px;z-index:40;padding:12px;background:var(--carmine);color:white;border-radius:5px}
 .controls{flex-wrap:wrap}
 .session-date{font-size:12px;color:var(--ink-2)}
@@ -810,7 +812,7 @@ input[aria-invalid="true"]{outline:2px solid var(--carmine)}
  .edge-back-preview::-webkit-scrollbar{display:none}
  .edge-back-preview header.top{display:grid!important}
  .edge-back-preview[data-view="plan"] .top-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:150px;align-items:stretch}
- .edge-back-preview[data-view="plan"] .top-actions>.ghost,.edge-back-preview[data-view="plan"] .top-actions>.data-menu,.edge-back-preview[data-view="plan"] .top-actions>.data-menu>summary{width:100%;min-width:0}
+ .edge-back-preview[data-view="plan"] .top-actions>.ghost{width:100%;min-width:0}
  #app>.edge-back-drag,#app>.edge-back-release{position:relative;z-index:2;animation:none!important;background:var(--ground);box-shadow:-16px 0 28px rgba(0,0,0,.3);will-change:transform}
  #app>.edge-back-drag{transition:none!important}
  #app>.edge-back-release,.edge-back-preview.edge-back-release{transition:transform var(--edge-back-duration,.32s) cubic-bezier(.22,1,.36,1)}
@@ -821,9 +823,9 @@ input[aria-invalid="true"]{outline:2px solid var(--carmine)}
  header.top>.sp{display:none}
  .brand{width:auto;min-width:0}.brand h1{font-size:18px;white-space:nowrap}
  .top-actions{width:auto;min-width:0;gap:6px}
- .top-actions>.ghost,.top-actions>.data-menu>summary{min-height:38px;padding:5px 8px;font-size:13px}
+ .top-actions>.ghost{min-height:38px;padding:5px 8px;font-size:13px}
  body[data-view="plan"] .top-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:150px;align-items:stretch}
- body[data-view="plan"] .top-actions>.ghost,body[data-view="plan"] .top-actions>.data-menu,body[data-view="plan"] .top-actions>.data-menu>summary{width:100%;min-width:0}
+ body[data-view="plan"] .top-actions>.ghost{width:100%;min-width:0}
  .week-plan.plan{display:block;padding:14px 0 0;overflow:visible}
  .week-head{display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:center;gap:8px;margin-bottom:12px;padding:0}
  .week-head h2{min-width:0;font-size:clamp(22px,6.4vw,27px);line-height:1.12;overflow-wrap:anywhere}
@@ -964,14 +966,14 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
 .week-card.day .dmeta,.week-card .week-action{color:var(--training-card-ink)}
 .week-card .week-action{box-shadow:none;-webkit-backdrop-filter:blur(10px) saturate(130%);backdrop-filter:blur(10px) saturate(130%)}
 .next-week,.navrow .primary,.lifting-head-actions .primary,.routine-actions .routine-play,.weight-guide button:not(.weight-down),.confirm-actions .confirm-accept{border-color:rgba(255,174,181,.56);border-radius:12px;background:linear-gradient(160deg,#ff5964 0%,#df202f 48%,#b20c20 100%);color:#fff;box-shadow:0 9px 23px rgba(173,16,34,.24)}
-.ghost,.data-menu>summary,.playbtn,.navrow button:not(.primary),.routine-actions button:not(.routine-play),.confirm-actions .confirm-cancel,.weight-guide .weight-down{border-color:var(--glass-edge);border-radius:12px;background:var(--glass-fill);color:var(--ink-2);box-shadow:var(--glass-shadow)}
-.ghost:hover,.data-menu>summary:hover,.playbtn:hover,.navrow button:not(.primary):hover:not(:disabled){border-color:rgba(255,255,255,.43);color:var(--ink);background-color:rgba(49,60,80,.72)}
+.ghost,.playbtn,.navrow button:not(.primary),.routine-actions button:not(.routine-play),.confirm-actions .confirm-cancel,.weight-guide .weight-down{border-color:var(--glass-edge);border-radius:12px;background:var(--glass-fill);color:var(--ink-2);box-shadow:var(--glass-shadow)}
+.ghost:hover,.playbtn:hover,.navrow button:not(.primary):hover:not(:disabled){border-color:rgba(255,255,255,.43);color:var(--ink);background-color:rgba(49,60,80,.72)}
 .seg{border-color:var(--glass-edge);border-radius:12px;background:var(--glass-fill);box-shadow:var(--glass-shadow)}
 .seg button[aria-pressed="true"],.equipment-switch button[aria-pressed="true"]{border-radius:10px;background:linear-gradient(155deg,#ff4c59,#c81426);box-shadow:none}
 .routine-head .lab{border-color:color-mix(in srgb,var(--routine-accent-bright) 55%,var(--glass-edge));background:color-mix(in srgb,var(--routine-accent) 13%,rgba(37,46,63,.7));box-shadow:none}
 .lifting-toolbar #backbtn{border-radius:12px}
 .lifting-toolbar .session-day-tag,.routine-stretch .routine-head>.lab,.routine-cardio .routine-head>.lab{display:inline-flex;align-items:center;min-height:38px;padding:7px 10px;border:1px solid rgba(255,174,181,.56);border-radius:12px;background:linear-gradient(160deg,#ff5964 0%,#df202f 48%,#b20c20 100%);color:#fff;box-shadow:0 9px 23px rgba(173,16,34,.24);font-size:14px;font-weight:750;line-height:1.2;letter-spacing:0;white-space:nowrap}
-.routine-main,.plate,.homelead,.card,.tracker,.history-entry,.data-menu>div,.confirm-dialog{border:1px solid var(--glass-edge);border-radius:20px;background:var(--glass-fill);box-shadow:var(--glass-shadow)}
+.routine-main,.plate,.homelead,.card,.tracker,.history-entry,.confirm-dialog{border:1px solid var(--glass-edge);border-radius:20px;background:var(--glass-fill);box-shadow:var(--glass-shadow)}
 .homelead{background:linear-gradient(146deg,rgba(78,102,137,.54),rgba(18,29,46,.78) 48%,rgba(10,16,26,.86));color:var(--ink)}
 .plate{background:var(--plate)}
 .muscle-art-frame,.exercise-muscle-art{border-color:var(--glass-edge);border-radius:14px}
@@ -982,7 +984,7 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
 .lifting-list .routine-step.partial[aria-current="true"],.lifting-list .routine-step.complete[aria-current="true"]{--selected:var(--partial-accent,var(--routine-green));border-color:var(--selected);box-shadow:0 8px 22px -12px var(--selected)}
 .weight-guide{border-color:rgba(255,85,100,.53);border-radius:15px;background:linear-gradient(145deg,rgba(255,70,91,.13),rgba(36,32,44,.45) 45%,rgba(19,25,37,.62));box-shadow:inset 3px 0 var(--carmine-bright),0 9px 24px rgba(0,0,0,.15)}
 .rep-field,.history select{border-color:var(--glass-edge);border-radius:10px;background:var(--glass-fill);box-shadow:none}
-.data-menu>div,.confirm-dialog{-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%)}
+.confirm-dialog{background:linear-gradient(155deg,#222c3b,#141c29 60%)}
 .confirm-layer{background:rgba(4,8,15,.48);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .equipment-grid video{border:1px solid var(--glass-edge);border-radius:15px}
 .history{padding:22px;border:1px solid var(--glass-edge);border-radius:22px;background:var(--glass-fill);box-shadow:var(--glass-shadow)}
@@ -1072,7 +1074,7 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
  .lifting-copy>.weight-guide .weight-action-full{display:none}
  .lifting-copy>.weight-guide .weight-action-short{display:inline}
 }
-@media (prefers-reduced-transparency:reduce){.routine-main,.homelead,.card,.tracker,.history-entry,.data-menu>div,.confirm-dialog{background:#182130;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-reduced-transparency:reduce){.routine-main,.homelead,.card,.tracker,.history-entry,.confirm-dialog{background:#182130;-webkit-backdrop-filter:none;backdrop-filter:none}}
 /* Keep original anatomy colors inside the shared 16:9 frame. Desktop video
    and anatomy begin at the same grid edge, independent of tracker height. */
 .lifting-copy .muscle-art-frame{display:block;position:relative;flex-shrink:0;width:100%;height:auto;aspect-ratio:16/9;overflow:hidden;margin:0 0 12px;border:1px solid var(--carmine-bright);border-left:5px solid var(--carmine-bright);border-radius:14px;background:#303234;isolation:isolate;box-shadow:0 10px 28px rgba(0,0,0,.22)}
@@ -1456,11 +1458,10 @@ header.top{justify-content:flex-end}
  /* Title and the three buttons share one row; the title takes what is left. */
  .week-plan .week-head{grid-template-columns:minmax(0,1fr) auto;gap:8px}
  .week-plan .week-head h2{font-size:clamp(14px,calc((100vw - 222px)/7.6),26px);white-space:nowrap}
- .week-plan .week-head-actions{position:relative;justify-content:flex-end;gap:5px}
- .week-plan .week-head .data-menu{position:static}
+ .week-plan .week-head-actions{justify-content:flex-end;gap:5px}
  .week-plan .week-head .top-actions{display:flex;width:auto;gap:5px}
- .week-plan .week-head .top-actions>.ghost,.week-plan .week-head .top-actions>.data-menu,.week-plan .week-head .top-actions>.data-menu>summary{width:auto;white-space:nowrap}
- .week-plan .week-head .top-actions>.ghost,.week-plan .week-head .top-actions>.data-menu>summary,.week-plan .week-head-actions .next-week{width:auto;min-width:0;height:38px;min-height:38px;padding:3px 7px;font-size:clamp(12px,3.3vw,13px)}
+ .week-plan .week-head .top-actions>.ghost{width:auto;white-space:nowrap}
+ .week-plan .week-head .top-actions>.ghost,.week-plan .week-head-actions .next-week{width:auto;min-width:0;height:38px;min-height:38px;padding:3px 7px;font-size:clamp(12px,3.3vw,13px)}
 }
 </style>
 
@@ -1468,10 +1469,7 @@ header.top{justify-content:flex-end}
  <header class="top">
  <div class="top-actions">
  <button class="ghost" id="historybtn">ប្រវត្តិហាត់</button>
- <details class="data-menu"><summary class="ghost">ទិន្នន័យ</summary><div>
- <button class="ghost" id="exportbtn">ទាញយកច្បាប់បម្រុង</button>
- <button class="ghost" id="importbtn">នាំចូលច្បាប់បម្រុង</button>
- <button class="ghost" id="resetbtn">លុបកំណត់ត្រាទាំងអស់</button></div></details></div>
+ <button class="ghost" id="databtn" aria-haspopup="dialog">ទិន្នន័យ</button></div>
  <input type="file" id="importfile" accept="application/json,.json" hidden>
  </header>
  <main id="app"></main>
@@ -9127,14 +9125,13 @@ for(const day of PLAN){
  store.archiveVariantChanges(day.id,variants);
 }
 document.getElementById('historybtn').onclick=()=>{view=view==='history'?'plan':'history';render();};
-document.getElementById('exportbtn').onclick=()=>{
- document.querySelector('.data-menu').open=false;
+const exportData=()=>{
  const name='workout-backup-'+new Date().toISOString().slice(0,10)+'.json';
  if(window.WorkoutAndroid?.saveBackup){window.WorkoutAndroid.saveBackup(name,store.export());return;}
  const url=URL.createObjectURL(new Blob([store.export()],{type:'application/json'}));
  const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
-document.getElementById('importbtn').onclick=()=>{document.querySelector('.data-menu').open=false;document.getElementById('importfile').click();};
+const importData=()=>document.getElementById('importfile').click();
 document.getElementById('importfile').onchange=async e=>{
  const file=e.target.files[0];e.target.value='';if(!file)return;
  try {
@@ -9144,8 +9141,7 @@ document.getElementById('importfile').onchange=async e=>{
   store.import(text);view='history';render();await showNotice({title:'នាំចូលបានជោគជ័យ',message:'ប្រវត្តិហាត់ត្រូវបានបញ្ចូលរួចរាល់។'});
  }catch{await showNotice({title:'មិនអាចនាំចូលបាន',message:'សូមប្រើច្បាប់បម្រុងត្រឹមត្រូវ (មិនលើស 8 MB) និងពិនិត្យទំហំផ្ទុក browser។'});}
 };
-document.getElementById('resetbtn').onclick=async()=>{
- document.querySelector('.data-menu').open=false;
+const resetData=async()=>{
  if(!await askConfirm({label:'ទិន្នន័យ',title:'លុបកំណត់ត្រាទាំងអស់?',message:'ប្រវត្តិហាត់ និងកំណត់ត្រានឹងត្រូវលុប។ សូមទាញយកច្បាប់បម្រុងជាមុន ប្រសិនបើចង់រក្សាទុក។',accept:'លុបទាំងអស់'}))return;
  try{store.clear();view='plan';render();}catch{await showNotice({title:'មិនអាចលុបទិន្នន័យបាន',message:'សូមពិនិត្យទំហំផ្ទុក browser រួចសាកល្បងម្ដងទៀត។'});}
 };
@@ -9760,6 +9756,30 @@ function askConfirm({label='បញ្ជាក់',title,message,accept='បន�
   layer.querySelector('.confirm-accept').focus();
  });
 }
+// Same dialog as askConfirm, with one row per thing the user can do with the records.
+function openDataDialog() {
+ document.querySelector('.confirm-layer')?.remove();
+ const icon=path=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg>';
+ const choices=[
+  ['ទាញយកច្បាប់បម្រុង','M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14',exportData],
+  ['នាំចូលច្បាប់បម្រុង','M12 15V4M7.5 8.5L12 4l4.5 4.5M5 19.5h14',importData],
+  ['លុបកំណត់ត្រាទាំងអស់','M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5',resetData]];
+ const layer=document.createElement('div');
+ layer.className='confirm-layer';
+ layer.innerHTML='<section class="confirm-dialog data-dialog" role="dialog" aria-modal="true" aria-labelledby="confirm-title">'+
+  '<span class="lab">ទិន្នន័យ</span><h2 id="confirm-title">កំណត់ត្រាហាត់របស់អ្នក</h2><div class="data-choices">'+
+  choices.map(([label,path],i)=>'<button type="button"'+(i===2?' class="danger"':'')+'>'+icon(path)+'<span>'+label+'</span></button>').join('')+
+  '</div><div class="confirm-actions"><button class="confirm-cancel" type="button">បិទ</button></div></section>';
+ const close=()=>{layer.remove();document.removeEventListener('keydown',onKey,true);document.getElementById('databtn')?.focus({preventScroll:true});};
+ const onKey=e=>{if(e.key==='Escape'){e.preventDefault();close();}};
+ layer.addEventListener('click',e=>{if(e.target===layer)close();});
+ layer.querySelector('.confirm-cancel').onclick=close;
+ layer.querySelectorAll('.data-choices button').forEach((b,i)=>{b.onclick=()=>{close();choices[i][2]();};});
+ document.addEventListener('keydown',onKey,true);
+ document.body.append(layer);
+ layer.querySelector('.confirm-cancel').focus({preventScroll:true});
+}
+document.getElementById('databtn').onclick=openDataDialog;
 function showNotice({title,message}){return askConfirm({label:'ទិន្នន័យ',title,message,accept:'យល់ព្រម',cancel:''});}
 
 /* ═══ RENDER ═══ */
