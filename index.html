@@ -9258,6 +9258,8 @@ const topReps = target => {
 const CTL_ICONS={
  pause:'<path d="M8 5v14M16 5v14"/>',play:'<path d="M8 5.2v13.6L19 12z" fill="currentColor" stroke-width="2"/>',
  prev:'<path d="M19 12H5.5M11.5 5.5 5 12l6.5 6.5"/>',next:'<path d="M5 12h13.5M12.5 5.5 19 12l-6.5 6.5"/>',
+ // For pages whose list runs downwards.
+ up:'<path d="M12 19V5.5M5.5 11.5 12 5l6.5 6.5"/>',down:'<path d="M12 5v13.5M5.5 12.5 12 19l6.5-6.5"/>',
  again:'<path d="M5 12a7 7 0 1 0 2.3-5.2M7 3v4h4"/>',done:'<path d="M5 12.8l4.6 4.6L19 7.4"/>'
 };
 const ctlLabel=(icon,text,after)=>{
@@ -9511,9 +9513,9 @@ function routineView() {
   '<h3 class="video-exercise-title">'+esc(stepName)+(stepSide?'<span class="title-side">'+esc(stepSide)+'</span>':'')+'</h3></div>' +
   '<div class="routine-run guided-run"><div class="routine-clock'+(routine.left?'':' is-text')+'" id="routineclock">'+(routine.left?routineTime(routine.left):'រួចរាល់')+'</div>'+placeSwitch +
   '<div class="routine-progress"><i id="routinebar" style="width:'+progress.toFixed(1)+'%"></i></div>' +
-  '<div class="routine-actions"><button class="ctl" id="routineprev"'+(routine.step===0?' disabled':'')+'>'+ctlLabel('prev','មុន')+'</button>' +
+  '<div class="routine-actions"><button class="ctl" id="routineprev"'+(routine.step===0?' disabled':'')+'>'+ctlLabel('up','មុន')+'</button>' +
   '<button class="routine-play ctl ctl-go" id="routineplay" aria-pressed="'+routine.running+'">'+(routine.running?ctlLabel('pause','ផ្អាក'):ctlLabel('play','ចាប់ផ្ដើម'))+'</button>' +
-  '<button class="ctl" id="routinenext">'+(routine.step===data.steps.length-1?ctlLabel('done','បញ្ចប់'):ctlLabel('next','បន្ទាប់',true))+'</button></div></div>' +
+  '<button class="ctl" id="routinenext">'+(routine.step===data.steps.length-1?ctlLabel('done','បញ្ចប់'):ctlLabel('down','បន្ទាប់',true))+'</button></div></div>' +
   '<div class="routine-list step-list">'+list+'</div></article></div></section>';
 }
 function bindRoutine() {
