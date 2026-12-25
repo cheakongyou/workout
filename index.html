@@ -575,7 +575,7 @@ button:not(:disabled):active,.week-card:active{transform:scale(.975)}
 .lifting-main{grid-template-columns:minmax(0,1fr) clamp(260px,20vw,340px);min-height:500px}
 .lifting-main::before{display:none}
 .lifting-demo{min-height:0;align-self:start}
-:is(.lifting-demo,.guided-demo) .video-exercise-title{position:absolute;z-index:5;left:0;bottom:-3px;margin:0;color:#fff;font-size:min(calc(var(--demo-w,360px)*.08),calc(var(--demo-w,360px)*.95/var(--title-len,12)));font-weight:900;font-style:italic;line-height:1;letter-spacing:-.045em;white-space:nowrap;text-shadow:0 2px 10px rgba(0,0,0,.75),0 0 28px rgba(0,0,0,.55);pointer-events:none}
+:is(.lifting-demo,.guided-demo) .video-exercise-title{position:absolute;z-index:5;left:0;bottom:-3px;margin:0;color:#fff;font-size:calc(var(--demo-w,360px)*.056);font-weight:900;font-style:italic;line-height:1;letter-spacing:-.045em;white-space:nowrap;text-shadow:0 2px 10px rgba(0,0,0,.75),0 0 28px rgba(0,0,0,.55);pointer-events:none}
 .equipment-switch{display:flex;align-items:stretch;gap:0;overflow:hidden;border:1px solid var(--glass-edge);border-radius:12px;background:var(--glass-fill);box-shadow:var(--glass-shadow)}
 .equipment-switch button{min-height:38px;min-width:108px;padding:7px 14px;border:0;border-radius:11px;background:transparent;color:var(--ink-2);font-size:16px;font-weight:700;box-shadow:none}
 .equipment-switch button[aria-pressed="true"]{background:linear-gradient(155deg,#ff4c59,#c81426);color:#fff}
@@ -1264,9 +1264,16 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
 .lifting-demo :is(.movwrap,.tutorialwrap){background:transparent;border:0;border-radius:0}
 .lifting-demo .form-lesson{top:calc(var(--bleed-top,60px) + 8px);right:calc(var(--bleed-right) + 10px)}
 .routine-head,.lifting-copy,.guided-side,.guided-side>*,.guided-run,.lifting-run,.lifting-main>.lifting-list{position:relative;z-index:3}
+/* Names keep one size on every page, although the videos differ a little in width. */
+@media (min-width:1081px) and (min-height:501px){
+ :is(.lifting-demo,.guided-demo) .video-exercise-title{font-size:min(3.94vw,calc((100dvh - 270px)*.1))}
+}
+@media (min-width:1500px) and (min-height:501px){
+ :is(.lifting-demo,.guided-demo) .video-exercise-title{font-size:min(3.97vw,calc((100dvh - 195px)*.1))}
+}
 @media (max-width:700px), (max-height:500px) and (max-width:950px){
  .lifting-view,.guided-view{--edge:12px;--bleed-right:12px;padding-inline:var(--edge)}
- :is(.lifting-demo,.guided-demo) .video-exercise-title{font-size:min(calc(var(--demo-w,360px)*.098),calc(var(--demo-w,360px)*1.25/var(--title-len,12)))}
+ :is(.lifting-demo,.guided-demo) .video-exercise-title{font-size:calc(var(--demo-w,360px)*.0735)}
 }
 /* Step numbers: the same cut-corner plate on every page and screen size. */
 .routine-view .routine-list .routine-step{--step-number-accent:#8796aa;--plate:40px;--cut:7px}
@@ -9592,7 +9599,7 @@ function routineView() {
   '<div class="lifting-title"><h2>'+esc(data.title)+'</h2><p><span class="lifting-session-kind">'+esc(data.kind)+'<i aria-hidden="true">·</i></span><span class="lifting-focus">'+esc(data.focus)+'</span><span aria-hidden="true"> · </span><span class="lifting-exercise-count"><strong>'+data.steps.length+'</strong> ជំហាន</span></p></div></div></div></header>' +
   '<div class="routine-layout"><article class="routine-main guided-main">' +
   '<div class="routine-demo guided-demo"><div class="guided-stage"><video class="routine-video" data-flip="'+(flip?'true':'false')+'" src="'+esc(video)+'" autoplay muted loop playsinline preload="auto"></video></div>' +
-  '<h3 class="video-exercise-title" style="--title-len:'+Math.max(9,stepName.length)+'">'+esc(stepName)+(stepSide?'<span class="title-side">'+esc(stepSide)+'</span>':'')+'</h3></div>' +
+  '<h3 class="video-exercise-title">'+esc(stepName)+(stepSide?'<span class="title-side">'+esc(stepSide)+'</span>':'')+'</h3></div>' +
   '<div class="routine-run guided-run"><div class="routine-clock'+(routine.left?'':' is-text')+'" id="routineclock">'+(routine.left?routineTime(routine.left):'រួចរាល់')+'</div>'+placeSwitch +
   '<div class="routine-progress"><i id="routinebar" style="width:'+progress.toFixed(1)+'%"></i></div>' +
   '<div class="routine-actions"><button id="routineprev"'+(routine.step===0?' disabled':'')+'>← មុន</button>' +
@@ -9769,7 +9776,7 @@ function sessionView() {
     (ex.photo ? '<div class="shots" id="shots"><figure><img src="' + ex.photo[0] + '" alt="ទីតាំងចាប់ផ្ដើម"></figure><figure><img src="' + ex.photo[1] + '" alt="ទីតាំងចប់"></figure></div><div class="shotcap" id="shotcap">ចាប់ផ្ដើម</div>' : '') +
     (ex.mov ? '<div class="movwrap"><video id="mov" src="' + ex.mov + '" muted loop playsinline preload="metadata"></video></div>' : '') +
     (formVideo ? '<div class="tutorialwrap"><video id="tutorial" src="' + formVideo + '"'+(repeatedForm?' muted loop':'')+' playsinline preload="metadata"></video>' + formLesson + '</div>' : '') +
-    '<div class="poslab b"><b>ចប់</b><span>end</span></div></div><h3 class="video-exercise-title" style="--title-len:' + (exerciseDisplayName(ex) + sideName(item)).length + '">' + esc(exerciseDisplayName(ex) + sideName(item)) + '</h3></div>' +
+    '<div class="poslab b"><b>ចប់</b><span>end</span></div></div><h3 class="video-exercise-title">' + esc(exerciseDisplayName(ex) + sideName(item)) + '</h3></div>' +
    '<div class="routine-copy lifting-copy' + (item.sides?' paired-copy':'') + '">' +
     '<div class="exercise-intro">'+mobilePlay+'</div><div class="muscle-art-frame"><img decoding="sync" class="exercise-muscle-art muscle-' + muscleVisual[1] + ' muscle-art-' + muscleVisual[0] + '" src="' + esc(MUSCLE_ART[muscleVisual[0]] || '') + '" alt="សាច់ដុំគោលដៅ: ' + esc(ex.target_km || '') + '"><span class="muscle-art-label">' + esc(ex.target_km || '') + '</span></div>' + weightGuide +
     '<div class="tracker'+(item.sides?' paired-tracker':'')+'"><div class="thead"><span class="lab">កត់ត្រា</span><span class="prescribe">' + item.sets + ' × ' + esc(prescribedReps) + (item.sides?' /ម្ខាង':'') + '</span></div><div class="tracker-sets">' + rows +
