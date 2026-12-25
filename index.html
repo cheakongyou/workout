@@ -497,11 +497,12 @@ button:not(:disabled):active,.week-card:active{transform:scale(.975)}
 .setrow input{width:100%;min-width:0;background:transparent;border:0;outline:0;padding:6px 4px 6px 10px;font-family:"Google Sans",system-ui,sans-serif;font-size:14px;color:var(--ink);text-align:center}
 .setrow input::placeholder{color:var(--ink-3)}
 .rep-field span{padding-right:10px;color:var(--ink-3);font-size:11px;font-weight:650}
-.tick-btn{position:relative;width:34px;height:34px;border:1.5px solid var(--carmine-bright);border-radius:50%;display:grid;place-items:center;color:var(--carmine-bright);background:color-mix(in srgb,var(--carmine) 12%,transparent);font-size:0;font-weight:800;box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--carmine) 7%,transparent);transition:transform .13s,background .13s,border-color .13s,color .13s}
-.tick-btn::before{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.72;transform:translate(-50%,-50%)}
-.tick-btn:hover{background:var(--carmine);border-color:var(--carmine-bright);color:#fff;transform:scale(1.04)}
-.tick-btn[aria-pressed="true"]{background:#20CF78;border-color:#72F2B2;color:#071A10;box-shadow:0 0 0 3px rgba(32,207,120,.2)}
-.tick-btn[aria-pressed="true"]::before{content:"✓";width:auto;height:auto;background:none;font-size:19px;line-height:1;opacity:1}
+/* Set check: a quiet box with a faint tick until it is done, then solid green. */
+.tick-btn{position:relative;width:34px;height:34px;padding:0;border:1.5px solid #4d5c70;border-radius:28%;display:grid;place-items:center;color:#66768c;background:#17212e;font-size:0;box-shadow:none;transition:transform .13s,background .16s,border-color .16s,color .16s,box-shadow .16s}
+.tick-btn::before{content:"";position:absolute;inset:19%;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.8l4.6 4.6L19 7.4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.8l4.6 4.6L19 7.4'/%3E%3C/svg%3E") center/contain no-repeat}
+.tick-btn:hover{border-color:#3fdc8d;color:#3fdc8d}
+.tick-btn:active{transform:scale(.94)}
+.tick-btn[aria-pressed="true"]{border-color:#4be79b;background:linear-gradient(145deg,#3fe293,#17b365);color:#05230f;box-shadow:0 5px 14px -6px rgba(32,207,120,.75)}
 
 /* ── guided warm-up, recovery and cardio routines ──────────────── */
 .routine-view{min-height:0;overflow:auto;padding:10px 0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:10px}
