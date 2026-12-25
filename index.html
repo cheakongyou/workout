@@ -10649,9 +10649,8 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
           const picture = demo.getBoundingClientRect().bottom - page.getBoundingClientRect().top;
           page.style.setProperty('--step-fit', (picture - 24 - 6 * (steps.length - 1)) / steps.length + 'px');
           const length = last.offsetTop + last.offsetHeight - steps[0].offsetTop;
-          // 16px below the exact middle: the picture's top is dark behind the header, so it looks centred there.
-          const middle = (page.getBoundingClientRect().top + demo.getBoundingClientRect().bottom) / 2 - start + 16;
-          page.style.setProperty('--list-offset', Math.floor(Math.max(0, Math.min(middle - length / 2, height - length))) + 'px');
+          // Midway between the top row of buttons and the bottom one: equal room above and below.
+          page.style.setProperty('--list-offset', Math.floor(Math.max(0, (height - length) / 2)) + 'px');
         }
       }
     };
