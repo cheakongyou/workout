@@ -10367,17 +10367,19 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
     // the buttons below. Phones and computers share this look.
     const phone = matchMedia('(max-width:700px), (max-height:500px) and (max-width:950px)');
     const picture = document.createElement('canvas');
-    // In this clip the head reaches the very top of the frame, so the wall above it is
+    // In these clips the head reaches the very top of the frame, so the wall above it is
     // painted from a strip of the same shot taken while the head is lower.
-    const bareWall = /\/reverse-lunge\.mp4/.test(video.currentSrc || video.src) ? new Image() : null;
-    if (bareWall) bareWall.src = 'data:image/webp;base64,UklGRkYDAABXRUJQVlA4IDoDAADwFACdASrAAw4APj0ejkSiIaGSKgRQIAPEtIOL9JjwI5KYHqczFwwS0J+yvon766KQsCfsO+MuzbWL/Qwc71I7M/DlnRv3qkdeWJ0epXv5HlRUl6vEEu862Yn5j1U4JKnY0F47hT6suyhOl6aC/JHwhac1UimxowZNmOHVN6Rlg+nnkeuVTCTpjuqxxz6XFIl+zRrvwT4+ZDdru/54T5Dk1tD/VCu5Znf9W43sofdngAD+/kthAMi//Q2/+SOP/lX/zp8o4dUf+OXrYpMpaZW6NMhH9BsvTpp6hNz5n4uXQPCosK37ROrh9x/+XG6WU/wLIVJJSuTI8kNzpRBlRzpvu/Q2hqPZ+XFovx/lbJTYNGSGwsaZ+JSkXELy02y7Sw6Hz2ZYpG0LoflsEamz0upCJOWSIJP+tm0mMyDb+gurYLjbnkWQS2FLh8HJ+PKjofM9SwLpp7GrE++Cj6dU6SrLkSqxYxs/XhK+AXhKxt/7+ynU/i2VrWP8nyChStlmRe3urjfHKQ7y59lOuRzmbzzW3dNeBL1j1E376Il2zg4Ibr89MljogS9yUyYOinfCT9EB9lAfeVYANknKQMhj3H0nOIr+e7w+ItrxzEX6c99Z96RLj03P8124QCJjh5GexUXQpXRS2XLO64x3HVbjE9hr098BDWfPWOyv5YzlvUi52KCzPNmMnobOJAlTNYzoJBFjJF6lrQYUOJsjO6qim3nk0pgMTyYFIpGJqXzJHuYzAYbhrlsro+sKyGM+2E8UI65QHSpafGmLKCe3ALQQUI3t990HEYh7ChGSA8y1zNBj2/G2keWXBo6XlrkTSRyDrVjwzW3V2DdeotNr4u/WXOA6Dl3V+MdM21vL3j7OtoKxDG5bVgfIxjvm3idvfdfiqxYIjCq4SV545Z78Xad50xyMQ2XTpFWVJhb0MToiYU4f3YuA8rzrH9RI8PJWm5jaCQaSI0eTYLdYZjJWFytriZ18xDjNgFpLLN0HcZHgNcpDeUFdwM7tfNp96GO1seNtajb99g/UfLACVK9pyGGJQQLcoGJ6550hJRSKlEkVewB96SK326v+4307UmsyzNx6XTF7gjF2nIUkgAAA';
+    const walls = {
+      'reverse-lunge': 'data:image/webp;base64,UklGRkYDAABXRUJQVlA4IDoDAADwFACdASrAAw4APj0ejkSiIaGSKgRQIAPEtIOL9JjwI5KYHqczFwwS0J+yvon766KQsCfsO+MuzbWL/Qwc71I7M/DlnRv3qkdeWJ0epXv5HlRUl6vEEu862Yn5j1U4JKnY0F47hT6suyhOl6aC/JHwhac1UimxowZNmOHVN6Rlg+nnkeuVTCTpjuqxxz6XFIl+zRrvwT4+ZDdru/54T5Dk1tD/VCu5Znf9W43sofdngAD+/kthAMi//Q2/+SOP/lX/zp8o4dUf+OXrYpMpaZW6NMhH9BsvTpp6hNz5n4uXQPCosK37ROrh9x/+XG6WU/wLIVJJSuTI8kNzpRBlRzpvu/Q2hqPZ+XFovx/lbJTYNGSGwsaZ+JSkXELy02y7Sw6Hz2ZYpG0LoflsEamz0upCJOWSIJP+tm0mMyDb+gurYLjbnkWQS2FLh8HJ+PKjofM9SwLpp7GrE++Cj6dU6SrLkSqxYxs/XhK+AXhKxt/7+ynU/i2VrWP8nyChStlmRe3urjfHKQ7y59lOuRzmbzzW3dNeBL1j1E376Il2zg4Ibr89MljogS9yUyYOinfCT9EB9lAfeVYANknKQMhj3H0nOIr+e7w+ItrxzEX6c99Z96RLj03P8124QCJjh5GexUXQpXRS2XLO64x3HVbjE9hr098BDWfPWOyv5YzlvUi52KCzPNmMnobOJAlTNYzoJBFjJF6lrQYUOJsjO6qim3nk0pgMTyYFIpGJqXzJHuYzAYbhrlsro+sKyGM+2E8UI65QHSpafGmLKCe3ALQQUI3t990HEYh7ChGSA8y1zNBj2/G2keWXBo6XlrkTSRyDrVjwzW3V2DdeotNr4u/WXOA6Dl3V+MdM21vL3j7OtoKxDG5bVgfIxjvm3idvfdfiqxYIjCq4SV545Z78Xad50xyMQ2XTpFWVJhb0MToiYU4f3YuA8rzrH9RI8PJWm5jaCQaSI0eTYLdYZjJWFytriZ18xDjNgFpLLN0HcZHgNcpDeUFdwM7tfNp96GO1seNtajb99g/UfLACVK9pyGGJQQLcoGJ6550hJRSKlEkVewB96SK326v+4307UmsyzNx6XTF7gjF2nIUkgAAA',
+      'calf-raise': 'data:image/webp;base64,UklGRuQBAABXRUJQVlA4INgBAACQDwCdASqABw4APm02mUkkIyghI11YOQANiWlu3V45A0RLV1p/6mChG2Kxe/zi1leTNMPaWEL6tW3/1lG9ErZSMiB20Hpn1ugCi/H6XgyS3v+aImR48R8MCvNgVbH9UjHiNJGHOSg5K3v+aIlrGPEaSMeI0kY8RpIx4jRuiD4X0yEaKKwAAP77IYA51sLFiJSKQ1ChGMp3w1Yi951nUT5xp3q+uPq5SlwdyhgoFyPX37Fujnb0M7J6nX5tntXQV3i7hz74j8fPNEU/QcKDt+X8E9ijIEj/fClE30A32tDFnFMfVGddfQ+DB5Ty++Y97kifn7P2qm7azYAUNjuulNh/J5njs59tleMTSYaphG9GPmbNdtP0aFS4ynltpc7sVpkLKkt81N6umUj1Nx6Prv0nT0Ib4Fdkpiev97pMSXLEub6TPI4sBQC0yrujAfe9XWO+diO7mQ9HOQqmD5lIWRGLEZG0qDHJhMCW/s8Fw+c9z36yURf0HZPAmIG+AobMAANCk2zmBElEWaVEXrzGJUmS8K8/zCSODUZcjddxtuq/yqbKHrYnnSU5C1wLYG8gB24mdJHDyQM1SBSYGnBdcNnW5QNOS7/o+6TrDZri6uLfIzanF0XPTAAA'
+    };
+    const wall = walls[/\/([\w-]+)\.mp4/.exec(video.currentSrc || video.src)?.[1]];
+    const bareWall = wall ? new Image() : null;
+    if (bareWall) bareWall.src = wall;
     const drawScene = (context, source, sourceWidth, sourceHeight, width, fullHeight) => {
       const under = Math.round((demo.floorBleed ?? 60) * (window.devicePixelRatio || 1)), height = fullHeight - under;
       const below = phone.matches ? height : Math.round(demo.clientHeight * (window.devicePixelRatio || 1));
-      // Calf Raise is filmed from the chest down: there is no bare wall above it to continue,
-      // so its picture is made larger and fills the space behind the header itself.
-      const fromChest = /calf-raise/.test(video.currentSrc || video.src);
-      const pictureHeight = fromChest ? height : Math.min(height, below, Math.round(width * 9 / 16));
+      const pictureHeight = Math.min(height, below, Math.round(width * 9 / 16));
       const top = height - pictureHeight;
       const side = Math.max(0, Math.floor((width - pictureHeight * 16 / 9) / 2)), pictureWidth = width - side * 2;
       const scale = Math.max(pictureWidth / sourceWidth, pictureHeight / sourceHeight);
