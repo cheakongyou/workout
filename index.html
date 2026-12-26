@@ -1406,7 +1406,7 @@ header.top{justify-content:flex-end}
    count under the feet. The exercise names are on the day's own page. */
 @media (min-width:701px) and (min-height:501px), (min-width:951px){
  /* A tall window gets no taller cards than the figures can fill. */
- .week-plan .week-grid.week-grid{--name-h:calc(2.6vw*1.3 + 1.6vw*1.35 + 1.05vw*1.45 + 38px);height:100%;max-height:max(600px,calc(42vw + 88px));align-self:center}
+ .week-plan .week-grid.week-grid{--box-h:max(60px,calc(3.1vw + 12px));--foot:calc(var(--box-h) + 28px);--name-h:calc(2.6vw*1.3 + 1.6vw*1.35 + 1.05vw*1.45 + 38px);height:100%;max-height:max(600px,calc(42vw + var(--foot)));align-self:center}
  .week-grid .week-card.week-card.week-card{padding:16px 16px 16px;background:#0e1013}
  .week-grid .week-card.week-card .dnum.dnum{font-size:max(26px,2.6vw);line-height:1.3}
  .week-grid .week-card .week-list{display:none}
@@ -1416,10 +1416,10 @@ header.top{justify-content:flex-end}
  .week-grid .week-card.day .dname,.week-grid .week-card.restday .restname{max-width:none;margin-top:2px;font-size:clamp(17px,calc(1.9vw - 6.9px),40px);line-height:1.35}
  .week-grid .week-card.day .dfocus,.week-grid .week-card.restday .note{max-width:none;margin-top:3px;font-size:clamp(14px,1.02vw,24px);line-height:1.45}
  .week-grid .week-card.week-card .muscleart-frame{inset:0;width:auto;background:none;container-type:size}
- .week-grid .week-card.week-card.week-card .muscleart-card{--h:min(282cqw,calc((100cqh - 88px - var(--name-h) - 14px)/.79));inset:auto auto max(18px,calc(88px - var(--h)*.08)) 50%;width:auto;height:var(--h);max-width:none;object-fit:fill;filter:none;transform:translateX(-50%);-webkit-mask-image:linear-gradient(#0000,#000 14%,#000 90%,#0000),linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000);-webkit-mask-composite:source-in;mask-image:linear-gradient(#0000,#000 14%,#000 90%,#0000),linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000);mask-composite:intersect}
+ .week-grid .week-card.week-card.week-card .muscleart-card{--h:min(282cqw,calc((100cqh - var(--foot) - var(--name-h) - 14px)/.79));inset:auto auto max(18px,calc(var(--foot) - var(--h)*.08)) 50%;width:auto;height:var(--h);max-width:none;object-fit:fill;filter:none;transform:translateX(-50%);-webkit-mask-image:linear-gradient(#0000,#000 14%,#000 90%,#0000),linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000);-webkit-mask-composite:source-in;mask-image:linear-gradient(#0000,#000 14%,#000 90%,#0000),linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000);mask-composite:intersect}
  .week-grid .week-card.week-card.cardio-card .muscleart-card{transform:translateX(-46.5%)}
- .week-grid .week-card.week-card :is(.dmeta,.week-action){min-height:60px;margin-top:auto;padding:4px 6px;border-radius:14px;font-size:clamp(15px,1vw,24px);line-height:1.3}
- .week-grid .week-card.day .done{margin-top:0;font-size:clamp(11.5px,.84vw,20px);white-space:nowrap}
+ .week-grid .week-card.week-card :is(.dmeta,.week-action){min-height:var(--box-h);margin-top:auto;padding:4px 6px;border-radius:14px;font-size:clamp(17px,1.3vw,32px);line-height:1.3}
+ .week-grid .week-card.day .done{margin-top:0;font-size:clamp(13px,1.08vw,26px);white-space:nowrap}
 }
 /* Side column: the picture takes what the two boxes do not need, and the boxes share the
    rest evenly up to a height that still looks compact. */
