@@ -154,7 +154,7 @@ body:is([data-view="session"],[data-view="routine"],[data-view="plan"])>.shell{g
 .day .dfocus{font-size:15px; color:#A7ABB3; line-height:1.5; margin-top:9px; max-width:20ch}
 .day .dmeta{margin-top:auto; padding:7px 11px; border:1px solid #343A42; border-radius:999px;
  font-family:"Google Sans",system-ui,sans-serif; font-size:13px; color:#AEB3BA; background:rgba(255,255,255,.035)}
-.day .done{display:block; color:#3ddc8e; margin-top:3px}
+.day .done{display:block; color:#c9ffe0; margin-top:3px}
 .muscleart-frame{position:absolute; z-index:1; right:1.5%; top:0; bottom:-1%; width:49%; height:auto; overflow:hidden; pointer-events:none; background:var(--training-card-bg)}
 .muscleart-backdrop{display:none}
 .muscleart-frame::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none}
@@ -193,6 +193,10 @@ body:is([data-view="session"],[data-view="routine"],[data-view="plan"])>.shell{g
 .week-card :is(.dfocus,.note) i{font-style:normal}
 .week-card.day .dfocus{font-size:clamp(15px,1.05vw,19px);line-height:1.45;margin-top:9px;max-width:100%;color:var(--training-card-muted)}
 .week-card.day .dmeta{position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:43px;margin-top:14px;padding:7px 10px;border-color:color-mix(in srgb,var(--carmine-bright) 52%,transparent);border-radius:8px;background:color-mix(in srgb,var(--carmine) 12%,transparent);color:var(--training-action-ink);font-size:14px;font-weight:700;text-align:center}
+ /* The box fills from the left with the share of this week's sets that are done. */
+ .week-card.day .dmeta{overflow:hidden}
+ .week-card.week-card.day .dmeta[style*="--done"]{border-color:#2a9a63}
+ .week-card.day .dmeta::before{content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:var(--done,0%);background:#17794a}
 .week-card.day .done{position:relative;margin-top:1px;font-size:1em;font-weight:800}
 .week-card.day.work .muscleart-frame{right:-5%;width:110%}
 .week-card.day.work .muscleart-card{filter:drop-shadow(0 9px 10px rgba(0,0,0,.36));image-rendering:auto}
@@ -9245,6 +9249,8 @@ document.addEventListener('input',event=>{
 document.addEventListener('compositionend',event=>{
  if(event.target.type==='text')event.target.dispatchEvent(new Event('input',{bubbles:true}));
 },true);
+// How much of the box on a home card is filled.
+const doneShare=(done,total)=>Math.min(100,done/total*100).toFixed(1)+'%';
 // Sets done this week on a home card: the number alone, with the words for screen readers.
 const setsDone=(done,total)=>'<span aria-hidden="true">'+done+'/'+total+'</span><span class="ctl-word">បានធ្វើ '+done+'/'+total+' set</span>';
 // The highest number a rep target asks for: "8–12" gives 12, "45 វិនាទី" gives 45.
@@ -9446,7 +9452,7 @@ function planView() {
   const displayNames=compactSideNames(day.items.map(it=>exerciseDisplayName(exerciseFor(day,it))+sideName(it)));
   cards.push('<button class="week-card day work" data-week="' + String(i + 1).padStart(2,'0') + '" data-day="' + w.day + '"><span class="day-copy">' +
     '<span class="dnum">ថ្ងៃ ' + (i + 1) + '</span><span class="dname">' + esc(day.name_km) + '</span>' +
-   '<span class="dfocus">' + focusWords(day.focus_km) + '</span><span class="dmeta">' + displayNames.length + ' លំហាត់' +
+   '<span class="dfocus">' + focusWords(day.focus_km) + '</span><span class="dmeta"' + (p.n ? ' style="--done:' + doneShare(p.n,p.t) + '"' : '') + '>' + displayNames.length + ' លំហាត់' +
    (p.n ? '<span class="done">' + setsDone(p.n,p.t) + '</span>' : '') + '</span>'+weekExerciseList(displayNames)+'</span>' +
    weekMuscleArt(mapKinds[w.day] || 'upper-a')+'</button>');
  });
@@ -10139,8 +10145,8 @@ function edgeBackPreview(){
   let label=meta.querySelector('.done');
   if(done){
    if(!label){label=document.createElement('span');label.className='done';meta.append(label);}
-   label.innerHTML=setsDone(done,total);
-  }else label?.remove();
+   label.innerHTML=setsDone(done,total);meta.style.setProperty('--done',doneShare(done,total));
+  }else{label?.remove();meta.style.removeProperty('--done');}
  });
  preview.append(main);
  if(target==='plan')main.querySelector('.week-head-actions')?.prepend(document.querySelector('.top-actions').cloneNode(true));
