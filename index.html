@@ -154,7 +154,7 @@ body:is([data-view="session"],[data-view="routine"],[data-view="plan"])>.shell{g
 .day .dfocus{font-size:15px; color:#A7ABB3; line-height:1.5; margin-top:9px; max-width:20ch}
 .day .dmeta{margin-top:auto; padding:7px 11px; border:1px solid #343A42; border-radius:999px;
  font-family:"Google Sans",system-ui,sans-serif; font-size:13px; color:#AEB3BA; background:rgba(255,255,255,.035)}
-.day .done{display:block; color:#c9ffe0; margin-top:3px}
+.day .done{display:block; color:#fff; margin-top:3px}
 .muscleart-frame{position:absolute; z-index:1; right:1.5%; top:0; bottom:-1%; width:49%; height:auto; overflow:hidden; pointer-events:none; background:var(--training-card-bg)}
 .muscleart-backdrop{display:none}
 .muscleart-frame::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none}
@@ -195,8 +195,8 @@ body:is([data-view="session"],[data-view="routine"],[data-view="plan"])>.shell{g
 .week-card.day .dmeta{position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:43px;margin-top:14px;padding:7px 10px;border-color:color-mix(in srgb,var(--carmine-bright) 52%,transparent);border-radius:8px;background:color-mix(in srgb,var(--carmine) 12%,transparent);color:var(--training-action-ink);font-size:14px;font-weight:700;text-align:center}
  /* The box fills from the left with the share of this week's sets that are done. */
  .week-card.day .dmeta{overflow:hidden}
- .week-card.week-card.day .dmeta[style*="--done"]{border-color:#2a9a63}
- .week-card.day .dmeta::before{content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:var(--done,0%);background:#17794a}
+ .week-card.week-card.day .dmeta[style*="--done"]{border-color:#d8283c;background:#2a1015}
+ .week-card.day .dmeta::before{content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:var(--done,0%);background:linear-gradient(90deg,#8e1220,#c81a2e)}
 .week-card.day .done{position:relative;margin-top:1px;font-size:1em;font-weight:800}
 .week-card.day.work .muscleart-frame{right:-5%;width:110%}
 .week-card.day.work .muscleart-card{filter:drop-shadow(0 9px 10px rgba(0,0,0,.36));image-rendering:auto}
