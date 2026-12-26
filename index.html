@@ -154,7 +154,7 @@ body:is([data-view="session"],[data-view="routine"],[data-view="plan"])>.shell{g
 .day .dfocus{font-size:15px; color:#A7ABB3; line-height:1.5; margin-top:9px; max-width:20ch}
 .day .dmeta{margin-top:auto; padding:7px 11px; border:1px solid #343A42; border-radius:999px;
  font-family:"Google Sans",system-ui,sans-serif; font-size:13px; color:#AEB3BA; background:rgba(255,255,255,.035)}
-.day .done{display:block; color:#67C99A; margin-top:3px}
+.day .done{display:block; color:#3ddc8e; margin-top:3px}
 .muscleart-frame{position:absolute; z-index:1; right:1.5%; top:0; bottom:-1%; width:49%; height:auto; overflow:hidden; pointer-events:none; background:var(--training-card-bg)}
 .muscleart-backdrop{display:none}
 .muscleart-frame::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none}
@@ -193,7 +193,7 @@ body:is([data-view="session"],[data-view="routine"],[data-view="plan"])>.shell{g
 .week-card :is(.dfocus,.note) i{font-style:normal}
 .week-card.day .dfocus{font-size:clamp(15px,1.05vw,19px);line-height:1.45;margin-top:9px;max-width:100%;color:var(--training-card-muted)}
 .week-card.day .dmeta{position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:43px;margin-top:14px;padding:7px 10px;border-color:color-mix(in srgb,var(--carmine-bright) 52%,transparent);border-radius:8px;background:color-mix(in srgb,var(--carmine) 12%,transparent);color:var(--training-action-ink);font-size:14px;font-weight:700;text-align:center}
-.week-card.day .done{margin-top:1px;font-size:11px;font-weight:600}
+.week-card.day .done{position:relative;margin-top:1px;font-size:1em;font-weight:800}
 .week-card.day.work .muscleart-frame{right:-5%;width:110%}
 .week-card.day.work .muscleart-card{filter:drop-shadow(0 9px 10px rgba(0,0,0,.36));image-rendering:auto}
 .week-card.day.work:hover .muscleart-card{transform:scale(1.025)}
@@ -1113,7 +1113,7 @@ header.top{justify-content:flex-end}
  .week-grid .week-card :is(.dfocus,.note) span{display:block}
  .week-grid .week-card :is(.dfocus,.note) i{display:none}
  .week-grid .week-card.day .dmeta,.week-grid .week-card .week-action{width:auto;min-width:84px;min-height:34px;padding:3px 9px;font-size:15px;line-height:1.3}
- .week-grid .week-card.day .done{font-size:12px;white-space:nowrap}
+ .week-grid .week-card.day .done{margin:0;white-space:nowrap}
  /* The figure fills the card from just under the top edge to just above the bottom one;
     on a narrow or tall card it stays smaller so that it clears the day's name. */
  .week-grid .week-card .muscleart-frame{inset:0;width:auto;container-type:size}
@@ -1135,7 +1135,6 @@ header.top{justify-content:flex-end}
  .week-grid .week-card.day .dfocus,.week-grid .week-card.restday:not(.rest-card) .note{font-size:14px;line-height:1.2}
  .week-grid .week-card.day .dmeta,.week-grid .week-card .week-action{min-height:30px;font-size:13px}
  .week-grid .week-card.day .dmeta{flex-direction:row;gap:6px;white-space:nowrap}
- .week-grid .week-card.day .done{margin:0;font-size:11px}
 }
 /* A touch leaves its hover behind; without this the last card tapped kept another edge. */
 @media (hover:none){.week-grid .week-card.week-card.week-card:hover{border-color:var(--card-edge);outline:none;filter:none;box-shadow:var(--training-card-shadow)}}
@@ -1148,7 +1147,6 @@ header.top{justify-content:flex-end}
  .week-grid .week-card.day .dname,.week-grid .week-card.restday .restname{max-width:100px;margin-top:4px;font-size:15px;line-height:1.2}
  .week-grid .week-card.day .dfocus,.week-grid .week-card.restday .note{margin-top:2px;font-size:13.5px;line-height:1.22}
  .week-grid .week-card.day .dmeta,.week-grid .week-card .week-action{flex-direction:row;gap:6px;min-width:78px;min-height:26px;padding:2px 8px;font-size:12px;white-space:nowrap}
- .week-grid .week-card.day .done{margin:0}
  .week-grid .week-card.rest-card{padding:0 12px}
  .week-grid .week-card.rest-card .note{font-size:14.5px}
 }
@@ -1406,7 +1404,7 @@ header.top{justify-content:flex-end}
    count under the feet. The exercise names are on the day's own page. */
 @media (min-width:701px) and (min-height:501px), (min-width:951px){
  /* A tall window gets no taller cards than the figures can fill. */
- .week-plan .week-grid.week-grid{--box-h:max(60px,calc(3.1vw + 12px));--foot:calc(var(--box-h) + 28px);--name-h:calc(2.6vw*1.3 + 1.6vw*1.35 + 1.05vw*1.45 + 38px);height:100%;max-height:max(600px,calc(42vw + var(--foot)));align-self:center}
+ .week-plan .week-grid.week-grid{--box-h:max(60px,calc(3.4vw + 10px));--foot:calc(var(--box-h) + 28px);--name-h:calc(2.6vw*1.3 + 1.6vw*1.35 + 1.05vw*1.45 + 38px);height:100%;max-height:max(600px,calc(42vw + var(--foot)));align-self:center}
  .week-grid .week-card.week-card.week-card{padding:16px 16px 16px;background:#0e1013}
  .week-grid .week-card.week-card .dnum.dnum{font-size:max(26px,2.6vw);line-height:1.3}
  .week-grid .week-card .week-list{display:none}
@@ -1419,7 +1417,7 @@ header.top{justify-content:flex-end}
  .week-grid .week-card.week-card.week-card .muscleart-card{--h:min(282cqw,calc((100cqh - var(--foot) - var(--name-h) - 14px)/.79));inset:auto auto max(18px,calc(var(--foot) - var(--h)*.08)) 50%;width:auto;height:var(--h);max-width:none;object-fit:fill;filter:none;transform:translateX(-50%);-webkit-mask-image:linear-gradient(#0000,#000 14%,#000 90%,#0000),linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000);-webkit-mask-composite:source-in;mask-image:linear-gradient(#0000,#000 14%,#000 90%,#0000),linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000);mask-composite:intersect}
  .week-grid .week-card.week-card.cardio-card .muscleart-card{transform:translateX(-46.5%)}
  .week-grid .week-card.week-card :is(.dmeta,.week-action){min-height:var(--box-h);margin-top:auto;padding:4px 6px;border-radius:14px;font-size:clamp(17px,1.3vw,32px);line-height:1.3}
- .week-grid .week-card.day .done{margin-top:0;font-size:clamp(13px,1.08vw,26px);white-space:nowrap}
+ .week-grid .week-card.day .done{margin-top:0;white-space:nowrap}
 }
 /* Side column: the picture takes what the two boxes do not need, and the boxes share the
    rest evenly up to a height that still looks compact. */
@@ -9247,6 +9245,8 @@ document.addEventListener('input',event=>{
 document.addEventListener('compositionend',event=>{
  if(event.target.type==='text')event.target.dispatchEvent(new Event('input',{bubbles:true}));
 },true);
+// Sets done this week on a home card: the number alone, with the words for screen readers.
+const setsDone=(done,total)=>'<span aria-hidden="true">'+done+'/'+total+'</span><span class="ctl-word">បានធ្វើ '+done+'/'+total+' set</span>';
 // The highest number a rep target asks for: "8–12" gives 12, "45 វិនាទី" gives 45.
 const topReps = target => {
  const range=latinDigits(String(target)).match(/^\s*(\d+)(?:\s*[–-]\s*(\d+))?/);
@@ -9447,7 +9447,7 @@ function planView() {
   cards.push('<button class="week-card day work" data-week="' + String(i + 1).padStart(2,'0') + '" data-day="' + w.day + '"><span class="day-copy">' +
     '<span class="dnum">ថ្ងៃ ' + (i + 1) + '</span><span class="dname">' + esc(day.name_km) + '</span>' +
    '<span class="dfocus">' + focusWords(day.focus_km) + '</span><span class="dmeta">' + displayNames.length + ' លំហាត់' +
-   (p.n ? '<span class="done">បានធ្វើ ' + p.n + '/' + p.t + ' set</span>' : '') + '</span>'+weekExerciseList(displayNames)+'</span>' +
+   (p.n ? '<span class="done">' + setsDone(p.n,p.t) + '</span>' : '') + '</span>'+weekExerciseList(displayNames)+'</span>' +
    weekMuscleArt(mapKinds[w.day] || 'upper-a')+'</button>');
  });
  return '<div class="plan week-plan"><section class="week-head"><h2 class="app-mark"><span class="app-name">uWeightWork</span></h2><div class="week-head-actions"><button class="next-week" id="nextweekbtn" aria-label="សប្ដាហ៍បន្ទាប់" title="សប្ដាហ៍បន្ទាប់"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="5" width="16.8" height="15.6" rx="2.8"/><path d="M8 3v3.8M16 3v3.8M3.6 9.8h16.8"/><path d="M8.6 15.2h6.6M12.7 12.7l2.6 2.5-2.6 2.5"/></svg></button></div></section>' +
@@ -10139,7 +10139,7 @@ function edgeBackPreview(){
   let label=meta.querySelector('.done');
   if(done){
    if(!label){label=document.createElement('span');label.className='done';meta.append(label);}
-   label.textContent='បានធ្វើ '+done+'/'+total+' set';
+   label.innerHTML=setsDone(done,total);
   }else label?.remove();
  });
  preview.append(main);
