@@ -9805,6 +9805,7 @@ function render() {
   edgeBackSnapshot={view:renderedView,panel:app.firstElementChild,scrollTop:Math.max(document.scrollingElement?.scrollTop||0,document.querySelector('.shell')?.scrollTop||0)};
  }
  document.body.dataset.view=view;
+ queueMicrotask(syncBack);
  const exerciseKey=view==='session'?`${dayIdx}:${exIdx}:${exerciseFor(PLAN[dayIdx],PLAN[dayIdx].items[exIdx]).id}`:null;
  const exerciseChanged=!viewChanged&&exerciseKey!==null&&renderedExercise!==null&&(exerciseKey!==renderedExercise||anim.mode!==renderedMode);
  const selectionChanged=exerciseChanged&&exerciseKey!==renderedExercise;
@@ -10242,6 +10243,29 @@ addEventListener('touchmove',event=>{
 },{passive:false});
 addEventListener('touchend',()=>finishEdgeBack());
 addEventListener('touchcancel',()=>finishEdgeBack(true));
+
+// Android: the swipe from the edge and the Back button belong to the phone, which only tells
+// the page "go back". Each page away from home, and an open dialog, is therefore one step in
+// the browser's history, and going back does what the button on the page does.
+const systemBack=/Android/i.test(navigator.userAgent);
+let backMoving=false;
+const openDialog=()=>document.querySelector('.confirm-layer');
+const backDepth=()=>(view==='plan'?0:view==='routine'&&routineBackView()!=='plan'?2:1)+(openDialog()?1:0);
+function syncBack(){
+ if(!systemBack||backMoving)return;
+ const depth=backDepth(),have=history.state?.depth||0;
+ for(let d=have+1;d<=depth;d++)history.pushState({depth:d},'');
+ if(depth<have){backMoving=true;history.go(depth-have);}
+}
+if(systemBack){
+ history.scrollRestoration='manual';
+ addEventListener('popstate',()=>{
+  if(backMoving)backMoving=false;
+  else for(let i=0;i<3&&backDepth()>(history.state?.depth||0);i++)(openDialog()||edgeBackButton())?.click();
+  syncBack();
+ });
+ new MutationObserver(syncBack).observe(document.body,{childList:true});
+}
 
 addEventListener('keydown', e => {
  if(document.querySelector('.confirm-layer')) return;
