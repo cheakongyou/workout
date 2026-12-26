@@ -195,7 +195,11 @@ body:is([data-view="session"],[data-view="routine"],[data-view="plan"])>.shell{g
  /* The box fills from the left with the share of this week's sets that are done. */
  .week-card.day .dmeta{overflow:hidden}
  .week-card.week-card.day .dmeta[style*="--done"]{border-color:#d8283c;background:#2a1015}
- .week-card.day .dmeta::before{content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:var(--done,0%);background:linear-gradient(90deg,#8e1220,#c81a2e)}
+ .week-card.day .dmeta::before{content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:var(--done,0%);background:repeating-linear-gradient(90deg,#961324,#9c1425 5%,#bb182b 15%,#dc2a3e 23%,#dc2a3e 27%,#bb182b 35%,#9c1425 45%,#961324 50%) 0 0/400% 100%;animation:done-flow 5s linear infinite}
+ /* The picture holds two waves and moves by one, so the band travels right without a jump
+    and the edge of the picture never comes into view. */
+ @keyframes done-flow{from{background-position:100% 0}to{background-position:33.3333% 0}}
+ @media (prefers-reduced-motion:reduce){.week-card.day .dmeta::before{animation:none}}
 .week-card.day.work .muscleart-frame{right:-5%;width:110%}
 .week-card.day.work .muscleart-card{filter:drop-shadow(0 9px 10px rgba(0,0,0,.36));image-rendering:auto}
 .week-card.day.work:hover .muscleart-card{transform:scale(1.025)}
@@ -1173,7 +1177,7 @@ header.top{justify-content:flex-end}
    it, one height, and a single red button for the next thing to do. */
 :is(#app,.edge-back-preview){--ctl-h:52px;--ctl-font:17px;--ctl-pad:20px;--ctl-r:15px}
 :is(#app,.edge-back-preview) :is(.ctl,.ctl.ctl){box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:10px;flex:none;position:relative;width:var(--ctl-h);height:var(--ctl-h);min-height:0;min-width:0;padding:0;border:1.5px solid var(--training-rule);border-radius:var(--ctl-r);background:#17212e;color:#e3e9f1;box-shadow:none;font-size:var(--ctl-font);font-weight:650;line-height:1.35;white-space:nowrap}
-:is(#app,.edge-back-preview) .ctl svg{flex:none;width:calc(var(--ctl-h)*.46);height:calc(var(--ctl-h)*.46);fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+:is(#app,.edge-back-preview) .ctl svg{flex:none;width:calc(var(--ctl-h)*.68);height:calc(var(--ctl-h)*.68);fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 /* Buttons show their icon only; the word stays for screen readers. */
 .ctl-word{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 :is(#app,.edge-back-preview) .ctl:hover:not(:disabled){border-color:#5d6d82;background:#202c3c;color:#fff}
@@ -1269,7 +1273,7 @@ header.top{justify-content:flex-end}
 .weight-stepper .weight-number{display:block;font-size:68px;font-weight:900;font-style:italic;font-variant-numeric:tabular-nums;letter-spacing:-.045em;line-height:.95;position:relative;left:-.11em;padding:.12em .2em;margin:-.12em -.2em}
 .weight-stepper .weight-unit{color:#a9b6c6;font-size:15px;font-weight:600;line-height:1.35}
 .weight-stepper .weight-step{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;grid-row:1;min-width:0;min-height:0;padding:6px 4px;border:1px solid var(--glass-edge);border-radius:16px;background:rgba(13,20,32,.5);color:#fff;box-shadow:none;font-size:16px;font-weight:650;line-height:1.35;white-space:nowrap}
-.weight-stepper .weight-step svg{flex:none;width:32px;height:32px;fill:none;stroke:#ff1f2f;stroke-width:3.6;stroke-linecap:round}
+.weight-stepper .weight-step svg{flex:none;width:54px;height:54px;fill:none;stroke:#ff1f2f;stroke-width:3.6;stroke-linecap:round}
 .weight-stepper .weight-step:hover:not(:disabled){border-color:rgba(255,31,47,.65);background:rgba(255,31,47,.12)}
 .weight-stepper .weight-step:disabled{color:#66738a;cursor:default}
 .weight-stepper .weight-step:disabled svg{stroke:#66738a}
@@ -1287,7 +1291,7 @@ header.top{justify-content:flex-end}
  .weight-stepper .weight-number{font-size:36px}
  .weight-stepper .weight-number:is([data-digits="4"],[data-digits="5"]){font-size:28px}
  .weight-stepper .weight-step{gap:4px;padding:4px 0;border-radius:14px;font-size:clamp(10px,2.75vw,12px)}
- .weight-stepper .weight-step svg{width:22px;height:22px}
+ .weight-stepper .weight-step svg{width:36px;height:36px}
 }
 @media (min-width:701px) and (max-width:1080px) and (min-height:501px){
  .lifting-copy>.weight-guide.weight-stepper{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -1314,7 +1318,8 @@ header.top{justify-content:flex-end}
 .setrow[data-mixed="true"] .rep-field input{font-size:20px}
 .rep-field span{flex:none;color:#a9b6c6;font-size:13px;font-weight:600;line-height:1.35}
 .tick-btn{position:relative;flex:none;box-sizing:border-box;width:100%;height:46px;min-height:0;padding:0;border:1px solid #435064;border-radius:11px;background:transparent;color:#8593a8;font-size:0;box-shadow:none}
-.tick-btn::before{content:"";position:absolute;inset:0;margin:auto;width:23px;height:23px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.8l4.6 4.6L19 7.4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.8l4.6 4.6L19 7.4'/%3E%3C/svg%3E") center/contain no-repeat}
+.tick-btn::before{content:"";position:absolute;inset:0;margin:auto;width:100%;height:76%;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.8l4.6 4.6L19 7.4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.8l4.6 4.6L19 7.4'/%3E%3C/svg%3E") center/contain no-repeat}
+.pair-check .tick-btn::before{width:72%}
 .tick-btn:hover:not(:disabled){border-color:#3fdc8d;color:#3fdc8d}
 .tick-btn[aria-pressed="true"],.tick-btn[aria-pressed="true"]:hover:not(:disabled){border-color:#35d587;background:#35d587;color:#05230f}
 .setrow.done,.paired-set.complete{border-color:rgba(53,213,135,.5);background:rgba(53,213,135,.08)}
@@ -1361,10 +1366,10 @@ header.top{justify-content:flex-end}
 }
 /* History, data and next week are square icon buttons; their names stay as tooltips. */
 :is(.shell,.edge-back-preview) :is(.top-actions>.ghost.ghost.ghost,.week-head-actions .next-week.next-week.next-week){flex:none;display:grid;place-items:center;width:48px;min-width:0;height:48px;min-height:0;padding:0;border-radius:14px}
-:is(.top-actions>.ghost,.next-week)>svg{display:block;width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+:is(.top-actions>.ghost,.next-week)>svg{display:block;width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:700px), (max-height:500px) and (max-width:950px){
  :is(.shell,.edge-back-preview) :is(.top-actions>.ghost.ghost.ghost,.week-head-actions .next-week.next-week.next-week){width:42px;height:42px;border-radius:12px}
- :is(.top-actions>.ghost,.next-week)>svg{width:23px;height:23px}
+ :is(.top-actions>.ghost,.next-week)>svg{width:28px;height:28px}
  .week-plan .week-head-actions,.week-plan .week-head .top-actions{gap:7px}
 }
 @media (max-width:700px){
