@@ -9132,6 +9132,14 @@ function createTrainingStore(storage, plan, report = () => {}, now = () => Date.
    if(everywhere){data.clearedAt=stamp();flush();}
   },
   onChange(listener) { changed=listener; },
+  /* Another account signs in on this device: the records of the one before are set aside
+     whole, never mixed in, and come back when that account does. */
+  switchOwner(from,to) {
+   const mine=storage.getItem(TRAINING_KEY),theirs=storage.getItem(TRAINING_KEY+'@'+to),next=theirs?validate(JSON.parse(theirs)):blank();
+   if(mine)storage.setItem(TRAINING_KEY+'@'+from,mine);
+   storage.setItem(TRAINING_KEY,JSON.stringify(next));storage.removeItem(TRAINING_KEY+'@'+to);
+   data=next;blocked=false;report(true);
+  },
   /* What the online copy should hold. Days opened without a set are left out. The order is
      fixed so that two devices with the same records write the same text. */
   outgoing() {
@@ -9222,11 +9230,15 @@ const resetData=async()=>{
  training works without internet and the copies meet at the next connection. */
 const CLOUD={key:'',db:'',auth:'https://identitytoolkit.googleapis.com/v1/accounts:',token:'https://securetoken.googleapis.com/v1/token'};
 const account=(()=>{
- const KEY='db1-sync';
+ const KEY='db1-sync',OWNER='db1-owner';
  /* What this device knows of the online copy: rev counts its changes; sent and meta are
     what it held at that count, so only the differences are uploaded. */
- let user=null,token='',tokenEnds=0,running=null,again=false,timer=0,state='idle',syncedAt=0;
+ let user=null,running=null,again=false,timer=0,state='idle',syncedAt=0;
  try{user=JSON.parse(localStorage.getItem(KEY));}catch{}
+ /* The short-lived key of each sign-in. It stays with that sign-in, so an answer that comes
+    after another account took over is never used for it. */
+ const tokens=new WeakMap();
+ const mustBe=me=>{if(user!==me)throw Error('Signed out');};
  const keep=()=>{try{user?localStorage.setItem(KEY,JSON.stringify(user)):localStorage.removeItem(KEY);}catch{}};
  const show=next=>{state=next;document.dispatchEvent(new Event('accountchange'));};
  const call=async(url,options={})=>{
@@ -9238,27 +9250,28 @@ const account=(()=>{
   }finally{clearTimeout(limit);}
  };
  const post=(action,body)=>call(CLOUD.auth+action+'?key='+CLOUD.key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
- const idToken=async()=>{
-  if(token&&Date.now()<tokenEnds)return token;
-  const fresh=await call(CLOUD.token+'?key='+CLOUD.key,{method:'POST',body:new URLSearchParams({grant_type:'refresh_token',refresh_token:user.refresh})});
-  token=fresh.id_token;tokenEnds=Date.now()+(fresh.expires_in-120)*1000;
-  if(user&&fresh.refresh_token!==user.refresh){user.refresh=fresh.refresh_token;keep();}
-  return token;
+ const idToken=async me=>{
+  const had=tokens.get(me);
+  if(had&&Date.now()<had.ends)return had.token;
+  const fresh=await call(CLOUD.token+'?key='+CLOUD.key,{method:'POST',body:new URLSearchParams({grant_type:'refresh_token',refresh_token:me.refresh})});
+  mustBe(me);
+  tokens.set(me,{token:fresh.id_token,ends:Date.now()+(fresh.expires_in-120)*1000});
+  if(fresh.refresh_token!==me.refresh){me.refresh=fresh.refresh_token;keep();}
+  return fresh.id_token;
  };
- const records=async(path='',options)=>{
+ const records=async(me,path='',options)=>{
   for(let attempt=0;;attempt++){
-   try{return await call(CLOUD.db+'/users/'+user.uid+path+'.json?auth='+await idToken(),options);}
-   catch(error){if(error.status!==401||attempt)throw error;token='';}
+   const token=await idToken(me);mustBe(me);
+   try{const body=await call(CLOUD.db+'/users/'+me.uid+path+'.json?auth='+token,options);mustBe(me);return body;}
+   catch(error){mustBe(me);if(error.status!==401||attempt)throw error;tokens.delete(me);}
   }
  };
- async function exchange(){
-  const me=user;let changed=false;
+ async function exchange(me){
+  let changed=false;
   for(let round=0;round<5;round++){
-   const rev=await records('/rev')||0;
-   if(user!==me)return changed;
+   const rev=await records(me,'/rev')||0;
    if(rev!==me.rev){
-    const online=await records()||{},sessions=Object.values(online.sessions||{}).map(text=>JSON.parse(text));
-    if(user!==me)return changed;
+    const online=await records(me)||{},sessions=Object.values(online.sessions||{}).map(text=>JSON.parse(text));
     changed=store.merge({recommendationVersion:1,...JSON.parse(online.meta||'{}'),version:2,sessions})||changed;
     me.sent=Object.fromEntries(sessions.map(s=>[s.id,s.updatedAt]));me.meta=online.meta||'';me.rev=online.rev||0;keep();
    }
@@ -9268,9 +9281,8 @@ const account=(()=>{
    for(const id in me.sent)if(!ids.has(id)&&me.sent[id]<=mine.clearedAt)update['sessions/'+id]=null;
    if(mine.meta!==me.meta)update.meta=mine.meta;
    if(!Object.keys(update).length)return changed;
-   await records('',{method:'PATCH',body:JSON.stringify({...update,rev:{'.sv':{increment:1}}})});
-   const now=await records('/rev');
-   if(user!==me)return changed;
+   await records(me,'',{method:'PATCH',body:JSON.stringify({...update,rev:{'.sv':{increment:1}}})});
+   const now=await records(me,'/rev');
    /* Another device wrote in between: read its changes in the next round. */
    if(now!==me.rev+1)continue;
    me.rev=now;me.meta=mine.meta;me.sent=Object.fromEntries(mine.sessions.map(s=>[s.id,s.updatedAt]));keep();
@@ -9282,9 +9294,10 @@ const account=(()=>{
   clearTimeout(timer);timer=0;
   if(!user||!CLOUD.db)return Promise.resolve();
   if(running){again=true;return running;}
-  show('busy');
-  running=exchange().then(changed=>{syncedAt=Date.now();show('ok');if(changed)showNewRecords();},error=>{
-   if(user&&/TOKEN_EXPIRED|USER_DISABLED|USER_NOT_FOUND|INVALID_REFRESH_TOKEN/.test(error.message)){token='';show('signin');}
+  const me=user;show('busy');
+  running=exchange(me).then(changed=>{syncedAt=Date.now();show('ok');if(changed)showNewRecords();},error=>{
+   if(user!==me)return;
+   if(/TOKEN_EXPIRED|USER_DISABLED|USER_NOT_FOUND|INVALID_REFRESH_TOKEN/.test(error.message)){tokens.delete(me);show('signin');}
    else show(error.status||error instanceof SyntaxError||/^Invalid/.test(error.message)?'error':'offline');
   }).finally(()=>{running=null;if(again){again=false;later(300);}});
   return running;
@@ -9307,13 +9320,17 @@ const account=(()=>{
   state:()=>state,syncedAt:()=>syncedAt,sync,
   async signIn(email,password){
    const found=await post('signInWithPassword',{email,password,returnSecureToken:true});
-   token=found.idToken;tokenEnds=Date.now()+(found.expiresIn-120)*1000;
-   user={uid:found.localId,email:found.email||email,refresh:found.refreshToken,rev:null,sent:{},meta:''};keep();
-   if(running)await running;
+   user=null;
+   while(running)await running;
+   const owner=localStorage.getItem(OWNER);
+   if(owner&&owner!==found.localId){store.switchOwner(owner,found.localId);showNewRecords();}
+   localStorage.setItem(OWNER,found.localId);
+   user={uid:found.localId,email:found.email||email,refresh:found.refreshToken,rev:null,sent:{},meta:''};
+   tokens.set(user,{token:found.idToken,ends:Date.now()+(found.expiresIn-120)*1000});keep();
    return sync();
   },
   resetPassword:email=>post('sendOobCode',{requestType:'PASSWORD_RESET',email}),
-  signOut(){user=null;token='';clearTimeout(timer);timer=0;keep();show('idle');}
+  signOut(){user=null;clearTimeout(timer);timer=0;keep();show('idle');}
  };
 })();
 
