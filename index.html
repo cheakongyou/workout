@@ -112,6 +112,20 @@ body:is([data-view="session"],[data-view="routine"],[data-view="plan"])>.shell{g
 .data-choices .danger,.data-choices .danger svg{color:var(--carmine-bright)}
 @media (max-width:480px){.data-dialog .confirm-actions{grid-template-columns:1fr}}
 @media (max-height:440px) and (min-width:560px){.data-dialog{width:min(720px,100%);padding-block:18px}.data-choices{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}.data-choices button{gap:9px;padding:10px 12px;font-size:15px}.data-dialog .confirm-actions{margin-top:14px}}
+.account-dialog form{display:grid;gap:12px}
+.account-dialog label{display:grid;gap:6px;color:var(--ink-2);font-size:15px;font-weight:650}
+.account-dialog input{box-sizing:border-box;width:100%;height:52px;padding:0 15px;border:1px solid var(--glass-edge);border-radius:12px;background:rgba(255,255,255,.045);color:var(--ink);font:inherit;font-size:17px;outline:none}
+.account-dialog input:focus{border-color:rgba(255,255,255,.55)}
+.account-dialog .account-message{margin:0;color:var(--carmine-bright)}
+.account-dialog .account-message.good{color:var(--ink)}
+.account-dialog .account-message:empty{display:none}
+.account-forgot{justify-self:start;padding:4px 0;color:var(--ink-2);font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.account-dialog .confirm-actions{margin-top:8px}
+.account-dialog .data-choices+.confirm-actions{margin-top:23px}
+.account-dialog .account-email{color:var(--ink);font-size:17px;overflow-wrap:anywhere}
+.account-dialog .account-state{margin-top:4px}
+.account-dialog .confirm-accept:disabled{opacity:.55}
+@media (max-width:480px){.account-dialog form .confirm-actions{grid-template-columns:1fr 1fr}}
 @keyframes confirm-fade{from{opacity:0}to{opacity:1}}
 @keyframes confirm-pop{from{opacity:0;transform:translateY(7px) scale(.985)}to{opacity:1;transform:none}}
 @media (max-width:480px){.confirm-dialog{padding:23px 20px 19px}.confirm-dialog h2{font-size:22px}.confirm-actions{display:grid;grid-template-columns:1fr 1fr}.confirm-actions button{min-width:0}}
@@ -1476,7 +1490,8 @@ header.top{justify-content:flex-end}
  <header class="top">
  <div class="top-actions">
  <button class="ghost" id="historybtn" aria-label="Training history" title="Training history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 12.6A8.5 8.5 0 1 0 6.1 6"/><path d="M3.6 4.2v4.6h4.6"/><path d="M12 7.6V12l3.1 2"/></svg></button>
- <button class="ghost" id="databtn" aria-haspopup="dialog" aria-label="Data" title="Data"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.8" rx="7.2" ry="2.8"/><path d="M4.8 5.8v12.4c0 1.55 3.2 2.8 7.2 2.8s7.2-1.25 7.2-2.8V5.8"/><path d="M4.8 12c0 1.55 3.2 2.8 7.2 2.8s7.2-1.25 7.2-2.8"/></svg></button></div>
+ <button class="ghost" id="databtn" aria-haspopup="dialog" aria-label="Data" title="Data"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.8" rx="7.2" ry="2.8"/><path d="M4.8 5.8v12.4c0 1.55 3.2 2.8 7.2 2.8s7.2-1.25 7.2-2.8V5.8"/><path d="M4.8 12c0 1.55 3.2 2.8 7.2 2.8s7.2-1.25 7.2-2.8"/></svg></button>
+ <button class="ghost" id="accountbtn" aria-haspopup="dialog" aria-label="Account" title="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="4"/><path d="M4.6 20.2c.7-3.9 3.6-6 7.4-6s6.7 2.1 7.4 6"/></svg></button></div>
  <input type="file" id="importfile" accept="application/json,.json" hidden>
  </header>
  <main id="app"></main>
@@ -8936,7 +8951,7 @@ const LEGACY_KEY = 'db1-log-v1';
 function createTrainingStore(storage, plan, report = () => {}, now = () => Date.now()) {
  const exerciseIds = new Set(plan.flatMap(day => day.items.flatMap(item => [item.ex,...Object.values(item.equipment || {})])));
  const equipmentItems = new Set(plan.flatMap(day => day.items.filter(item => item.equipment).map(item => day.id + '/' + (item.key || item.ex))));
- const blank = () => ({ version: 2, sessions: [], active: {}, weekFinished: {}, rest: null, theme: null, recommendationVersion: 1, recommendations: {}, equipmentChoices: {} });
+ const blank = () => ({ version: 2, sessions: [], active: {}, weekFinished: {}, rest: null, theme: null, recommendationVersion: 1, recommendations: {}, equipmentChoices: {}, weekAt: '', clearedAt: '', changed: {} });
  const validDate = v => typeof v === 'string' && Number.isFinite(Date.parse(v));
  const stamp = () => new Date(now()).toISOString();
  const key = (ex, set) => ex + '|' + set;
@@ -9003,12 +9018,16 @@ function createTrainingStore(storage, plan, report = () => {}, now = () => Date.
     clean.equipmentChoices[key] = choice;
    }
   }
+  /* When the week began, when all records were deleted and when each weight was chosen:
+     they decide which device is right when two copies are merged. */
+  for (const name of ['weekAt','clearedAt']) if (validDate(raw[name])) clean[name] = raw[name];
+  for (const [id, at] of Object.entries(raw.changed || {})) if (exerciseIds.has(id) && validDate(at)) clean.changed[id] = at;
   return clean;
  }
- let data = blank(), blocked = false;
+ let data = blank(), blocked = false, changed = () => {};
  function flush() {
   if (blocked) { report(false); return false; }
-  try { storage.setItem(TRAINING_KEY, JSON.stringify(data)); report(true); return true; }
+  try { storage.setItem(TRAINING_KEY, JSON.stringify(data)); report(true); changed(); return true; }
   catch { report(false); return false; }
  }
  try {
@@ -9081,29 +9100,87 @@ function createTrainingStore(storage, plan, report = () => {}, now = () => Date.
    for(const day of plan){const s=active(day.id);if(!s)continue;s.finishedAt=finishedAt;s.updatedAt=finishedAt;delete data.active[day.id];count++;}
    const hadFinished=Object.keys(data.weekFinished).length>0;
    data.weekFinished={};
-   if(count||hadFinished)flush();return count;
+   if(count||hadFinished){data.weekAt=finishedAt;flush();}return count;
   },
   rest:()=>data.rest, setRest:r=>{data.rest=r;flush();},
   theme:()=>data.theme, setTheme:t=>{data.theme=t;flush();},
   recommendation:ex=>data.recommendations[ex],
   setRecommendation(ex,weight) {
    if(!exerciseIds.has(ex) || !Number.isSafeInteger(weight) || weight<0)throw Error('Invalid recommendation');
-   data.recommendations[ex]=weight;flush();return weight;
+   data.recommendations[ex]=weight;data.changed[ex]=stamp();flush();return weight;
   },
   export:()=>JSON.stringify({...data,exportedAt:stamp()},null,2),
   inspect: text=>validate(JSON.parse(text)),
   import(text) {
    const incoming=validate(JSON.parse(text));
+   /* Records brought back after everything was deleted count as new. */
+   for(const s of incoming.sessions)if(data.clearedAt&&s.updatedAt<=data.clearedAt)s.updatedAt=stamp();
+   const chosen={...data.changed};
+   for(const id in incoming.recommendations)if(!(id in data.recommendations))chosen[id]=stamp();
    const merged=new Map(data.sessions.map(s=>[s.id,s]));
    for(const s of incoming.sessions) if(!merged.has(s.id) || s.updatedAt > merged.get(s.id).updatedAt) merged.set(s.id,s);
    const weekFinished={};
    for(const day of plan){const ids=[...(incoming.weekFinished[day.id]||[]),...(data.weekFinished[day.id]||[])];if(ids.length)weekFinished[day.id]=[...new Set(ids)];}
-   const next=validate({...data,sessions:[...merged.values()],active:{...incoming.active,...data.active},weekFinished,recommendations:{...incoming.recommendations,...data.recommendations},equipmentChoices:{...incoming.equipmentChoices,...data.equipmentChoices}});
+   const next=validate({...data,sessions:[...merged.values()],active:{...incoming.active,...data.active},weekFinished,recommendations:{...incoming.recommendations,...data.recommendations},equipmentChoices:{...incoming.equipmentChoices,...data.equipmentChoices},changed:chosen});
    // Write first so a quota error cannot destroy the in-memory state.
-   storage.setItem(TRAINING_KEY,JSON.stringify(next));data=next;blocked=false;report(true);
+   storage.setItem(TRAINING_KEY,JSON.stringify(next));data=next;blocked=false;report(true);changed();
    return incoming.sessions.length;
   },
-  clear() { storage.removeItem(TRAINING_KEY); storage.removeItem(LEGACY_KEY); data=blank();blocked=false;report(true); }
+  /* everywhere: the other devices of the account delete theirs too. */
+  clear(everywhere=false) {
+   storage.removeItem(TRAINING_KEY); storage.removeItem(LEGACY_KEY); data=blank();blocked=false;report(true);
+   if(everywhere){data.clearedAt=stamp();flush();}
+  },
+  onChange(listener) { changed=listener; },
+  /* What the online copy should hold. Days opened without a set are left out. The order is
+     fixed so that two devices with the same records write the same text. */
+  outgoing() {
+   if(blocked)throw Error('Invalid records');
+   const sessions=data.sessions.filter(s=>Object.keys(s.sets).length),ids=new Set(sessions.map(s=>s.id));
+   const sorted=o=>Object.fromEntries(Object.keys(o).sort().map(k=>[k,Array.isArray(o[k])?[...o[k]].sort():o[k]]));
+   const active=Object.fromEntries(Object.entries(data.active).filter(([,id])=>ids.has(id)));
+   return {sessions,clearedAt:data.clearedAt,meta:JSON.stringify({active:sorted(active),weekFinished:sorted(data.weekFinished),weekAt:data.weekAt,clearedAt:data.clearedAt,
+    recommendations:sorted(data.recommendations),changed:sorted(data.changed),equipmentChoices:sorted(data.equipmentChoices)})};
+  },
+  /* Joins the online copy with this device's records; true when something here changed. */
+  merge(raw) {
+   if(blocked)throw Error('Invalid records');
+   const online=validate(raw),before=JSON.stringify(data),later=(a,b)=>a>b?a:b;
+   const clearedAt=later(online.clearedAt,data.clearedAt),weekAt=later(online.weekAt,data.weekAt),byId=new Map();
+   for(const s of [...data.sessions,...online.sessions]) {
+    if(clearedAt&&s.updatedAt<=clearedAt)continue;
+    const other=byId.get(s.id);
+    if(!other){byId.set(s.id,s);continue;}
+    /* The same workout from two devices: the later one is right about a set both have. */
+    const [newer,older]=s.updatedAt>other.updatedAt?[s,other]:[other,s];
+    const extra=Object.keys(older.sets).some(k=>!(k in newer.sets));
+    byId.set(s.id,extra?{...newer,sets:{...older.sets,...newer.sets},updatedAt:stamp()}:newer);
+   }
+   const weekFinished={},active={},week=[data,online];
+   for(const {id:day} of plan) {
+    const ids=week.flatMap(side=>(side.weekFinished[day]||[]).filter(id=>side.weekAt===weekAt||byId.get(id)?.finishedAt>weekAt));
+    const open=[...new Set(week.map(side=>side.active[day]))].map(id=>byId.get(id)).filter(s=>s&&!s.finishedAt)
+     .sort((a,b)=>(doneCount(b)>0)-(doneCount(a)>0)||b.updatedAt.localeCompare(a.updatedAt)||a.id.localeCompare(b.id));
+    open.forEach((s,i)=>{
+     const old=weekAt&&s.updatedAt<=weekAt;
+     if(!i&&!old){active[day]=s.id;return;}
+     if(!Object.keys(s.sets).length){byId.delete(s.id);return;}
+     byId.set(s.id,{...s,finishedAt:s.updatedAt,updatedAt:stamp()});
+     if(!old&&doneCount(s))ids.push(s.id);
+    });
+    if(ids.length)weekFinished[day]=[...new Set(ids)];
+   }
+   const recommendations={},chosen={};
+   for(const id of new Set(week.flatMap(side=>Object.keys(side.recommendations)))) {
+    const offers=week.filter(side=>id in side.recommendations&&(!clearedAt||(side.changed[id]||'')>clearedAt));
+    if(!offers.length)continue;
+    const best=offers.length>1&&(data.changed[id]||'')<=(online.changed[id]||'')?online:offers[0];
+    recommendations[id]=best.recommendations[id];if(best.changed[id])chosen[id]=best.changed[id];
+   }
+   const next=validate({...data,sessions:[...byId.values()],active,weekFinished,weekAt,clearedAt,recommendations,changed:chosen,equipmentChoices:{...data.equipmentChoices,...online.equipmentChoices}});
+   if(JSON.stringify(next)===before)return false;
+   storage.setItem(TRAINING_KEY,JSON.stringify(next));data=next;report(true);return true;
+  }
  };
 }
 function remainingSeconds(deadline, now = Date.now()) { return Math.max(0, Math.ceil((deadline-now)/1000)); }
@@ -9135,9 +9212,110 @@ document.getElementById('importfile').onchange=async e=>{
  }catch{await showNotice({title:'Could not import',message:'Use a valid backup file (up to 8 MB) and check that this device has free storage.'});}
 };
 const resetData=async()=>{
- if(!await askConfirm({label:'Data',title:'Delete all records?',message:'Your training history and records will be deleted. Download a backup first if you want to keep them.',accept:'Delete all'}))return;
- try{store.clear();view='plan';render();}catch{await showNotice({title:'Could not delete the records',message:'Check that this device has free storage, then try again.'});}
+ if(!await askConfirm({label:'Data',title:'Delete all records?',message:(account.email()?'Your training history and records will be deleted on every device you signed in to.':'Your training history and records will be deleted.')+' Download a backup first if you want to keep them.',accept:'Delete all'}))return;
+ try{store.clear(!!account.email());view='plan';render();}catch{await showNotice({title:'Could not delete the records',message:'Check that this device has free storage, then try again.'});}
 };
+
+/* ═══ ACCOUNT ═══
+ Signing in keeps the training records of every device together. The records stay on the
+ device as before; Firebase holds one copy that each device merges with its own, so
+ training works without internet and the copies meet at the next connection. */
+const CLOUD={key:'',db:'',auth:'https://identitytoolkit.googleapis.com/v1/accounts:',token:'https://securetoken.googleapis.com/v1/token'};
+const account=(()=>{
+ const KEY='db1-sync';
+ /* What this device knows of the online copy: rev counts its changes; sent and meta are
+    what it held at that count, so only the differences are uploaded. */
+ let user=null,token='',tokenEnds=0,running=null,again=false,timer=0,state='idle',syncedAt=0;
+ try{user=JSON.parse(localStorage.getItem(KEY));}catch{}
+ const keep=()=>{try{user?localStorage.setItem(KEY,JSON.stringify(user)):localStorage.removeItem(KEY);}catch{}};
+ const show=next=>{state=next;document.dispatchEvent(new Event('accountchange'));};
+ const call=async(url,options={})=>{
+  const stop=new AbortController(),limit=setTimeout(()=>stop.abort(),25000);
+  try{
+   const answer=await fetch(url,{cache:'no-store',...options,signal:stop.signal}),body=await answer.json().catch(()=>null);
+   if(!answer.ok)throw Object.assign(Error(String(body?.error?.message||body?.error||'HTTP '+answer.status)),{status:answer.status});
+   return body;
+  }finally{clearTimeout(limit);}
+ };
+ const post=(action,body)=>call(CLOUD.auth+action+'?key='+CLOUD.key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ const idToken=async()=>{
+  if(token&&Date.now()<tokenEnds)return token;
+  const fresh=await call(CLOUD.token+'?key='+CLOUD.key,{method:'POST',body:new URLSearchParams({grant_type:'refresh_token',refresh_token:user.refresh})});
+  token=fresh.id_token;tokenEnds=Date.now()+(fresh.expires_in-120)*1000;
+  if(user&&fresh.refresh_token!==user.refresh){user.refresh=fresh.refresh_token;keep();}
+  return token;
+ };
+ const records=async(path='',options)=>{
+  for(let attempt=0;;attempt++){
+   try{return await call(CLOUD.db+'/users/'+user.uid+path+'.json?auth='+await idToken(),options);}
+   catch(error){if(error.status!==401||attempt)throw error;token='';}
+  }
+ };
+ async function exchange(){
+  const me=user;let changed=false;
+  for(let round=0;round<5;round++){
+   const rev=await records('/rev')||0;
+   if(user!==me)return changed;
+   if(rev!==me.rev){
+    const online=await records()||{},sessions=Object.values(online.sessions||{}).map(text=>JSON.parse(text));
+    if(user!==me)return changed;
+    changed=store.merge({recommendationVersion:1,...JSON.parse(online.meta||'{}'),version:2,sessions})||changed;
+    me.sent=Object.fromEntries(sessions.map(s=>[s.id,s.updatedAt]));me.meta=online.meta||'';me.rev=online.rev||0;keep();
+   }
+   const mine=store.outgoing(),update={};
+   for(const s of mine.sessions)if(me.sent[s.id]!==s.updatedAt)update['sessions/'+s.id]=JSON.stringify(s);
+   const ids=new Set(mine.sessions.map(s=>s.id));
+   for(const id in me.sent)if(!ids.has(id)&&me.sent[id]<=mine.clearedAt)update['sessions/'+id]=null;
+   if(mine.meta!==me.meta)update.meta=mine.meta;
+   if(!Object.keys(update).length)return changed;
+   await records('',{method:'PATCH',body:JSON.stringify({...update,rev:{'.sv':{increment:1}}})});
+   const now=await records('/rev');
+   if(user!==me)return changed;
+   /* Another device wrote in between: read its changes in the next round. */
+   if(now!==me.rev+1)continue;
+   me.rev=now;me.meta=mine.meta;me.sent=Object.fromEntries(mine.sessions.map(s=>[s.id,s.updatedAt]));keep();
+   return changed;
+  }
+  return changed;
+ }
+ function sync(){
+  clearTimeout(timer);timer=0;
+  if(!user||!CLOUD.db)return Promise.resolve();
+  if(running){again=true;return running;}
+  show('busy');
+  running=exchange().then(changed=>{syncedAt=Date.now();show('ok');if(changed)showNewRecords();},error=>{
+   if(user&&/TOKEN_EXPIRED|USER_DISABLED|USER_NOT_FOUND|INVALID_REFRESH_TOKEN/.test(error.message)){token='';show('signin');}
+   else show(error.status||error instanceof SyntaxError||/^Invalid/.test(error.message)?'error':'offline');
+  }).finally(()=>{running=null;if(again){again=false;later(300);}});
+  return running;
+ }
+ function later(wait){if(user&&!timer)timer=setTimeout(sync,wait);}
+ /* A page being typed in is redrawn only once the field is left. */
+ function showNewRecords(){
+  const field=document.activeElement;
+  if(field?.matches?.('#app input,#app select')){field.addEventListener('blur',()=>setTimeout(showNewRecords,60),{once:true});return;}
+  if(['plan','history','session'].includes(view))render();
+ }
+ store.onChange(()=>later(1500));
+ addEventListener('online',sync);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden||timer)sync();});
+ setInterval(()=>{if(!document.hidden)sync();},30000);
+ setTimeout(sync,400);
+ return {
+  ready:()=>!!(CLOUD.key&&CLOUD.db),
+  email:()=>user?.email||'',
+  state:()=>state,syncedAt:()=>syncedAt,sync,
+  async signIn(email,password){
+   const found=await post('signInWithPassword',{email,password,returnSecureToken:true});
+   token=found.idToken;tokenEnds=Date.now()+(found.expiresIn-120)*1000;
+   user={uid:found.localId,email:found.email||email,refresh:found.refreshToken,rev:null,sent:{},meta:''};keep();
+   if(running)await running;
+   return sync();
+  },
+  resetPassword:email=>post('sendOobCode',{requestType:'PASSWORD_RESET',email}),
+  signOut(){user=null;token='';clearTimeout(timer);timer=0;keep();show('idle');}
+ };
+})();
 
 /* ═══ STAGE ═══
  One WebGL context for the whole session, created once and moved into place on
@@ -9775,6 +9953,65 @@ function openDataDialog() {
  layer.querySelector('.confirm-cancel').focus({preventScroll:true});
 }
 document.getElementById('databtn').onclick=openDataDialog;
+// The account window: sign in, or who is signed in and whether the records are together.
+function openAccountDialog() {
+ document.querySelector('.confirm-layer')?.remove();
+ const layer=document.createElement('div');
+ layer.className='confirm-layer';
+ const icon=path=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg>';
+ const close=()=>{layer.remove();document.removeEventListener('keydown',onKey,true);document.removeEventListener('accountchange',onChange);document.getElementById('accountbtn')?.focus({preventScroll:true});};
+ const onKey=e=>{if(e.key==='Escape'){e.preventDefault();close();}};
+ const onChange=()=>{const line=layer.querySelector('.account-state');if(line)line.textContent=stateText();if(account.state()==='signin'&&line)draw();};
+ const stateText=()=>({busy:'Syncing…',offline:'No internet. Your records are safe on this device and will sync later.',error:'Could not sync. Close and reopen the app to get the newest version, then try again.',
+  ok:'Synced at '+new Date(account.syncedAt()).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})})[account.state()]||'';
+ const shell=(title,body)=>{
+  layer.innerHTML='<section class="confirm-dialog data-dialog account-dialog" role="dialog" aria-modal="true" aria-labelledby="confirm-title"><span class="lab">Account</span><h2 id="confirm-title">'+title+'</h2>'+body+'</section>';
+  layer.querySelector('.confirm-cancel').onclick=close;
+ };
+ const draw=()=>{
+  if(account.email()&&account.state()!=='signin'){
+   shell('Signed in','<p class="account-email">'+esc(account.email())+'</p><p class="account-state" role="status">'+esc(stateText())+'</p><div class="data-choices">'+
+    '<button type="button" id="accountsync">'+icon('M19.5 12a7.5 7.5 0 0 1-13.2 4.9M4.5 12a7.5 7.5 0 0 1 13.2-4.9M17.9 3.6v3.7h-3.7M6.1 20.4v-3.7h3.7')+'<span>Sync now</span></button>'+
+    '<button type="button" id="accountout">'+icon('M10 4.5H5.5v15H10M14.5 8l4 4-4 4M18 12H9.5')+'<span>Sign out</span></button></div>'+
+    '<div class="confirm-actions"><button class="confirm-cancel" type="button">Close</button></div>');
+   layer.querySelector('#accountsync').onclick=()=>account.sync();
+   layer.querySelector('#accountout').onclick=()=>{account.signOut();draw();};
+   layer.querySelector('.confirm-cancel').focus({preventScroll:true});
+   return;
+  }
+  shell('Sign in','<form novalidate><p>Your records stay the same on every device you use.</p>'+
+   '<label>Email<input type="email" name="email" autocomplete="username" autocapitalize="none" spellcheck="false" value="'+esc(account.email())+'"></label>'+
+   '<label>Password<input type="password" name="password" autocomplete="current-password"></label>'+
+   '<p class="account-message" role="alert"></p><button type="button" class="account-forgot">Forgot password?</button>'+
+   '<div class="confirm-actions"><button class="confirm-cancel" type="button">Close</button><button class="confirm-accept" type="submit">Sign in</button></div></form>');
+  const form=layer.querySelector('form'),{email,password}=form.elements,line=form.querySelector('.account-message'),send=form.querySelector('.confirm-accept');
+  const say=(text,good=false)=>{line.textContent=text;line.classList.toggle('good',good);};
+  const reason=error=>/INVALID_LOGIN|EMAIL_NOT_FOUND|INVALID_PASSWORD/.test(error.message)?'Wrong email or password.':/INVALID_EMAIL|MISSING_EMAIL/.test(error.message)?'Check the email address.':
+   /TOO_MANY/.test(error.message)?'Too many tries. Wait a few minutes, then try again.':/USER_DISABLED/.test(error.message)?'This account is turned off.':error.status?'Sign-in is not available right now.':'No internet connection.';
+  const attempt=async work=>{
+   if(!account.ready())return say('Sign-in is not set up yet.');
+   if(!email.value.trim()){say('Enter your email.');email.focus();return;}
+   send.disabled=true;say('');
+   try{await work();}catch(error){say(reason(error));}
+   send.disabled=false;
+  };
+  form.onsubmit=e=>{e.preventDefault();attempt(async()=>{
+   if(!password.value){say('Enter your password.');password.focus();return;}
+   await account.signIn(email.value.trim(),password.value);if(layer.isConnected)draw();
+  });};
+  form.querySelector('.account-forgot').onclick=()=>attempt(async()=>{await account.resetPassword(email.value.trim());say('Check your email for a link to set a new password.',true);});
+  (email.value?password:email).focus({preventScroll:true});
+ };
+ /* Selecting text in a field may end outside the window; only a press that began there closes it. */
+ let inside=false;
+ layer.addEventListener('pointerdown',e=>{inside=e.target!==layer;});
+ layer.addEventListener('click',e=>{if(e.target===layer&&!inside)close();inside=false;});
+ document.addEventListener('keydown',onKey,true);
+ document.addEventListener('accountchange',onChange);
+ document.body.append(layer);
+ draw();
+}
+document.getElementById('accountbtn').onclick=openAccountDialog;
 function showNotice({title,message}){return askConfirm({label:'Data',title,message,accept:'OK',cancel:''});}
 
 /* ═══ RENDER ═══ */
