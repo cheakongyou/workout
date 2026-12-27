@@ -1989,6 +1989,24 @@ html[lang=km] :is(.lifting-copy>.weight-stepper .weight-guide-label,.weight-step
 @media (min-width:701px) and (max-width:1080px) and (min-height:501px) and (min-aspect-ratio:1081/1000),(min-width:951px) and (max-width:1080px) and (min-aspect-ratio:1081/1000){
  .lifting-view .lifting-main>.routine-list.lifting-list{margin:-2px -12px -12px;padding:15px 12px 20px;scroll-padding-inline:12px}
 }
+/* The current step of Stretching, Light Cardio, warm-ups and cool-downs glows the same way. */
+.guided-view .routine-list.step-list.step-list.step-list.step-list .routine-step[aria-current="true"]{position:relative;z-index:1;box-shadow:0 0 12px color-mix(in srgb,var(--selected) 55%,transparent)}
+@media (min-width:1081px) and (min-aspect-ratio:1667/1000) and (min-height:501px){
+ /* Beside the video the list scrolls: it gets 12px of room on every side for that light. */
+ .guided-view .routine-list.step-list.step-list.step-list{top:calc(-1*var(--list-rise,58px) - 12px);width:calc(min(100%,392px) + 24px);height:calc(var(--list-height,100cqh) + 24px);margin-right:-12px;padding:calc(var(--list-offset,0px) + 12px) 14px 12px}
+}
+@media (min-width:1081px) and (min-aspect-ratio:1667/1000) and (min-height:501px) and (max-height:820px){
+ .guided-view .routine-list.step-list.step-list.step-list{width:calc(min(100%,500px) + 24px)}
+}
+@media (max-width:700px),(max-aspect-ratio:27/25){
+ /* Rows that fill one box: the light stays inside the row, where the box cannot cut it. */
+ .guided-view .routine-list.step-list.step-list.step-list.step-list .routine-step[aria-current="true"]{border-radius:14px;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--selected) 80%,transparent),inset 0 0 14px color-mix(in srgb,var(--selected) 42%,transparent)}
+ .guided-view .routine-list.step-list.step-list.step-list.step-list .routine-step[aria-current="true"]:first-child{border-top-left-radius:18px;border-top-right-radius:18px}
+ .guided-view .routine-list.step-list.step-list.step-list.step-list .routine-step[aria-current="true"]:last-child{border-bottom-left-radius:18px;border-bottom-right-radius:18px}
+}
+@media (min-width:560px) and (min-aspect-ratio:68/100) and (max-aspect-ratio:27/25){
+ .guided-view .routine-list.step-list.step-list.step-list.step-list:has(.routine-step:nth-child(8)) .routine-step.routine-step[aria-current="true"]{border-color:color-mix(in srgb,var(--selected) 78%,transparent);border-radius:14px;box-shadow:0 0 12px color-mix(in srgb,var(--selected) 55%,transparent)}
+}
 /* Small rewards: a check that pops, a few sparks, and one moment at the end of a workout. */
 /* The check grows by its mask and the boxes answer in colour. Nothing inside a set box is scaled
    or moved: a sideways iPhone, showing the page at a fraction of its size, then leaves a thin
@@ -12275,7 +12293,7 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
       // same as at the left edge of the window.
       const across = node => { let x = 0; for (; node && node !== page && page.contains(node); node = node.offsetParent) x += node.offsetLeft; return x; };
       const end = across(demo) + demo.offsetWidth;
-      const beside = [...page.querySelectorAll('.lifting-copy,.guided-run,.step-list')].map(across).filter(x => x >= end);
+      const beside = [...page.querySelectorAll('.lifting-copy,.guided-run,.step-list')].map(node => across(node) - (node.matches('.step-list') ? Math.min(0, parseFloat(getComputedStyle(node).marginRight)) : 0)).filter(x => x >= end);
       if (beside.length) demo.style.setProperty('--bleed-right', Math.min(...beside) - end + 'px');
       else demo.style.removeProperty('--bleed-right');
       // Offsets again, so a page that is sliding in gives the same places.
