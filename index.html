@@ -119,7 +119,8 @@ body:is([data-view="session"],[data-view="routine"],[data-view="plan"])>.shell{g
 .account-dialog .account-message{margin:0;color:var(--carmine-bright)}
 .account-dialog .account-message.good{color:var(--ink)}
 .account-dialog .account-message:empty{display:none}
-.account-forgot{justify-self:start;padding:4px 0;color:var(--ink-2);font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.account-links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 18px}
+.account-links button{padding:4px 0;color:var(--ink-2);font-size:15px;text-decoration:underline;text-underline-offset:3px}
 .account-dialog .confirm-actions{margin-top:8px}
 .account-dialog .data-choices+.confirm-actions{margin-top:23px}
 .account-dialog .account-email{color:var(--ink);font-size:17px;overflow-wrap:anywhere}
@@ -1460,6 +1461,17 @@ header.top{justify-content:flex-end}
  .week-grid .week-card.week-card.cardio-card .muscleart-card{transform:translateX(-46.5%)}
  .week-grid .week-card.week-card :is(.dmeta,.week-action){min-height:var(--box-h);margin-top:auto;padding:4px 6px;border-radius:14px;font-size:clamp(17px,1.3vw,32px);line-height:1.3}
 }
+/* Khmer letters are drawn smaller at the same size, so the smallest words get a little more. */
+html[lang=km] .setrow .sn::before{content:"ឈុត";font-size:16px;letter-spacing:0}
+html[lang=km] .rep-field span{font-size:15px}
+html[lang=km] .pair-label{font-size:13.5px}
+@media (max-width:700px), (max-height:500px) and (max-width:950px){
+ html[lang=km] .rep-field span{font-size:13.5px}
+ html[lang=km] .pair-label{font-size:12.5px}
+ html[lang=km] :is(.lifting-copy>.weight-stepper .weight-guide-label,.weight-stepper .weight-unit){font-size:13px}
+ html[lang=km] .week-grid .week-card.day .dname.dname{max-width:5.7em;line-height:1.35}
+}
+@media (max-width:385px){html[lang=km] .week-grid .week-card.day .dfocus.dfocus{max-width:50%;font-size:12.5px}}
 /* Side column: the picture takes what the two boxes do not need, and the boxes share the
    rest evenly up to a height that still looks compact. */
 @media (min-width:1081px) and (min-height:501px){
@@ -1492,7 +1504,7 @@ header.top{justify-content:flex-end}
  <header class="top">
  <div class="top-actions">
  <button class="ghost" id="historybtn" aria-label="Training history" title="Training history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 12.6A8.5 8.5 0 1 0 6.1 6"/><path d="M3.6 4.2v4.6h4.6"/><path d="M12 7.6V12l3.1 2"/></svg></button>
- <button class="ghost" id="databtn" aria-haspopup="dialog" aria-label="Data" title="Data"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.8" rx="7.2" ry="2.8"/><path d="M4.8 5.8v12.4c0 1.55 3.2 2.8 7.2 2.8s7.2-1.25 7.2-2.8V5.8"/><path d="M4.8 12c0 1.55 3.2 2.8 7.2 2.8s7.2-1.25 7.2-2.8"/></svg></button>
+ <button class="ghost" id="langbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><ellipse cx="12" cy="12" rx="3.7" ry="8.6"/><path d="M3.8 9.4h16.4M3.8 14.6h16.4"/></svg></button>
  <button class="ghost" id="accountbtn" aria-haspopup="dialog" aria-label="Account" title="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="4"/><path d="M4.6 20.2c.7-3.9 3.6-6 7.4-6s6.7 2.1 7.4 6"/></svg></button></div>
  <input type="file" id="importfile" accept="application/json,.json" hidden>
  </header>
@@ -9458,7 +9470,344 @@ function normalizeDigits(root){
  root.querySelectorAll('[aria-label],[title],[placeholder]').forEach(el=>{
   for(const name of ['aria-label','title','placeholder'])if(el.hasAttribute(name))el.setAttribute(name,latinDigits(el.getAttribute(name)));
  });
+ putInKhmer(root);
 }
+/* ═══ LANGUAGE ═══
+ The page is written in English. In Khmer, every text that has an entry below is replaced as
+ it enters the page, so nothing else needs to know the language. */
+const LANG_KEY='db1-lang';
+let lang='en';
+try{if(localStorage.getItem(LANG_KEY)==='km')lang='km';}catch{}
+document.documentElement.lang=lang;
+const KHMER=new Map(Object.entries({
+ 'Training history':'ប្រវត្តិហាត់',
+ 'Data':'ទិន្នន័យ',
+ 'Account':'គណនី',
+ 'Next week':'សប្ដាហ៍បន្ទាប់',
+ 'Upper Body Front':'ដងខ្លួនលើ មុខ',
+ 'Lower Body Front':'ដងខ្លួនក្រោម មុខ',
+ 'Upper Body Back':'ដងខ្លួនលើ ក្រោយ',
+ 'Lower Body Back':'ដងខ្លួនក្រោម ក្រោយ',
+ 'Stretching':'លាតសាច់ដុំ',
+ 'Light Cardio':'ខាឌីយ៉ូស្រាល',
+ 'Full Rest':'សម្រាកពេញ',
+ 'Recovery':'ស្ដារកម្លាំង',
+ 'No jumping':'មិនលោត',
+ 'Sleep well, walk lightly':'គេងឲ្យគ្រប់ និងដើរស្រាលៗ',
+ 'Chest':'ទ្រូង',
+ 'Shoulders':'ស្មា',
+ 'Triceps':'ដៃក្រោយ',
+ 'Quads':'ភ្លៅមុខ',
+ 'Glutes':'គូទ',
+ 'Calves':'កំភួនជើង',
+ 'Abs':'ពោះ',
+ 'Rear Delts':'ក្រោយស្មា',
+ 'Biceps':'ដៃមុខ',
+ 'Hamstrings':'ភ្លៅក្រោយ',
+ 'quads':'ភ្លៅមុខ',
+ 'glutes':'គូទ',
+ 'calves':'កំភួនជើង',
+ 'back':'ខ្នង',
+ 'rear delts':'ស្មាក្រោយ',
+ 'lats':'ខ្នង (ក្លៀក)',
+ 'chest':'ទ្រូង',
+ 'upper chest':'ទ្រូងលើ',
+ 'front delts':'ស្មាមុខ',
+ 'side delts':'ស្មាចំហៀង',
+ 'abs':'ពោះ',
+ 'lower abs':'ក្បាលពោះក្រោម',
+ 'upper abs':'ក្បាលពោះលើ',
+ 'deep core':'ពោះជ្រៅ',
+ 'lower back held flat':'ទប់ចង្កេះកុំឲ្យកោង',
+ 'shoulders':'ស្មា',
+ 'hamstrings':'ភ្លៅក្រោយ',
+ 'upper back':'ខ្នងផ្នែកលើ',
+ 'forearms':'កំភួនដៃ',
+ 'thighs':'ភ្លៅ',
+ 'balance':'លំនឹង',
+ 'Chest and Shoulder Prep':'ត្រៀមទ្រូង និងស្មា',
+ 'Knee and Hip Prep':'ត្រៀមជង្គង់ និងត្រគាក',
+ 'Back and Arm Prep':'ត្រៀមខ្នង និងដៃ',
+ 'Hamstring and Glute Prep':'ត្រៀមភ្លៅក្រោយ និងគូទ',
+ 'Full-Body Stretch':'លាតសាច់ដុំទាំងខ្លួន',
+ '20-Minute Cardio':'ខាឌីយ៉ូ 20នាទី',
+ 'Walk · Knee lifts · Light jog':'ដើរ · លើកជង្គង់ · រត់ស្រាល',
+ 'Cool-down':'បន្ធូរសាច់ដុំ',
+ 'Could not save on this device. Download a backup before closing the page.':'មិនអាចរក្សាទុកក្នុងឧបករណ៍នេះបាន។ សូមទាញយកច្បាប់បម្រុង មុនបិទទំព័រ។',
+ 'They will be merged with your current history.':'ប្រវត្តិបច្ចុប្បន្ននឹងត្រូវបញ្ចូលគ្នា។',
+ 'Import':'នាំចូល',
+ 'Import complete':'នាំចូលបានជោគជ័យ',
+ 'Your training history has been added.':'ប្រវត្តិហាត់ត្រូវបានបញ្ចូលរួចរាល់។',
+ 'Could not import':'មិនអាចនាំចូលបាន',
+ 'Use a valid backup file (up to 8 MB) and check that this device has free storage.':'សូមប្រើច្បាប់បម្រុងត្រឹមត្រូវ (មិនលើស 8 MB) និងពិនិត្យទំហំផ្ទុកក្នុងឧបករណ៍។',
+ 'Delete all records?':'លុបកំណត់ត្រាទាំងអស់?',
+ 'Your training history and records will be deleted. Download a backup first if you want to keep them.':'ប្រវត្តិហាត់ និងកំណត់ត្រានឹងត្រូវលុប។ សូមទាញយកច្បាប់បម្រុងជាមុន ប្រសិនបើចង់រក្សាទុក។',
+ 'Your training history and records will be deleted on every device you signed in to. Download a backup first if you want to keep them.':'ប្រវត្តិហាត់ និងកំណត់ត្រានឹងត្រូវលុបលើគ្រប់ឧបករណ៍ដែលអ្នកបានចូលគណនី។ សូមទាញយកច្បាប់បម្រុងជាមុន ប្រសិនបើចង់រក្សាទុក។',
+ 'Delete all':'លុបទាំងអស់',
+ 'Could not delete the records':'មិនអាចលុបទិន្នន័យបាន',
+ 'Check that this device has free storage, then try again.':'សូមពិនិត្យទំហំផ្ទុកក្នុងឧបករណ៍ រួចសាកល្បងម្ដងទៀត។',
+ '✓ Done':'✓ រួចរាល់',
+ 'kg each':'គីឡូ/ដុំ',
+ 'kg total':'គីឡូសរុប',
+ 'Bodyweight':'ទម្ងន់ខ្លួន',
+ 'Older record · Date unknown':'កំណត់ត្រាចាស់ · មិនស្គាល់ថ្ងៃហាត់',
+ 'Exercises':'ចលនាដែលត្រូវធ្វើ',
+ 'Rest':'សម្រាក',
+ 'Rest day':'ថ្ងៃសម្រាក',
+ 'Skip to history':'រំលងទៅប្រវត្តិ',
+ 'Plan':'តារាង',
+ 'Back':'ត្រឡប់',
+ 'Skip Warm-Up':'រំលងការកម្ដៅសាច់ដុំ',
+ 'Done':'រួចរាល់',
+ 'Previous':'មុន',
+ 'Pause':'ផ្អាក',
+ 'Play':'ចាក់',
+ 'Start':'ចាប់ផ្ដើម',
+ 'Finish':'បញ្ចប់',
+ 'Next':'បន្ទាប់',
+ 'End':'ចប់',
+ 'Continue':'បន្ត',
+ 'Getting up':'កំពុងក្រោកឡើង',
+ 'Could not play the getting-up move':'មិនអាចចាក់ចលនាក្រោកបាន',
+ 'The video of getting up from Downward Dog did not finish. The next exercise is ready with its timer paused. Press Start to go on.':'វីដេអូក្រោកឡើងមិនបានចាក់ចប់។ បានបន្តទៅក្បាច់បន្ទាប់ដោយផ្អាកការរាប់ពេល។ សូមចុចចាប់ផ្ដើមដើម្បីបន្ត។',
+ 'The video of getting up from Downward Dog did not finish. The timer has ended. Press Finish to go back.':'វីដេអូក្រោកឡើងមិនបានចាក់ចប់។ ការរាប់ពេលបានចប់។ សូមចុចបញ្ចប់ដើម្បីត្រឡប់។',
+ 'Log':'កត់ត្រា',
+ 'sec':'វិ',
+ 'Right':'ស្ដាំ',
+ 'Left':'ឆ្វេង',
+ 'Weight':'ទម្ងន់',
+ 'Too heavy, lower the suggested weight':'ធ្ងន់ពេក បន្ថយទម្ងន់ណែនាំ',
+ 'Too heavy':'ធ្ងន់ពេក',
+ 'Too light, raise the suggested weight':'ស្រាលពេក បង្កើនទម្ងន់ណែនាំ',
+ 'Too light':'ស្រាលពេក',
+ 'Finish workout':'បញ្ចប់វគ្គ',
+ 'Pause or play the video':'ផ្អាក ឬចាក់វីដេអូ',
+ 'Pause or play':'ផ្អាក ឬចាក់',
+ 'Workout plan':'តារាងហាត់',
+ 'Finished':'បញ្ចប់',
+ 'In progress':'កំពុងហាត់',
+ 'Exercise records':'កំណត់ត្រាលំហាត់',
+ 'No records yet':'មិនទាន់មានកំណត់ត្រា',
+ 'Dumbbell exercises are logged in kg per dumbbell; barbell exercises in total kg, bar included. Plank is logged in seconds. Records of earlier exercise versions are kept but not compared with the new ones.':'ក្បាច់ដាំបែលកត់ជាគីឡូក្នុងមួយដុំ; ក្បាច់បារបែលកត់ទម្ងន់សរុបរួមទាំងដង។ ការទប់ខ្លួនត្រង់កត់ជាវិនាទី។ កំណត់ត្រាក្បាច់ចាស់នៅរក្សាទុក ប៉ុន្តែមិនប្រៀបធៀបជាមួយក្បាច់ថ្មីទេ។',
+ 'Compare an exercise':'ប្រៀបធៀបលំហាត់',
+ 'No history yet. Choose a training day and log your first set.':'មិនទាន់មានប្រវត្តិទេ។ ជ្រើសថ្ងៃហាត់ រួចកត់ត្រាឈុតដំបូង។',
+ 'Results by workout':'លទ្ធផលតាមវគ្គហាត់',
+ 'Date':'ថ្ងៃហាត់',
+ 'Top weight':'ទម្ងន់ខ្ពស់បំផុត',
+ 'All sets':'រាល់ឈុត',
+ 'No finished sets for this exercise yet.':'មិនទាន់មានឈុតដែលបានបញ្ចប់សម្រាប់លំហាត់នេះ។',
+ 'Confirm':'បញ្ជាក់',
+ 'Not yet':'មិនទាន់ទេ',
+ 'OK':'យល់ព្រម',
+ 'Close':'បិទ',
+ 'Your training records':'កំណត់ត្រាហាត់របស់អ្នក',
+ 'Training records':'កំណត់ត្រាហាត់',
+ 'Download a backup':'ទាញយកច្បាប់បម្រុង',
+ 'Import a backup':'នាំចូលច្បាប់បម្រុង',
+ 'Delete all records':'លុបកំណត់ត្រាទាំងអស់',
+ 'Start next week?':'ចាប់ផ្ដើមសប្ដាហ៍បន្ទាប់?',
+ 'This week’s progress stays in your history, and all 4 training days start again from zero.':'អ្វីដែលហាត់សប្ដាហ៍នេះនៅរក្សាទុកក្នុងប្រវត្តិ ហើយថ្ងៃហាត់ទាំង 4 នឹងចាប់ពីសូន្យ។',
+ 'Some sets are not finished':'មិនទាន់បញ្ចប់ឈុតទាំងអស់ទេ',
+ 'Finish this workout and start the cool-down?':'ចង់បញ្ចប់វគ្គនេះ ហើយចាប់ផ្ដើមបន្ធូរសាច់ដុំមែនទេ?',
+ 'Sign in':'ចូលគណនី',
+ 'Signed in':'បានចូលគណនី',
+ 'Sign out':'ចេញពីគណនី',
+ 'Sync now':'បញ្ចូលគ្នាឥឡូវ',
+ 'Syncing…':'កំពុងបញ្ចូលគ្នា…',
+ 'Email':'អ៊ីមែល',
+ 'Password':'ពាក្យសម្ងាត់',
+ 'Forgot password?':'ភ្លេចពាក្យសម្ងាត់?',
+ 'Your records stay the same on every device you use.':'កំណត់ត្រាហាត់ដូចគ្នាលើគ្រប់ឧបករណ៍ដែលអ្នកប្រើ។',
+ 'No internet. Your records are safe on this device and will sync later.':'គ្មានអ៊ីនធឺណិត។ កំណត់ត្រានៅក្នុងឧបករណ៍នេះ ហើយនឹងបញ្ចូលគ្នាពេលក្រោយ។',
+ 'Signed in, but the database refused access. Check its rules in Firebase.':'ចូលគណនីបាន តែកន្លែងទុកទិន្នន័យមិនអនុញ្ញាត។ សូមពិនិត្យ Rules ក្នុង Firebase។',
+ 'Could not sync. Close and reopen the app to get the newest version, then try again.':'បញ្ចូលគ្នាមិនបាន។ សូមបិទកម្មវិធី រួចបើកវិញ ដើម្បីបានកំណែថ្មី ហើយសាកម្ដងទៀត។',
+ 'Wrong email or password.':'អ៊ីមែល ឬពាក្យសម្ងាត់មិនត្រឹមត្រូវ។',
+ 'Check the email address.':'សូមពិនិត្យអាសយដ្ឋានអ៊ីមែល។',
+ 'Too many tries. Wait a few minutes, then try again.':'សាកច្រើនដងពេក។ សូមរង់ចាំបន្តិច រួចសាកម្ដងទៀត។',
+ 'This account is turned off.':'គណនីនេះត្រូវបានបិទ។',
+ 'Sign-in is not available right now.':'ពេលនេះចូលគណនីមិនបានទេ។',
+ 'No internet connection.':'គ្មានអ៊ីនធឺណិត។',
+ 'Sign-in is not set up yet.':'ការចូលគណនីមិនទាន់រៀបចំរួច។',
+ 'Enter your email.':'សូមវាយអ៊ីមែល។',
+ 'Enter your password.':'សូមវាយពាក្យសម្ងាត់។',
+ 'Check your email for a link to set a new password.':'សូមបើកអ៊ីមែល ចុចតំណ ដើម្បីដាក់ពាក្យសម្ងាត់ថ្មី។',
+ 'Enter a whole number from 0 to 10000':'សូមបញ្ចូលចំនួនគត់ពី 0 ដល់ 10000',
+ 'Ready to use\noffline':'ប្រើបានហើយ\nពេលគ្មានអ៊ីនធឺណិត',
+ 'Storage is full\nNot all saved':'ទូរស័ព្ទពេញ\nទុកមិនអស់',
+ 'Bench Press':'រុញទ្រូងលើកៅអី',
+ 'Incline Press':'រុញលើកៅអីផ្អៀង',
+ 'Shoulder Press':'រុញស្មាឡើងលើ',
+ 'One-Arm Row':'ទាញដៃម្ខាង',
+ 'Lateral Raise':'លើកដៃចំហៀង',
+ 'Triceps Extension':'លាតដៃលើក្បាល',
+ 'Split Squat':'អង្គុយជើងម្ខាង',
+ 'Romanian Deadlift':'ឱនលើកទម្ងន់',
+ 'Squat':'អង្គុយចុះឡើង',
+ 'Calf Raise':'លើកកែងជើង',
+ 'Plank':'ទប់ខ្លួនត្រង់',
+ 'Weighted Crunch':'ក្រោកពោះកាន់ទម្ងន់',
+ 'Bent-Over Row':'ឱនទាញទម្ងន់',
+ 'Pullover':'ទាញពីលើក្បាល',
+ 'Bench Fly':'ត្រដាងដៃលើកៅអី',
+ 'Rear Delt Fly':'ត្រដាងដៃស្មាក្រោយ',
+ 'Biceps Curl':'បត់ដៃលើកទម្ងន់',
+ 'Hammer Curl':'បត់ដៃកាន់បញ្ឈរ',
+ 'Single-Leg RDL':'ឱនជើងម្ខាង',
+ 'Reverse Lunge':'ឈានថយក្រោយ',
+ 'Leg Raise':'ដេកលើកជើង',
+ 'Dead Bug':'ដេកលាតដៃជើងឆ្លាស់',
+ 'Barbell Back Squat':'អង្គុយចុះឡើងកាន់បារបែល',
+ 'Barbell Bench Press':'រុញបារបែលលើកៅអី',
+ 'Barbell Bent-Over Row':'ឱនទាញបារបែល',
+ 'Barbell Romanian Deadlift (RDL)':'ឱនលើកបារបែល',
+ 'Bench Leg Raise':'ដេកលើកជើងលើកៅអី',
+ 'Bench-Supported One-Arm Dumbbell Row':'ទាញដាំបែលដៃម្ខាងលើកៅអី',
+ 'Bulgarian Split Squat':'អង្គុយជើងម្ខាងលើកៅអី',
+ 'Chest-Supported Rear Delt Fly':'ត្រដាងដៃស្មាក្រោយលើកៅអី',
+ 'Dumbbell Bench Fly':'ត្រដាងដាំបែលលើកៅអី',
+ 'Dumbbell Bench Press':'រុញដាំបែលលើកៅអី',
+ 'Dumbbell Bent-Over Row':'ឱនទាញដាំបែល',
+ 'Dumbbell Calf Raise':'លើកកែងជើងកាន់ដាំបែល',
+ 'Dumbbell Pullover':'ទាញដាំបែលពីលើក្បាល',
+ 'Goblet Squat':'អង្គុយចុះឡើងកាន់ដាំបែល',
+ 'Incline Dumbbell Press':'រុញដាំបែលលើកៅអីផ្អៀង',
+ 'Overhead Triceps Extension':'លាតដៃកាន់ដាំបែលលើក្បាល',
+ 'Seated Dumbbell Shoulder Press':'អង្គុយរុញដាំបែលឡើងលើ',
+ 'Single-Leg Romanian Deadlift (RDL)':'ឱនលើកទម្ងន់ជើងម្ខាង',
+ 'Weighted Decline Bench Crunch':'ក្រោកពោះលើកៅអីទ្រេត',
+ 'Warm-Up':'កម្ដៅសាច់ដុំ',
+ 'Alternating Knee Lifts':'លើកជង្គង់ឆ្លាស់គ្នា',
+ 'Knee Lifts':'លើកជង្គង់',
+ 'Arm Circles':'បង្វិលដៃ',
+ 'Bodyweight Hip Hinge':'ឱនបត់ត្រគាក',
+ 'Bodyweight Squat':'អង្គុយចុះឡើងដៃទទេ',
+ 'Calm Breathing':'ដកដង្ហើមយឺតៗ',
+ 'Closing Breathing':'ដកដង្ហើមបញ្ចប់',
+ 'Warm-up Walk':'ដើរកម្ដៅសាច់ដុំ',
+ 'Cool-down Walk':'ដើរបន្ធូរសាច់ដុំ',
+ 'Light Walk':'ដើរស្រាលៗ',
+ 'Light Jog':'រត់ស្រាលៗ',
+ 'Cross-Body Shoulder Stretch':'លាតស្មាទាញដៃកាត់ទ្រូង',
+ 'Downward Dog':'ឱនលើកត្រគាកឡើង',
+ 'Empty-Bar Barbell Row':'ឱនទាញដងបារបែលទទេ',
+ 'Heavy Set Warm-up':'សាកទម្ងន់មុនឈុតធ្ងន់',
+ 'Light Bench Press':'រុញទ្រូងទម្ងន់ស្រាល',
+ 'Light RDL':'ឱនលើកទម្ងន់ស្រាល',
+ 'Light Shoulder Press':'រុញស្មាទម្ងន់ស្រាល',
+ 'Low Lunge Hip Stretch':'ឈានទាប លាតត្រគាក',
+ 'Lunge Hip Stretch':'ឈានលាតត្រគាក',
+ 'Lunge to Downward Dog':'ឈាន រួចលើកត្រគាកឡើង',
+ 'Moderate-Weight Test Set':'សាកមួយឈុតទម្ងន់មធ្យម',
+ 'RDL Test Set':'សាកមួយឈុតឱនលើកទម្ងន់',
+ 'Shoulder & Arm Mobility':'បន្ធូរស្មា និងដៃ',
+ 'Side Bend':'ផ្អៀងខ្លួនទៅចំហៀង',
+ 'Cardio':'ខាឌីយ៉ូ',
+ 'reps':'ដង',
+ 'sets':'ឈុត',
+ 'kg':'គីឡូ',
+ 'Barbell':'បារបែល',
+ 'Dumbbell':'ដាំបែល',
+ 'start':'ចាប់ផ្ដើម',
+ 'end':'ចប់',
+ 'Start position':'ទីតាំងចាប់ផ្ដើម',
+ 'End position':'ទីតាំងចប់',
+ 'triceps':'ដៃក្រោយ',
+ 'biceps':'ដៃមុខ',
+ 'Sleep well':'គេងឲ្យគ្រប់',
+ 'Walk lightly':'ដើរស្រាលៗ',
+ 'Drink enough water':'ផឹកទឹកឲ្យគ្រប់',
+ 'No lifting':'សម្រាកពីការលើកទម្ងន់'
+}));
+/* Phrases with numbers or names inside. The part in brackets is looked up again where needed. */
+const KHMER_SIDES={Arm:'ដៃ',Leg:'ជើង',Flank:'ចំហៀង','Leg Forward':'ជើង'};
+const KHMER_RULES=[
+ [/^Day (\d)$/,'ថ្ងៃ $1'],
+ [/^Day (\d)( · |,? )(.+)$/s,(_,n,gap,rest)=>'ថ្ងៃទី '+n+gap+inKhmer(rest)],
+ [/^(.+) →$/s,(_,words)=>inKhmer(words)+' →'],
+ [/^(Right|Left) (Arm|Leg|Flank|Leg Forward)$/,(_,side,part)=>KHMER_SIDES[part]+inKhmer(side)+(part==='Leg Forward'?'នៅមុខ':'')],
+ [/^(\d+) exercises$/,'$1 លំហាត់'],
+ [/^(\d+) of (\d+) sets done$/,'បានធ្វើ $1/$2 ឈុត'],
+ [/^(\d+)\/(\d+) sets$/,'$1/$2 ឈុត'],
+ [/^About (\d+) min$/,'ប្រហែល $1នាទី'],
+ [/^([\d–]+) min$/,'$1នាទី'],
+ [/^(\d+) min (\d+) sec$/,'$1នាទី $2វិនាទី'],
+ [/^((?:\d+ × )?[\d–]+) sec$/,'$1វិនាទី'],
+ [/^([\d–]+) reps$/,'$1ដង'],
+ [/^1 × ([\d–]+)$/,(all,n,at,text,node)=>node?.parentElement?.closest('.prescribe')?all:'1ឈុត × '+n+'ដង'],
+ [/^(\d+) small · (\d+) big$/,'$1ជុំតូច · $2ជុំធំ'],
+ [/^(\d+) each way$/,'$1ជុំ/ទិស'],
+ [/^(.+?)( ?)\/side(.*)$/s,(_,before,gap,after)=>before+gap+'/ម្ខាង'+after],
+ [/^(.+) · (\d+) sec down$/,'$1 · ចុះយឺត $2វិ'],
+ [/^(.+) · (Right|Left)$/,(_,name,side)=>inKhmer(name)+' · '+inKhmer(side)],
+ [/^(.+) · (Right|Left) (Arm|Leg|Flank|Leg Forward)$/,(_,name,side,part)=>inKhmer(name)+' · '+KHMER_SIDES[part]+inKhmer(side)+(part==='Leg Forward'?'នៅមុខ':'')],
+ [/^(.+) and (\d+) more$/s,(_,name,n)=>inKhmer(name)+' និង '+n+' ទៀត'],
+ [/^Target muscles: (.+)$/s,(_,list)=>'សាច់ដុំគោលដៅ: '+list.split(', ').map(area=>inKhmer(area)).join(', ')],
+ [/^Set (\d+)( Right| Left)? done$/,(_,n,side='')=>'ឈុតទី '+n+(side?' '+inKhmer(side.trim()):'')+' រួចរាល់'],
+ [/^Set (\d+) · reps, or seconds for plank$/,'ឈុតទី $1 · ចំនួនដង ឬវិនាទីសម្រាប់ការទប់ខ្លួនត្រង់'],
+ [/^Set (\d+) · reps for right and left$/,'ឈុតទី $1 · ចំនួនដងសម្រាប់ស្ដាំ និងឆ្វេង'],
+ [/^Set (\d+)( Right| Left)?: (.+)$/s,(_,n,side='',rest)=>'ឈុតទី '+n+(side?' '+inKhmer(side.trim()):'')+': '+rest.replace('Barbell','បារបែល').replace('Dumbbell','ដាំបែល').replace(' kg',' គីឡូ').replace(' sec',' វិ').replace('(not finished)','(មិនទាន់បញ្ចប់)')],
+ [/^(.+) \(earlier version\)$/s,(_,name)=>inKhmer(name)+' (កំណែមុន)'],
+ [/^(\d+) sets · (Finished|In progress)$/,(_,n,state)=>n+' ឈុត · '+inKhmer(state)],
+ [/^(Barbell|Dumbbell) · (.+) kg$/,(_,kind,n)=>inKhmer(kind)+' · '+n+' គីឡូ'],
+ [/^([\d.]+) kg$/,'$1 គីឡូ'],
+ [/^([\d—].*|(?:Right|Left) .+) (reps|sec)$/s,(_,list,unit)=>list.replaceAll('Right','ស្ដាំ').replaceAll('Left','ឆ្វេង')+(unit==='sec'?' វិ':' ដង')],
+ [/^(\d+) workouts? · (\d+) finished$/,'$1 វគ្គ · បញ្ចប់ $2 វគ្គ'],
+ [/^Import (\d+) workouts?\?$/,'នាំចូល $1 វគ្គហាត់?'],
+ [/^Synced at (.+)$/,'បានបញ្ចូលគ្នាម៉ោង $1'],
+ [/^Saving offline\n(.+)$/,'កំពុងទុកក្នុងទូរស័ព្ទ\n$1']
+];
+function inKhmer(text,node) {
+ const core=text.trim();
+ if(lang!=='km'||!/[a-z]/i.test(core))return text;
+ /* «Back» is a button everywhere but among the muscles. */
+ let found=core==='Back'&&node?.parentElement?.closest('.dfocus')?'ខ្នង':KHMER.get(core);
+ if(found===undefined)for(const [pattern,words] of KHMER_RULES)if(pattern.test(core)){found=typeof words==='string'?core.replace(pattern,words):words(...pattern.exec(core),0,core,node);break;}
+ return found===undefined?text:text.replace(core,()=>found);
+}
+/* Written out here because not every browser knows Khmer month names. */
+const KHMER_MONTHS=['មករា','កុម្ភៈ','មីនា','មេសា','ឧសភា','មិថុនា','កក្កដា','សីហា','កញ្ញា','តុលា','វិច្ឆិកា','ធ្នូ'];
+const khmerDate=date=>date.getDate()+' '+KHMER_MONTHS[date.getMonth()]+' '+date.getFullYear()+' ម៉ោង '+date.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+const LANG_NAMES=['aria-label','title','placeholder','alt'],englishNames=new WeakMap();
+function putInKhmer(root) {
+ if(lang!=='km')return;
+ const text=node=>{const words=inKhmer(node.nodeValue,node);if(words!==node.nodeValue)node.nodeValue=words;};
+ if(root.nodeType===3){if(!/^(SCRIPT|STYLE)$/.test(root.parentNode?.nodeName))text(root);return;}
+ if(root.nodeType!==1||/^(SCRIPT|STYLE)$/.test(root.nodeName))return;
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,node=>/^(SCRIPT|STYLE)$/.test(node.nodeName)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT);
+ for(let node=root;node;node=walker.nextNode()){
+  if(node.nodeType===3){text(node);continue;}
+  for(const name of LANG_NAMES){
+   const was=node.getAttribute(name);if(!was)continue;
+   const words=inKhmer(was,node);if(words===was)continue;
+   englishNames.set(node,{...englishNames.get(node),[name]:was});node.setAttribute(name,words);
+  }
+ }
+}
+/* Whatever is written later (dialogs, timers, messages) is put in Khmer before it is painted. */
+const khmerWatch=new MutationObserver(changes=>{
+ for(const change of changes){
+  if(change.type==='childList')change.addedNodes.forEach(putInKhmer);
+  else if(change.type==='characterData')putInKhmer(change.target);
+  else{const was=change.target.getAttribute(change.attributeName),words=was?inKhmer(was,change.target):was;if(words!==was)change.target.setAttribute(change.attributeName,words);}
+ }
+});
+function useLanguage(next) {
+ lang=next;document.documentElement.lang=next;
+ const button=document.getElementById('langbtn'),other=next==='km'?'English':'ភាសាខ្មែរ';
+ khmerWatch.disconnect();
+ /* The header buttons are not drawn again, so their names are put back here. */
+ if(next==='en')document.querySelectorAll('.top-actions>*').forEach(el=>{for(const [name,was] of Object.entries(englishNames.get(el)||{}))el.setAttribute(name,was);});
+ button.title=other;button.setAttribute('aria-label',other);button.lang=next==='km'?'en':'km';
+ if(next!=='km')return;
+ putInKhmer(document.body);
+ khmerWatch.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:LANG_NAMES});
+}
+useLanguage(lang);
+document.getElementById('langbtn').onclick=()=>{
+ const next=lang==='km'?'en':'km';
+ try{localStorage.setItem(LANG_KEY,next);}catch{}
+ useLanguage(next);render();
+};
 // Khmer digits typed into a field turn into ordinary ones as they are typed.
 document.addEventListener('input',event=>{
  const field=event.target;
@@ -9577,7 +9926,7 @@ function recommendationState(id){
  const next=index>=0?(guide.values[index+1]??value+step):(Number.isSafeInteger(value+step)?value+step:null);
  return{guide,value,previous,next,label:value+' '+guide.unit};
 }
-const formatDate = s => s.legacy ? 'Older record · Date unknown' : new Date(s.startedAt).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'});
+const formatDate = s => s.legacy ? 'Older record · Date unknown' : lang==='km' ? khmerDate(new Date(s.startedAt)) : new Date(s.startedAt).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'});
 function tally(d) {
  let n = 0, t = 0;
  PLAN[d].items.forEach((_,i) => {const p=itemProgress(d,i);n+=p.n;t+=p.t;});
@@ -9648,7 +9997,8 @@ function weekMuscleArt(art) {
 }
 
 // A hyphenated word such as Cool-down or One-Arm stays on one line.
-const keepHyphens=html=>html.replace(/[A-Za-z]+(?:-[A-Za-z]+)+/g,'<span class="keep">$&</span>');
+// Exercise names. In Khmer the whole name is looked up before its hyphens split it into parts.
+const keepHyphens=html=>inKhmer(html.replaceAll('&amp;','&')).replace(/&/g,'&amp;').replace(/[A-Za-z]+(?:-[A-Za-z]+)+/g,'<span class="keep">$&</span>');
 // Each area is its own span: one per line on phones, joined by dots elsewhere.
 const focusWords=text=>String(text||'').split(' · ').map(word=>'<span>'+esc(word)+'</span>').join('<i>&nbsp;· </i>');
 function planView() {
@@ -9665,7 +10015,7 @@ function planView() {
   }
   if (w.rest) {
    cards.push('<div class="week-card restday rest-card" data-week="' + String(i + 1).padStart(2,'0') + '"><span class="dnum">Day ' + (i + 1) + '</span><span class="restname">' + esc(w.name_km || 'Rest') + '</span>' +
-    '<span class="note">' + esc(w.note).split(' ').map(part=>'<bdi class="keep">'+part+'</bdi>').join(' ') + '</span><span class="week-action">Recovery</span>' +
+    '<span class="note">' + esc(inKhmer(w.note)).split(' ').map(part=>'<bdi class="keep">'+part+'</bdi>').join(' ') + '</span><span class="week-action">Recovery</span>' +
     weekExerciseList(['Sleep well','Walk lightly','Drink enough water','No lifting'],'Rest day')+weekMuscleArt('rest')+'</div>');
    return;
   }
@@ -9951,7 +10301,7 @@ function askConfirm({label='Confirm',title,message,accept='Continue',cancel='Not
   layer.querySelector('.confirm-accept').focus();
  });
 }
-// Same dialog as askConfirm, with one row per thing the user can do with the records.
+// Opened from the account window. Same dialog as askConfirm, with one row per thing the user can do with the records.
 function openDataDialog() {
  document.querySelector('.confirm-layer')?.remove();
  const icon=path=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg>';
@@ -9965,7 +10315,7 @@ function openDataDialog() {
   '<span class="lab">Data</span><h2 id="confirm-title">Your training records</h2><div class="data-choices">'+
   choices.map(([label,path],i)=>'<button type="button"'+(i===2?' class="danger"':'')+'>'+icon(path)+'<span>'+label+'</span></button>').join('')+
   '</div><div class="confirm-actions"><button class="confirm-cancel" type="button">Close</button></div></section>';
- const close=()=>{layer.remove();document.removeEventListener('keydown',onKey,true);document.getElementById('databtn')?.focus({preventScroll:true});};
+ const close=()=>{layer.remove();document.removeEventListener('keydown',onKey,true);document.getElementById('accountbtn')?.focus({preventScroll:true});};
  const onKey=e=>{if(e.key==='Escape'){e.preventDefault();close();}};
  layer.addEventListener('click',e=>{if(e.target===layer)close();});
  layer.querySelector('.confirm-cancel').onclick=close;
@@ -9974,13 +10324,13 @@ function openDataDialog() {
  document.body.append(layer);
  layer.querySelector('.confirm-cancel').focus({preventScroll:true});
 }
-document.getElementById('databtn').onclick=openDataDialog;
 // The account window: sign in, or who is signed in and whether the records are together.
 function openAccountDialog() {
  document.querySelector('.confirm-layer')?.remove();
  const layer=document.createElement('div');
  layer.className='confirm-layer';
  const icon=path=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg>';
+ const RECORDS='M4.8 5.8c0-1.55 3.2-2.8 7.2-2.8s7.2 1.25 7.2 2.8-3.2 2.8-7.2 2.8-7.2-1.25-7.2-2.8v12.4c0 1.55 3.2 2.8 7.2 2.8s7.2-1.25 7.2-2.8V5.8M4.8 12c0 1.55 3.2 2.8 7.2 2.8s7.2-1.25 7.2-2.8';
  const close=()=>{layer.remove();document.removeEventListener('keydown',onKey,true);document.removeEventListener('accountchange',onChange);document.getElementById('accountbtn')?.focus({preventScroll:true});};
  const onKey=e=>{if(e.key==='Escape'){e.preventDefault();close();}};
  const onChange=()=>{const line=layer.querySelector('.account-state');if(line)line.textContent=stateText();if(account.state()==='signin'&&line)draw();};
@@ -9989,11 +10339,13 @@ function openAccountDialog() {
  const shell=(title,body)=>{
   layer.innerHTML='<section class="confirm-dialog data-dialog account-dialog" role="dialog" aria-modal="true" aria-labelledby="confirm-title"><span class="lab">Account</span><h2 id="confirm-title">'+title+'</h2>'+body+'</section>';
   layer.querySelector('.confirm-cancel').onclick=close;
+  layer.querySelector('.account-records').onclick=()=>{close();openDataDialog();};
  };
  const draw=()=>{
   if(account.email()&&account.state()!=='signin'){
    shell('Signed in','<p class="account-email">'+esc(account.email())+'</p><p class="account-state" role="status">'+esc(stateText())+'</p><div class="data-choices">'+
     '<button type="button" id="accountsync">'+icon('M19.5 12a7.5 7.5 0 0 1-13.2 4.9M4.5 12a7.5 7.5 0 0 1 13.2-4.9M17.9 3.6v3.7h-3.7M6.1 20.4v-3.7h3.7')+'<span>Sync now</span></button>'+
+    '<button type="button" class="account-records">'+icon(RECORDS)+'<span>Training records</span></button>'+
     '<button type="button" id="accountout">'+icon('M10 4.5H5.5v15H10M14.5 8l4 4-4 4M18 12H9.5')+'<span>Sign out</span></button></div>'+
     '<div class="confirm-actions"><button class="confirm-cancel" type="button">Close</button></div>');
    layer.querySelector('#accountsync').onclick=()=>account.sync();
@@ -10004,7 +10356,7 @@ function openAccountDialog() {
   shell('Sign in','<form novalidate><p>Your records stay the same on every device you use.</p>'+
    '<label>Email<input type="email" name="email" autocomplete="username" autocapitalize="none" spellcheck="false" value="'+esc(account.email())+'"></label>'+
    '<label>Password<input type="password" name="password" autocomplete="current-password"></label>'+
-   '<p class="account-message" role="alert"></p><button type="button" class="account-forgot">Forgot password?</button>'+
+   '<p class="account-message" role="alert"></p><div class="account-links"><button type="button" class="account-forgot">Forgot password?</button><button type="button" class="account-records">Training records</button></div>'+
    '<div class="confirm-actions"><button class="confirm-cancel" type="button">Close</button><button class="confirm-accept" type="submit">Sign in</button></div></form>');
   const form=layer.querySelector('form'),{email,password}=form.elements,line=form.querySelector('.account-message'),send=form.querySelector('.confirm-accept');
   const say=(text,good=false)=>{line.textContent=text;line.classList.toggle('good',good);};
@@ -11073,6 +11425,7 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
   const say = text => {
     // Shown beside the arm on the home page, in place of the app's name.
     const root = document.documentElement;
+    if (text && typeof inKhmer === 'function') text = inKhmer(text);
     root.toggleAttribute('data-offline-note', !!text);
     if (text) root.style.setProperty('--offline-note', JSON.stringify(text).replace('\\n', '\\a '));
     else root.style.removeProperty('--offline-note');
