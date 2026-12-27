@@ -1960,6 +1960,23 @@ html[lang=km] :is(.lifting-copy>.weight-stepper .weight-guide-label,.weight-step
    starts level with them (fitBleed measures the button). */
 :is(.lifting-view,.guided-view) .lifting-toolbar.lifting-toolbar{position:relative;top:4px}
 @media (min-aspect-ratio:1081/1000){:is(.lifting-view,.guided-view) .lifting-toolbar.lifting-toolbar{top:9px}}
+/* Small rewards: a check that pops, a few sparks, and one moment at the end of a workout. */
+@keyframes tick-pop{0%{transform:scale(.3) rotate(-14deg)}55%{transform:scale(1.28) rotate(4deg)}100%{transform:none}}
+.tick-btn.just-checked::before{animation:tick-pop .4s cubic-bezier(.2,.8,.3,1)}
+.spark-layer{position:fixed;left:0;top:0;width:0;height:0;z-index:70;pointer-events:none}
+.spark-layer i{position:absolute;left:-2.5px;top:-6px;width:5px;height:12px;border-radius:2.5px;background:#8ff0bd}
+.spark-layer i:nth-child(3n){background:#fff}.spark-layer i:nth-child(3n+1){background:#35d587}
+.account-dialog{position:relative}
+.account-sound{position:absolute;top:16px;right:16px;display:grid;place-items:center;width:46px;height:46px;padding:0;border:1px solid var(--glass-edge);border-radius:13px;background:rgba(255,255,255,.045);color:var(--ink)}
+.account-sound[aria-pressed="false"]{color:var(--ink-2)}
+.account-sound svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.finish-moment{position:fixed;inset:0;z-index:80;display:grid;place-content:center;justify-items:center;gap:8px;padding:24px;background:rgba(5,8,15,.97);color:#fff;text-align:center;cursor:default}
+.finish-moment canvas{position:absolute;inset:0;width:100%;height:100%}
+.finish-moment svg{width:116px;height:116px;margin-bottom:10px;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.finish-moment .disc{fill:#35d587;stroke:none}
+.finish-moment .mark{stroke:#05230f;stroke-width:3;stroke-dasharray:1}
+.finish-moment b{font-size:34px;font-weight:750;line-height:1.35}
+.finish-moment span{color:#c3ccd9;font-size:19px;line-height:1.5}
 /* Safari can cut the slanted number at its own box while it moves: room all round, taken back
    by the margins, so nothing else shifts. */
 .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper .weight-number.weight-number{margin:-.25em -.3em;padding:.25em .3em}
@@ -9973,6 +9990,163 @@ function moveExerciseRail(list,from,to){
  },{passive:false});
  document.addEventListener('dblclick',event=>event.preventDefault());
 })();
+// Sounds are played on the spot from tuned wooden bars (like a marimba) in D, so there are no
+// files to load. They mix with the user's own music, and on an iPhone the silent switch mutes them.
+const SOUNDS={
+ bar(ac,to,t,f,v,len=.45){
+  for(const [ratio,level,time] of [[1,1,len],[3.93,.26,len*.28],[9.4,.07,len*.09]]){
+   if(f*ratio>ac.sampleRate*.45)continue;
+   const o=ac.createOscillator(),g=ac.createGain();
+   o.frequency.value=f*ratio;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*level,t+.003);
+   g.gain.exponentialRampToValueAtTime(.0001,t+.003+time);
+   o.connect(g).connect(to);o.start(t);o.stop(t+time+.02);
+  }
+  SOUNDS.air(ac,to,t,1900,1500,v*.35,.018);
+ },
+ air(ac,to,t,from,till,v,len){
+  const n=Math.ceil(ac.sampleRate*len),b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);
+  for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
+  const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();
+  s.buffer=b;f.type='bandpass';f.Q.value=.9;f.frequency.setValueAtTime(from,t);f.frequency.exponentialRampToValueAtTime(till,t+len);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+len*.3);g.gain.linearRampToValueAtTime(0,t+len);
+  s.connect(f).connect(g).connect(to);s.start(t);
+ },
+ tap(ac,to,t){SOUNDS.bar(ac,to,t,293.66,.16,.09);},
+ // Each finished set is one note higher than the one before.
+ set(ac,to,t,place,total){
+  const notes=[587.33,659.26,739.99,880,987.77,1174.66,1318.51,1479.98],f=notes[total<=4?[0,2,3,5][place]??5:Math.min(7,place)];
+  SOUNDS.bar(ac,to,t,f,.5,.5);SOUNDS.bar(ac,to,t,f/2,.22,.35);
+ },
+ unset(ac,to,t){SOUNDS.bar(ac,to,t,369.99,.24,.16);SOUNDS.bar(ac,to,t+.07,293.66,.2,.2);},
+ exercise(ac,to,t){[587.33,739.99,880,1174.66].forEach((f,i)=>SOUNDS.bar(ac,to,t+i*.085,f,.42+i*.03,i===3?.9:.4));SOUNDS.bar(ac,to,t+.255,587.33,.22,.7);},
+ finish(ac,to,t){
+  [440,587.33,739.99,880].forEach((f,i)=>SOUNDS.bar(ac,to,t+i*.12,f,.42,.45));
+  for(const f of [293.66,587.33,739.99,880,1174.66])SOUNDS.bar(ac,to,t+.56,f,.27,1.6);
+  [1479.98,1760,2349.32].forEach((f,i)=>SOUNDS.bar(ac,to,t+.8+i*.1,f,.13,.6));
+ },
+ up(ac,to,t){SOUNDS.bar(ac,to,t,659.26,.26,.14);},
+ down(ac,to,t){SOUNDS.bar(ac,to,t,493.88,.26,.14);},
+ next(ac,to,t){SOUNDS.bar(ac,to,t,440,.17,.1);SOUNDS.bar(ac,to,t+.06,587.33,.19,.16);},
+ back(ac,to,t){SOUNDS.bar(ac,to,t,587.33,.17,.1);SOUNDS.bar(ac,to,t+.06,440,.19,.16);},
+ count(ac,to,t){SOUNDS.bar(ac,to,t,880,.62,.24);},
+ go(ac,to,t){SOUNDS.bar(ac,to,t,1174.66,.45,.7);SOUNDS.bar(ac,to,t,587.33,.3,.6);}
+};
+const sound=(()=>{
+ const AC=window.AudioContext||window.webkitAudioContext,KEY='db1-sound';
+ let ac=null,input=null,last=-1e9;
+ const on=()=>localStorage.getItem(KEY)!=='off';
+ // A little room around the bars, and a limiter so that notes together never crackle.
+ const wire=ac=>{
+  const into=ac.createGain(),dry=ac.createGain(),wet=ac.createGain(),room=ac.createConvolver(),limit=ac.createDynamicsCompressor();
+  const n=Math.floor(ac.sampleRate*.8),ir=ac.createBuffer(2,n,ac.sampleRate);
+  for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);let y=0;for(let i=0;i<n;i++){y+=(Math.random()*2-1-y)*.3;d[i]=y*Math.pow(1-i/n,3.2);}}
+  room.buffer=ir;dry.gain.value=.62;wet.gain.value=.2;
+  limit.threshold.value=-9;limit.ratio.value=8;limit.attack.value=.002;limit.release.value=.14;
+  into.connect(dry).connect(limit);into.connect(room).connect(wet).connect(limit);limit.connect(ac.destination);
+  return into;
+ };
+ const wake=()=>{
+  if(!AC||!on())return false;
+  if(!ac){
+   if(navigator.userActivation&&!navigator.userActivation.hasBeenActive)return false;
+   try{if(navigator.audioSession)navigator.audioSession.type='ambient';}catch(error){}
+   try{ac=new AC();input=wire(ac);}catch(error){ac=null;return false;}
+  }
+  if(ac.state!=='running')ac.resume().catch(()=>{});
+  return true;
+ };
+ const play=(name,...rest)=>{
+  last=performance.now();
+  if(wake())try{SOUNDS[name](ac,input,ac.currentTime+.008,...rest);}catch(error){}
+ };
+ document.addEventListener('pointerup',wake,{capture:true,passive:true});
+ document.addEventListener('visibilitychange',()=>{
+  if(!ac)return;
+  if(document.hidden){if(!routine.running)ac.suspend().catch(()=>{});}else ac.resume().catch(()=>{});
+ });
+ // Every other button gives a quiet knock.
+ document.addEventListener('click',event=>{
+  const button=event.target.closest?.('button,.week-card');
+  if(button&&!button.disabled&&performance.now()-last>90)play('tap');
+ });
+ return {on,play,wire,set(value){localStorage.setItem(KEY,value?'on':'off');if(value)play('exercise');else last=performance.now();}};
+})();
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const buzz=pattern=>{if(sound.on())try{navigator.vibrate?.(pattern);}catch(error){}};
+const pulse=(node,size=1.14,duration=320)=>{if(node?.animate&&!calm())node.animate([{scale:1},{scale:size,offset:.4},{scale:1}],{duration,easing:'cubic-bezier(.3,.7,.3,1)'});};
+function sparks(node){
+ if(!node.animate||calm())return;
+ const box=node.getBoundingClientRect(),layer=document.createElement('div');
+ layer.className='spark-layer';layer.setAttribute('aria-hidden','true');
+ layer.style.transform=`translate(${box.left+box.width/2}px,${box.top+box.height/2}px)`;
+ const count=12;
+ for(let i=0;i<count;i++){
+  const spark=document.createElement('i'),angle=(i+.5)/count*360,x=Math.sin(angle*Math.PI/180),y=-Math.cos(angle*Math.PI/180);
+  // They start at the edge of the button, which is wide and low.
+  const edge=Math.min(box.width/2/Math.max(.01,Math.abs(x)),box.height/2/Math.max(.01,Math.abs(y))),far=edge+20+(i%3)*9;
+  layer.append(spark);
+  spark.animate([{transform:`translate(${x*edge*.8}px,${y*edge*.8}px) rotate(${angle}deg) scale(1)`,opacity:1},{opacity:1,offset:.6},{transform:`translate(${x*far}px,${y*far}px) rotate(${angle}deg) scale(.3)`,opacity:0}],{duration:560,easing:'cubic-bezier(.2,.6,.3,1)',fill:'both'});
+ }
+ document.body.append(layer);setTimeout(()=>layer.remove(),620);
+}
+// After a set is checked or taken back.
+function setFeedback(button,row,on){
+ const tracker=button.closest('.tracker'),ticks=[...tracker.querySelectorAll('.tick-btn')],done=ticks.filter(x=>x.getAttribute('aria-pressed')==='true').length;
+ button.classList.toggle('just-checked',on);
+ if(!on){sound.play('unset');return;}
+ sparks(button);pulse(row.querySelector('.r-in'),1.2);
+ if(done<ticks.length){sound.play('set',done-1,ticks.length);buzz(14);return;}
+ sound.play('exercise');buzz([14,60,24]);
+ // The whole exercise is done: its sets answer one after another and the next button calls.
+ if(calm())return;
+ [...tracker.querySelectorAll('.setrow')].forEach((set,i)=>set.animate?.([{scale:1},{scale:1.05,offset:.4},{scale:1}],{duration:340,delay:90+i*85,easing:'ease-out'}));
+ pulse(document.querySelector('.lifting-step[aria-current="true"] .rsn'),1.35,460);
+ document.getElementById('nextbtn')?.animate?.([{scale:1},{scale:1.13},{scale:1}],{duration:520,delay:620,iterations:2,easing:'ease-in-out'});
+}
+const celebrated=new Set();
+function finishMoment(day){
+ const key=day.id+new Date().toDateString();
+ if(celebrated.has(key)){sound.play('go');return;}
+ celebrated.add(key);sound.play('finish');buzz([20,70,20,70,60]);
+ document.querySelector('.finish-moment')?.remove();
+ const layer=document.createElement('div');layer.className='finish-moment';layer.setAttribute('role','status');
+ layer.innerHTML='<canvas aria-hidden="true"></canvas><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="disc" cx="12" cy="12" r="11.5"/><path class="mark" pathLength="1" d="M7 12.4l3.4 3.5L17.2 8.6"/></svg><b>Workout complete</b><span>'+esc(day.name_km)+'</span>';
+ let gone=false;
+ const leave=()=>{
+  if(gone)return;gone=true;
+  if(!layer.animate||calm()){layer.remove();return;}
+  layer.animate([{opacity:1},{opacity:0}],{duration:260,fill:'forwards'});setTimeout(()=>layer.remove(),260);
+ };
+ layer.onclick=leave;document.body.append(layer);setTimeout(leave,calm()?1600:2600);
+ if(!layer.animate||calm())return;
+ layer.animate([{opacity:0},{opacity:1}],{duration:180});
+ layer.querySelector('svg').animate([{transform:'scale(.2)'},{transform:'scale(1.12)',offset:.6},{transform:'none'}],{duration:520,easing:'cubic-bezier(.2,.8,.3,1)'});
+ layer.querySelector('.mark').animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:380,delay:330,easing:'ease-out',fill:'backwards'});
+ layer.querySelectorAll('b,span').forEach((line,i)=>line.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:380,delay:420+i*110,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'}));
+ const canvas=layer.querySelector('canvas'),pen=canvas.getContext('2d'),density=Math.min(2,devicePixelRatio||1),w=layer.clientWidth,h=layer.clientHeight;
+ canvas.width=w*density;canvas.height=h*density;pen.scale(density,density);
+ const colors=['#e8152a','#35d587','#f5b50a','#ffffff','#38b6f2'],force=Math.sqrt(h/850),scraps=Array.from({length:110},(_,i)=>{
+  const angle=(i/110*2-1)*1.25+Math.random()*.3-.15,speed=(420+Math.random()*560)*force;
+  return {vx:Math.sin(angle)*speed*Math.max(1,w/h),vy:-Math.cos(angle)*speed,size:5+Math.random()*6,turn:Math.random()*6.3,spin:Math.random()*12-6,color:colors[i%5]};
+ });
+ const begin=performance.now()+300;
+ const draw=now=>{
+  if(!layer.isConnected)return;
+  const t=(now-begin)/1000;
+  if(t>0){
+   pen.clearRect(0,0,w,h);
+   for(const s of scraps){
+    // Thrown up from the middle, slowed by the air, then falling.
+    const slow=(1-Math.exp(-1.6*t))/1.6,x=w/2+s.vx*slow,y=h*.46+s.vy*slow+230*force*t*t;
+    if(y>h+20)continue;
+    pen.save();pen.translate(x,y);pen.rotate(s.turn+s.spin*t);pen.scale(1,Math.cos(s.spin*t*1.3+s.turn));
+    pen.fillStyle=s.color;pen.fillRect(-s.size/2,-s.size*.32,s.size,s.size*.64);pen.restore();
+   }
+  }
+  requestAnimationFrame(draw);
+ };
+ requestAnimationFrame(draw);
+}
 const routine = { id:'', step:0, left:0, running:false, returnView:'plan', timer:0 };
 const KHMER_DIGITS='០១២៣៤៥៦៧៨៩';
 const latinDigits=s=>String(s).replace(/[០-៩]/g,d=>String(KHMER_DIGITS.indexOf(d)));
@@ -10123,6 +10297,9 @@ const KHMER=new Map(Object.entries({
  'Finish this workout and start the cool-down?':'ចង់បញ្ចប់វគ្គនេះ ហើយចាប់ផ្ដើមបន្ធូរសាច់ដុំមែនទេ?',
  'Sign in':'ចូលគណនី',
  'Signed in':'បានចូលគណនី',
+ 'Sound: on':'សំឡេង៖ បើក',
+ 'Sound: off':'សំឡេង៖ បិទ',
+ 'Workout complete':'ហាត់ចប់ហើយ',
  'Sign out':'ចេញពីគណនី',
  'Sync now':'បញ្ចូលគ្នាឥឡូវ',
  'Syncing…':'កំពុងបញ្ចូលគ្នា…',
@@ -10637,7 +10814,8 @@ function bindRoutine() {
   if(!routine.running)return;
   routine.timer=setInterval(()=>{
    routine.left=Math.max(0,routine.left-1);paint();
-   if(routine.left)return;
+   if(routine.left){if(routine.left<=3){sound.play('count');pulse(document.getElementById('routineclock'),1.12,360);}return;}
+   sound.play(routine.step===data.steps.length-1?'exercise':'go');
    if(step.video==='downward-dog'&&demo){startExit();return;}
    advanceStep();
   },1000);
@@ -10843,15 +11021,19 @@ function openAccountDialog() {
  layer.className='confirm-layer';
  const icon=path=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg>';
  const RECORDS='M4.8 5.8c0-1.55 3.2-2.8 7.2-2.8s7.2 1.25 7.2 2.8-3.2 2.8-7.2 2.8-7.2-1.25-7.2-2.8v12.4c0 1.55 3.2 2.8 7.2 2.8s7.2-1.25 7.2-2.8V5.8M4.8 12c0 1.55 3.2 2.8 7.2 2.8s7.2-1.25 7.2-2.8';
+ const SPEAKER=()=>'M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z'+(sound.on()?'M15.6 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8':'M16 9.8l4.4 4.4M20.4 9.8L16 14.2'),soundWord=()=>'Sound: '+(sound.on()?'on':'off');
  const close=()=>{layer.remove();document.removeEventListener('keydown',onKey,true);document.removeEventListener('accountchange',onChange);document.getElementById('accountbtn')?.focus({preventScroll:true});};
  const onKey=e=>{if(e.key==='Escape'){e.preventDefault();close();}};
  const onChange=()=>{const line=layer.querySelector('.account-state');if(line)line.textContent=stateText();if(account.state()==='signin'&&line)draw();};
  const stateText=()=>({busy:'Syncing…',offline:'No internet. Your records are safe on this device and will sync later.',denied:'Signed in, but the database refused access. Check its rules in Firebase.',error:'Could not sync. Close and reopen the app to get the newest version, then try again.',
   ok:'Synced at '+new Date(account.syncedAt()).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})})[account.state()]||'';
  const shell=(title,body)=>{
-  layer.innerHTML='<section class="confirm-dialog data-dialog account-dialog" role="dialog" aria-modal="true" aria-labelledby="confirm-title"><span class="lab">Account</span><h2 id="confirm-title">'+title+'</h2>'+body+'</section>';
+  layer.innerHTML='<section class="confirm-dialog data-dialog account-dialog" role="dialog" aria-modal="true" aria-labelledby="confirm-title"><button type="button" class="account-sound">'+icon(SPEAKER())+'</button><span class="lab">Account</span><h2 id="confirm-title">'+title+'</h2>'+body+'</section>';
   layer.querySelector('.confirm-cancel').onclick=close;
   layer.querySelector('.account-records').onclick=()=>{close();openDataDialog();};
+  const speaker=layer.querySelector('.account-sound');
+  const label=()=>{speaker.setAttribute('aria-pressed',String(sound.on()));speaker.title=soundWord();speaker.setAttribute('aria-label',soundWord());speaker.querySelector('path').setAttribute('d',SPEAKER());};
+  label();speaker.onclick=()=>{sound.set(!sound.on());label();pulse(speaker.firstElementChild,1.25);};
  };
  const draw=()=>{
   if(account.email()&&account.state()!=='signin'){
@@ -10946,6 +11128,7 @@ function preloadDay(day) {
   preloadPictures([visual&&MUSCLE_ART[visual[0]],videoStill(ex.mov)]);
  }
 }
+let homeShown=false;
 function render() {
  const app = document.getElementById('app');
  const railScroll=renderedView===view&&view==='session'?app.firstElementChild?.querySelector('.lifting-list')?.scrollLeft:null;
@@ -11007,6 +11190,8 @@ function render() {
  if (view === 'plan') {
  anim.on = false;
  mount(planView());
+ if(!homeShown&&!calm())app.querySelectorAll('.week-grid>*').forEach((card,i)=>card.animate?.([{opacity:0,translate:'0 18px'},{opacity:1,translate:'0 0'}],{duration:460,delay:i*55,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'}));
+ homeShown=true;
  app.querySelectorAll('.day.work').forEach(b => {
  b.onclick = () => { dayIdx = +b.dataset.day; exIdx = Math.max(0,PLAN[dayIdx].items.findIndex((_,i)=>{const p=itemProgress(dayIdx,i);return p.n<p.t;})); view = 'session'; anim.mode='mov';anim.playing=true;store.ensure(PLAN[dayIdx].id);
   // A day not begun yet opens on its Warm-Up; one already under way goes straight on.
@@ -11041,6 +11226,7 @@ function render() {
   const progress=tally(dayIdx);
   if(progress.n<progress.t&&!await askConfirm({label:'Finish workout',title:'Some sets are not finished',message:'Finish this workout and start the cool-down?',accept:'Finish workout'}))return;
   store.finish(day.id);openRoutine('cooldown','plan');
+  if(progress.t&&progress.n>=progress.t)finishMoment(day);else sound.play('go');
  };
  document.querySelector('[data-session-routine="warmup"]')?.addEventListener('click',startWarmup);
  document.querySelector('[data-session-routine="cooldown"]')?.addEventListener('click',startCooldown);
@@ -11049,7 +11235,7 @@ function render() {
  let weightValueMotion;
  const changeWeight=direction=>{
   const target=recommendationState(ex.id)?.[direction];if(target==null)return;
-  store.setRecommendation(ex.id,target);
+  store.setRecommendation(ex.id,target);sound.play(direction==='next'?'up':'down');
   for(const key of recordKeys(item))for(let s=0;s<item.sets;s++){
    const saved=store.get(day.id,key,s);
    if(saved&&!saved.done&&(saved.variant||'')===(ex.history_variant||''))store.set(day.id,key,s,{...saved,w:String(target)});
@@ -11172,7 +11358,7 @@ function render() {
  paint();
 
  document.getElementById('backbtn').onclick = () => { view = 'plan'; render(); };
- const switchExercise=index=>{const next=Math.max(0,Math.min(day.items.length-1,index));exIdx=next;anim.mode='mov';anim.playing=true;render();if(matchMedia('(max-width:700px), (max-height:500px) and (max-width:950px), (max-aspect-ratio:27/25)').matches){document.querySelector('.shell').scrollTo(0,0);window.scrollTo(0,0);}};
+ const switchExercise=index=>{const next=Math.max(0,Math.min(day.items.length-1,index));if(next!==exIdx)sound.play(next>exIdx?'next':'back');exIdx=next;anim.mode='mov';anim.playing=true;render();if(matchMedia('(max-width:700px), (max-height:500px) and (max-width:950px), (max-aspect-ratio:27/25)').matches){document.querySelector('.shell').scrollTo(0,0);window.scrollTo(0,0);}};
  app.querySelectorAll('[data-ex]').forEach(b => { b.onclick = () => switchExercise(+b.dataset.ex); });
 
  const playButtons=[...document.querySelectorAll('#playbtn')];
@@ -11239,7 +11425,7 @@ function render() {
    button.setAttribute('aria-pressed',String(!on));
    const pairDone=buttons.filter(x=>x.getAttribute('aria-pressed')==='true').length;
    row.classList.toggle('complete',pairDone===2);
-   refreshSetProgress();
+   refreshSetProgress();setFeedback(button,row,!on);
   });
  });
 
@@ -11263,7 +11449,7 @@ function render() {
   const on=btn.getAttribute('aria-pressed')==='true';
   if(on)clearFilledReps(row,r);else fillReps(row,r);
   btn.setAttribute('aria-pressed',String(!on));row.classList.toggle('done',!on);save();
-  refreshSetProgress();
+  refreshSetProgress();setFeedback(btn,row,!on);
  };
  });
 
