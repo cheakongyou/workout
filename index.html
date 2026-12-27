@@ -1685,6 +1685,7 @@ html[lang=km] :is(.lifting-copy>.weight-stepper .weight-guide-label,.weight-step
 }
 /* Wider windows whose width still limits the video: it fills the height down to the strip. */
 @media (min-width:1081px) and (min-height:501px) and (min-aspect-ratio:1667/1000){
+ .guided-run .routine-actions{position:relative;left:var(--nudge,0px)}
  .lifting-main>.lifting-demo.lifting-demo{height:var(--demo-height)}
  .guided-main>.guided-demo.guided-demo{aspect-ratio:auto;height:calc(100cqh - var(--below-demo) - var(--name-room))}
 }
@@ -1901,6 +1902,7 @@ html[lang=km] :is(.lifting-copy>.weight-stepper .weight-guide-label,.weight-step
    column starts at the top of the page. --video-end and --column-rise come from fitBleed. */
 @media (min-width:1081px) and (min-height:501px) and (min-aspect-ratio:1351/1000){
  :is(.lifting-view,.guided-view) .lifting-toolbar.lifting-toolbar>.lifting-head-actions{margin-right:var(--video-end,0px)}
+ .lifting-run .navrow{position:relative;left:var(--nudge,0px)}
  .lifting-main>.lifting-copy.lifting-copy.lifting-copy.lifting-copy{margin-top:calc(-1*var(--column-rise,61px))}
  .lifting-main .lifting-copy.lifting-copy .tracker.tracker.tracker.tracker{flex:2 0 auto}
  .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper{flex-grow:1;flex-shrink:0}
@@ -11725,7 +11727,9 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
       const beside = width < window.innerWidth * density - 2;
       const soft = [[0, 1], [.057, .93], [.21, .68], [.36, .45], [.5, .265], [.62, .14], [.72, .066], [.82, .025], [.91, .006], [1, 0]], length = header * 1.4;
       erase(0, 0, 0, length, soft);
-      if (beside) erase(0, height, 0, height - Math.max(length, under), soft);
+      // The floor is much darker than the wall, so it is lost sooner: a shorter fade there
+      // leaves a dark rim that looks as thin as the one at the top.
+      if (beside) erase(0, height, 0, height - length * .55, soft);
       else erase(0, height - under, 0, height, [[0, 0], [.2, .08], [.45, .42], [.7, .78], [.88, .95], [1, 1]]);
       // Left and right the picture stays sharp and simply fades out at its own edge. A few
       // clips end on a thin slanted strip of door frame; there the fade starts just inside it.
@@ -11853,16 +11857,6 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
       for (let node = demo; node && node !== page && page.contains(node); node = node.offsetParent) top += node.offsetTop;
       demo.style.setProperty('--bleed-top', Math.max(0, top) + 'px');
       page.style.setProperty('--demo-w', demo.offsetWidth + 'px');
-      // Offsets again, so a page that is sliding in gives the same places.
-      const place = (node, side) => { let at = 0; for (; node && node !== page && page.contains(node); node = node.offsetParent) at += node[side]; return at; };
-      const panel = matchMedia('(min-aspect-ratio:1081/1000) and (max-aspect-ratio:5/3)').matches;
-      // On a warm-up it lines up with the last button under the video, or with the video itself
-      // where those buttons stand in the clock panel.
-      const next = page.querySelector('#nextbtn') || (panel ? demo : page.querySelector('.guided-run .routine-actions')?.lastElementChild), bar = page.querySelector('.lifting-toolbar'), main = page.querySelector('.lifting-main,.guided-main');
-      if (next && bar && main) {
-        page.style.setProperty('--video-end', Math.max(0, place(bar, 'offsetLeft') + bar.offsetWidth - place(next, 'offsetLeft') - next.offsetWidth) + 'px');
-        page.style.setProperty('--column-rise', place(main, 'offsetTop') - place(bar.querySelector('.ctl'), 'offsetTop') + 'px');
-      }
       // The picture ends where the column beside it begins, so its dark margin there is the
       // same as at the left edge of the window.
       const across = node => { let x = 0; for (; node && node !== page && page.contains(node); node = node.offsetParent) x += node.offsetLeft; return x; };
@@ -11870,7 +11864,26 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
       const beside = [...page.querySelectorAll('.lifting-copy,.guided-run,.step-list')].map(across).filter(x => x >= end);
       if (beside.length) demo.style.setProperty('--bleed-right', Math.min(...beside) - end + 'px');
       else demo.style.removeProperty('--bleed-right');
+      // Offsets again, so a page that is sliding in gives the same places.
+      const place = (node, side) => { let at = 0; for (; node && node !== page && page.contains(node); node = node.offsetParent) at += node[side]; return at; };
+      const panel = matchMedia('(min-aspect-ratio:1081/1000) and (max-aspect-ratio:5/3)').matches;
+      // On a warm-up it lines up with the last button under the video, or with the video itself
+      // where those buttons stand in the clock panel.
+      const next = page.querySelector('#nextbtn') || (panel ? demo : page.querySelector('.guided-run .routine-actions')?.lastElementChild), bar = page.querySelector('.lifting-toolbar'), main = page.querySelector('.lifting-main,.guided-main');
+      if (next && bar && main) {
+        // All of them stand as far from the side column as the back button does from the window.
+        page.style.setProperty('--nudge', '0px');
+        const right = place(next, 'offsetLeft') + next.offsetWidth;
+        const nudge = beside.length ? Math.max(0, Math.min(60, Math.min(...beside) - 18 - right)) : 0;
+        page.style.setProperty('--nudge', nudge + 'px');
+        page.style.setProperty('--video-end', Math.max(0, place(bar, 'offsetLeft') + bar.offsetWidth - right - nudge) + 'px');
+        page.style.setProperty('--column-rise', place(main, 'offsetTop') - place(bar.querySelector('.ctl'), 'offsetTop') + 'px');
+      }
       demo.floorBleed = floorBelow(demo);
+      // On a guided page the floor stops where the list under it begins.
+      const under = page.querySelector('.guided-main>.step-list');
+      const gap = under ? under.getBoundingClientRect().top - demo.getBoundingClientRect().bottom : 0;
+      if (gap > 0) demo.floorBleed = Math.min(demo.floorBleed, gap);
       demo.style.setProperty('--bleed-below', demo.floorBleed + 'px');
       const back = page.querySelector('#routineback'), actions = page.querySelector('.guided-run .routine-actions'), layout = page.querySelector('.routine-layout');
       if (back && actions && layout) {
