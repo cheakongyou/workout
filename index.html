@@ -1940,7 +1940,7 @@ html[lang=km] :is(.lifting-copy>.weight-stepper .weight-guide-label,.weight-step
    the video keeps its own height, so little wall has to be added above it. */
 @media (max-width:700px) and (max-aspect-ratio:3730/10000), (max-width:344px) and (min-height:858px), (max-width:354px) and (min-height:870px), (max-width:365px) and (min-height:889px), (max-width:376px) and (min-height:906px), (max-width:388px) and (min-height:923px), (max-width:400px) and (min-height:940px), (max-width:415px) and (min-height:959px), (max-width:430px) and (min-height:980px){
  .lifting-main>.lifting-demo.lifting-demo.lifting-demo{flex:none;aspect-ratio:16/9;height:auto;min-height:0;margin-top:-36px}
- .lifting-main>.lifting-copy.lifting-copy.lifting-copy.lifting-copy.lifting-copy{flex:1 0 auto;row-gap:8px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto max-content max-content 82px minmax(max-content,1fr)}
+ .lifting-main>.lifting-copy.lifting-copy.lifting-copy.lifting-copy.lifting-copy{flex:1 0 auto;row-gap:8px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto max-content max-content clamp(100px,100svh - 134vw - 296px,124px) minmax(max-content,1fr)}
  .lifting-main .lifting-copy.lifting-copy .muscle-art-frame.muscle-art-frame.muscle-art-frame.muscle-art-frame.muscle-art-frame{grid-column:1/-1;grid-row:3}
  .lifting-main .lifting-copy.lifting-copy>.weight-guide.weight-guide.weight-guide.weight-guide{grid-column:1/-1;grid-row:4;height:auto}
  .lifting-main .lifting-copy.lifting-copy .tracker.tracker.tracker.tracker{grid-column:1/-1;grid-row:5}
@@ -1949,7 +1949,12 @@ html[lang=km] :is(.lifting-copy>.weight-stepper .weight-guide-label,.weight-step
  .lifting-view .lifting-copy .routine-list.lifting-list.lifting-list{margin-block:-4px}
  .lifting-main .lifting-copy .tracker-sets.tracker-sets{padding:4px 8px 8px}
  .lifting-main .lifting-copy .tracker-sets.tracker-sets .setrow{gap:3px;padding:4px 5px 5px}
- .setrow.setrow .rep-field.rep-field input{height:32px;font-size:27px;line-height:32px}
+ .setrow.setrow .rep-field.rep-field input{height:29px;font-size:26px;line-height:29px}
+ .setrow.setrow .tick-btn.tick-btn{height:34px}
+ .lifting-view .lifting-copy .routine-list.lifting-list.lifting-list .routine-step{padding-block:6px;min-height:0}
+ .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper.weight-stepper{padding:9px;gap:6px}
+ .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper.weight-stepper .weight-guide-head{margin-block:auto;justify-content:center;align-items:baseline}
+ .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper.weight-stepper .weight-step{height:42px}
 }
 /* Safari can cut the slanted number at its own box while it moves: room all round, taken back
    by the margins, so nothing else shifts. */
