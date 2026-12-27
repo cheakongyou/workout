@@ -1005,7 +1005,7 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
 .routine-view .routine-list .routine-step.lifting-guide{--step-number-accent:var(--entry-accent)}
 .routine-view .routine-list .routine-step.partial{--step-number-accent:var(--partial-accent)}
 .routine-view .routine-list .routine-step.complete{--step-number-accent:var(--routine-green-bright)}
-.routine-view .routine-list .routine-step .rsn{display:grid;place-items:center;width:var(--plate);height:var(--plate);border:0;border-left:3px solid var(--step-number-accent);border-radius:0;clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)));background:linear-gradient(135deg,color-mix(in srgb,var(--step-number-accent) 30%,#182333),#182333 70%);color:#eaf0f8;font-size:calc(var(--plate)*.55);font-weight:900;font-style:italic;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.routine-view .routine-list .routine-step .rsn{display:grid;place-items:center;width:var(--plate);height:var(--plate);border:0;border-left:3px solid var(--step-number-accent);border-radius:0;clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)));background:linear-gradient(135deg,color-mix(in srgb,var(--step-number-accent) 30%,#182333),#182333 70%);color:#eaf0f8;font-size:calc(var(--plate)*.55);font-weight:900;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
 .routine-view .routine-list .routine-step[aria-current="true"]:not(.partial):not(.complete) .rsn{background:linear-gradient(135deg,color-mix(in srgb,var(--routine-accent-bright) 88%,#fff),var(--routine-accent-bright));color:var(--routine-accent-ink)}
 .lifting-view .routine-list .routine-step[aria-current="true"]:not(.partial):not(.complete) .rsn{background:linear-gradient(135deg,#ff4c59,#c81426);color:#fff}
 .lifting-view .routine-list .routine-step[aria-current="true"]:is(.partial,.complete) .rsn{background:linear-gradient(135deg,color-mix(in srgb,var(--selected) 88%,#fff),var(--selected));color:#0b1510}
@@ -1339,7 +1339,7 @@ header.top{justify-content:flex-end}
 /* The slanted digits lean out of their own box. Safari cuts a moving element at its box,
    so the number carries padding all round, and sits a touch left to look centred. */
 .weight-stepper .weight-amount.weight-amount{display:flex;flex-direction:column;align-items:center;gap:4px;margin:0;color:#fff;text-align:center}
-.weight-stepper .weight-number{display:block;font-size:68px;font-weight:900;font-style:italic;font-variant-numeric:tabular-nums;letter-spacing:-.045em;line-height:.95;position:relative;left:-.11em;padding:.12em .2em;margin:-.12em -.2em}
+.weight-stepper .weight-number{display:block;font-size:68px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.03em;line-height:.95;position:relative;left:0;padding:.12em .2em;margin:-.12em -.2em}
 .weight-stepper .weight-unit{color:#a9b6c6;font-size:15px;font-weight:600;line-height:1.35}
 .weight-stepper .weight-step{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;grid-row:1;min-width:0;min-height:0;padding:6px 4px;border:1px solid var(--glass-edge);border-radius:16px;background:rgba(13,20,32,.5);color:#fff;box-shadow:none;font-size:16px;font-weight:650;line-height:1.35;white-space:nowrap}
 .weight-stepper .weight-step svg{flex:none;width:54px;height:54px;fill:none;stroke:#ff1f2f;stroke-width:3.6;stroke-linecap:round}
@@ -1368,7 +1368,7 @@ header.top{justify-content:flex-end}
  .weight-stepper .weight-number:is([data-digits="4"],[data-digits="5"]){font-size:34px}
  .weight-stepper .weight-step{font-size:13.5px}
 }
-@media (max-width:359px){.lifting-copy>.weight-guide.weight-stepper{gap:2px;padding:5px 4px}.weight-stepper .weight-number{left:-.05em;font-size:32px}}
+@media (max-width:359px){.lifting-copy>.weight-guide.weight-stepper{gap:2px;padding:5px 4px}.weight-stepper .weight-number{font-size:32px}}
 /* Set log: every set is one upright card in a single row, built like the weight box:
    its name, the reps in the middle, the tick along the bottom. */
 .tracker .thead{flex:none;display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:13px 18px 0}
@@ -1377,7 +1377,7 @@ header.top{justify-content:flex-end}
 .lifting-copy .tracker{display:flex;flex-direction:column;flex:1 0 auto;box-sizing:border-box;width:100%;min-width:0;margin:0;padding:0;background:#17212e;color:#fff}
 .tracker-sets{flex:1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;min-width:0;min-height:0;padding:11px 12px 12px}
 .setrow{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;min-height:0;padding:9px 8px 8px;border:1px solid var(--glass-edge);border-radius:16px;background:rgba(13,20,32,.5)}
-.setrow .sn{flex:none;color:#fff;font-size:27px;font-weight:900;font-style:italic;font-variant-numeric:tabular-nums;line-height:1.05;white-space:nowrap}
+.setrow .sn{flex:none;color:#fff;font-size:27px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.05;white-space:nowrap}
 .setrow .sn::before{content:"SET";margin-right:7px;color:#a9b6c6;font-size:18px;font-weight:650;font-style:normal;letter-spacing:.02em}
 .rep-field{flex:1;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:100%;min-width:0;min-height:0;border:1px solid transparent;border-radius:11px;background:transparent;cursor:text}
 @media (hover:hover) and (pointer:fine){.rep-field:hover{background:rgba(255,255,255,.06)}}
@@ -1981,7 +1981,7 @@ html[lang=km] :is(.lifting-copy>.weight-stepper .weight-guide-label,.weight-step
 .finish-moment .mark{stroke:#05230f;stroke-width:3;stroke-dasharray:1}
 .finish-moment b{font-size:34px;font-weight:750;line-height:1.35}
 .finish-moment span{color:#c3ccd9;font-size:19px;line-height:1.5}
-/* Safari can cut the slanted number at its own box while it moves: room all round, taken back
+/* Safari can cut the number at its own box while it moves: room all round, taken back
    by the margins, so nothing else shifts. */
 .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper .weight-number.weight-number{margin:-.25em -.3em;padding:.25em .3em}
 /* The word Weight shows everywhere: over the number, or beside it on the shortest phones. */
@@ -1996,16 +1996,16 @@ html[lang=km] :is(.lifting-copy>.weight-stepper .weight-guide-label,.weight-step
 }
 @container weight-words (min-height:62px) and (max-width:260px){
  .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper .weight-amount.weight-amount{flex-flow:column nowrap;align-items:center;gap:0}
- .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper .weight-number.weight-number.weight-number{font-size:min(100cqh - 37px,42cqw,76px);line-height:1}
- .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper .weight-number.weight-number.weight-number:is([data-digits="4"],[data-digits="5"]){font-size:min(100cqh - 37px,30cqw,64px)}
+ .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper .weight-number.weight-number.weight-number{font-size:min(100cqh - 39px,32cqw,48px);line-height:1.08}
+ .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper .weight-number.weight-number.weight-number:is([data-digits="4"],[data-digits="5"]){font-size:min(100cqh - 39px,28cqw,42px)}
  .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper :is(.weight-guide-label,.weight-unit){line-height:1.2}
 }
 /* Wide windows with such a box. Sizes in px: this page is shown scaled there, and container
    units do not follow the scale. */
 @media (min-width:1081px) and (min-aspect-ratio:205/100) and (max-height:820px), (min-width:1081px) and (min-height:501px) and (min-aspect-ratio:11/5), (min-width:560px) and (min-aspect-ratio:82/100) and (max-aspect-ratio:1350/1000){
  .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper .weight-amount.weight-amount{flex-flow:column nowrap;align-items:center;gap:0}
- .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper .weight-number.weight-number.weight-number{font-size:72px;line-height:1.02}
- .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper .weight-number.weight-number.weight-number:is([data-digits="4"],[data-digits="5"]){font-size:52px}
+ .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper .weight-number.weight-number.weight-number{font-size:52px;line-height:1.1}
+ .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper .weight-number.weight-number.weight-number:is([data-digits="4"],[data-digits="5"]){font-size:46px}
  .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper :is(.weight-guide-label,.weight-unit){line-height:1.2}
 }
 /* The steps of a warm-up or stretch of eight steps or more stand in two columns, so all of them show. */
