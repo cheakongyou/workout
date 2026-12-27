@@ -1418,7 +1418,8 @@ header.top{justify-content:flex-end}
 @media (max-width:700px) and (min-height:721px){
  .lifting-copy .tracker{max-height:196px}
  .lifting-copy .paired-tracker.tracker{max-height:212px}
- .lifting-view{--spare:clamp(0px,100svh - 780px,110px)}
+ /* A wider page has a taller video and muscle picture, which use that room themselves. */
+ .lifting-view{--spare:clamp(0px,100svh - 780px - max(0px,(100vw - 440px)*.885),110px)}
  .lifting-view>.lifting-layout{margin-top:calc(var(--spare)*.3 - 4px)}
  .lifting-main>.lifting-copy{row-gap:calc(8px + var(--spare)*.055)}
  .lifting-view .routine-list.lifting-list .routine-step{min-height:calc(46px + var(--spare)*.09)}
