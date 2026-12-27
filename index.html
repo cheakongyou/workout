@@ -1712,7 +1712,7 @@ html[lang=km] :is(.lifting-copy>.weight-stepper .weight-guide-label,.weight-step
  html[lang=km] .week-grid .week-card :is(.dfocus,.note):is(.dfocus,.note):is(.dfocus,.note){line-height:1.18}
 }
 /* Long, narrow windows: the picture has a row of its own, then the weight, then the log. */
-@media (max-width:700px) and (max-aspect-ratio:42/100){
+@media (max-width:700px) and (max-aspect-ratio:3730/10000), (max-width:344px) and (min-height:858px), (max-width:354px) and (min-height:870px), (max-width:365px) and (min-height:889px), (max-width:376px) and (min-height:906px), (max-width:388px) and (min-height:923px), (max-width:400px) and (min-height:940px), (max-width:415px) and (min-height:959px), (max-width:430px) and (min-height:980px){
  .lifting-main>.lifting-copy.lifting-copy{grid-template-rows:auto auto minmax(150px,1fr) clamp(94px,10.4svh,128px) max-content}
  .lifting-main .lifting-copy .muscle-art-frame.muscle-art-frame{grid-column:1/-1}
  .lifting-main .lifting-copy>.weight-guide.weight-guide{grid-column:1/-1;grid-row:4}
@@ -1793,7 +1793,7 @@ html[lang=km] :is(.lifting-copy>.weight-stepper .weight-guide-label,.weight-step
 }
 /* Phone on its side: the side column is wide, so picture and weight share a row. */
 @media (min-width:1081px) and (min-aspect-ratio:205/100) and (max-height:820px), (min-width:1081px) and (min-height:501px) and (min-aspect-ratio:11/5){
- .lifting-main>.lifting-copy.lifting-copy.lifting-copy{display:grid;grid-template-columns:minmax(0,64fr) minmax(0,36fr);grid-template-rows:max-content minmax(max-content,1fr);gap:12px}
+ .lifting-main>.lifting-copy.lifting-copy.lifting-copy{display:grid;grid-template-columns:minmax(0,70fr) minmax(0,30fr);grid-template-rows:max-content minmax(max-content,1fr);gap:12px}
  .lifting-main .lifting-copy.lifting-copy .muscle-art-frame.muscle-art-frame{grid-column:1;grid-row:1;width:100%;height:100%;min-height:0;max-height:none;aspect-ratio:auto}
  .lifting-main .lifting-copy.lifting-copy>.weight-guide.weight-guide.weight-guide{grid-column:2;grid-row:1;height:auto;max-height:none}
  .lifting-main .lifting-copy.lifting-copy .tracker.tracker.tracker{grid-column:1/-1;grid-row:2;height:auto;max-height:none}
@@ -1822,13 +1822,6 @@ html[lang=km] :is(.lifting-copy>.weight-stepper .weight-guide-label,.weight-step
 }
 @media (max-width:700px) and (max-aspect-ratio:3730/10000){
  .lifting-main>.lifting-copy.lifting-copy.lifting-copy.lifting-copy{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto max-content minmax(88px,max-content) minmax(max-content,1fr)}
-}
-@media (max-width:700px) and (min-aspect-ratio:3731/10000) and (max-aspect-ratio:42/100){
- .lifting-main>.lifting-copy.lifting-copy.lifting-copy.lifting-copy{--pic:min(33vw,150px);flex:none;grid-template-rows:auto auto var(--pic) minmax(max-content,29svh)}
- .lifting-main>.lifting-demo.lifting-demo{flex:1 0 auto}
- .lifting-main .lifting-copy.lifting-copy .muscle-art-frame.muscle-art-frame.muscle-art-frame.muscle-art-frame{grid-column:1}
- .lifting-main .lifting-copy>.weight-guide.weight-guide.weight-guide{grid-column:2;grid-row:3}
- .lifting-main .lifting-copy .tracker.tracker.tracker{grid-row:4}
 }
 @media (min-width:560px) and (min-aspect-ratio:68/100) and (max-aspect-ratio:27/25){
  .lifting-main>.lifting-copy.lifting-copy.lifting-copy.lifting-copy{--pic:clamp(146px,14.2svh,166px);grid-template-rows:auto var(--pic) max-content max-content}
@@ -1908,7 +1901,7 @@ html[lang=km] :is(.lifting-copy>.weight-stepper .weight-guide-label,.weight-step
 }
 /* The video has one size for each window width. What height is left makes the muscle picture and
    the weight box bigger first, and only the rest goes to the log. */
-@media (max-width:559px) and (min-aspect-ratio:4201/10000) and (max-aspect-ratio:55/100){
+@media (max-width:559px) and (min-aspect-ratio:3731/10000) and (max-aspect-ratio:55/100){
  .lifting-main>.lifting-copy.lifting-copy.lifting-copy.lifting-copy{--pic:clamp(88px,100svh - 56.25vw - 431px,(100vw - 36px)/2.6);row-gap:clamp(8px,1.6svh,15px)}
  .lifting-main>.lifting-copy.lifting-copy.lifting-copy.lifting-copy.paired-copy{--pic:clamp(88px,100svh - 56.25vw - 460px,(100vw - 36px)/2.6)}
 }
@@ -1942,6 +1935,21 @@ html[lang=km] :is(.lifting-copy>.weight-stepper .weight-guide-label,.weight-step
  .lifting-main>.lifting-list.lifting-list.lifting-list.lifting-list.lifting-list{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(max-content,1fr);grid-auto-rows:58px;gap:6px}
  .lifting-main>.lifting-list.lifting-list.lifting-list.lifting-list.lifting-list .routine-step{--plate:28px;--cut:5px;grid-template-columns:28px auto;justify-content:center;column-gap:6px;padding:4px 5px}
  .lifting-main>.lifting-list.lifting-list.lifting-list.lifting-list.lifting-list .routine-step b{font-size:15px;white-space:nowrap}
+}
+/* Long narrow windows: the muscle picture takes the full width, the weight stands under it, and
+   the video keeps its own height, so little wall has to be added above it. */
+@media (max-width:700px) and (max-aspect-ratio:3730/10000), (max-width:344px) and (min-height:858px), (max-width:354px) and (min-height:870px), (max-width:365px) and (min-height:889px), (max-width:376px) and (min-height:906px), (max-width:388px) and (min-height:923px), (max-width:400px) and (min-height:940px), (max-width:415px) and (min-height:959px), (max-width:430px) and (min-height:980px){
+ .lifting-main>.lifting-demo.lifting-demo.lifting-demo{flex:none;aspect-ratio:16/9;height:auto;min-height:0;margin-top:-36px}
+ .lifting-main>.lifting-copy.lifting-copy.lifting-copy.lifting-copy.lifting-copy{flex:1 0 auto;row-gap:8px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto max-content max-content 82px minmax(max-content,1fr)}
+ .lifting-main .lifting-copy.lifting-copy .muscle-art-frame.muscle-art-frame.muscle-art-frame.muscle-art-frame.muscle-art-frame{grid-column:1/-1;grid-row:3}
+ .lifting-main .lifting-copy.lifting-copy>.weight-guide.weight-guide.weight-guide.weight-guide{grid-column:1/-1;grid-row:4;height:auto}
+ .lifting-main .lifting-copy.lifting-copy .tracker.tracker.tracker.tracker{grid-column:1/-1;grid-row:5}
+ .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper.weight-stepper .weight-guide-head{flex-direction:row;align-items:baseline;align-content:center;gap:9px}
+ .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper.weight-stepper .weight-amount{flex-wrap:nowrap;gap:0 7px}
+ .lifting-view .lifting-copy .routine-list.lifting-list.lifting-list{margin-block:-4px}
+ .lifting-main .lifting-copy .tracker-sets.tracker-sets{padding:4px 8px 8px}
+ .lifting-main .lifting-copy .tracker-sets.tracker-sets .setrow{gap:3px;padding:4px 5px 5px}
+ .setrow.setrow .rep-field.rep-field input{height:32px;font-size:27px;line-height:32px}
 }
 /* Safari can cut the slanted number at its own box while it moves: room all round, taken back
    by the margins, so nothing else shifts. */
@@ -11556,6 +11564,14 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
       'floor-press': [[308, 384]]
     }[clipName] || [];
     const [floorPatch, floorRow, floorTone, floorBlend, wallEdge, frame] = Array.from({length: 6}, () => document.createElement('canvas'));
+    // From where to where across the clip the person and the equipment reach, over the whole
+    // movement. A box taller than the clip shows the clip larger and loses only empty room at
+    // the sides, never any of this.
+    const spans = {'arm-circles':[.26,.72],'barbell-bench-press':[.17,.87],'barbell-squat':[.35,.67],'bent-over-row':[.19,.73],'biceps-curl':[.37,.61],'bodyweight-hip-hinge':[.41,.59],'bodyweight-lunge':[.38,.6],'bodyweight-lunge-left':[.4,.61],'bodyweight-squat':[.39,.61],'breathing':[.4,.59],'bulgarian-split-squat':[.25,.645],'calf-raise':[.385,.575],'cross-body-stretch':[.42,.62],'cross-body-stretch-left':[.33,.56],'db-pullover':[.22,.785],'dead-bug':[.155,.815],'downward-dog':[.245,.61],'downward-dog-exit':[.2,.61],'dumbbell-bent-over-row':[.3,.62],'floor-fly':[.32,.87],'floor-press':[.265,.69],'goblet-squat':[.37,.58],'hammer-curl':[.39,.595],'incline-dumbbell-press':[.31,.8],'jog-treadmill':[.27,.74],'knee-lifts':[.39,.6],'lateral-raise':[.31,.72],'lunge-to-downward-dog':[.23,.765],'lunge-to-downward-dog-left':[.25,.815],'lying-leg-raise':[.37,.92],'one-arm-row':[.26,.71],'overhead-triceps-ext':[.43,.61],'plank':[.115,.7],'rdl':[.21,.78],'rear-delt-fly':[.2,.905],'reverse-lunge':[.37,.645],'shoulder-press':[.43,.685],'side-bend':[.405,.6],'side-bend-left':[.3,.565],'single-leg-rdl':[.36,.64],'single-leg-rdl-left':[.245,.675],'upper-mobility':[.38,.655],'walk':[.39,.58],'walk-treadmill':[.29,.74],'weighted-crunch':[.34,.925],'yoga-lunge':[.31,.745],'yoga-lunge-left':[.25,.665]};
+    const span = deadBugVideo ? null : spans[clipName], room = .042;
+    // The start of a crop that puts one place of the clip at a given share of the crop.
+    const at = (size, crop, place, share) => Math.max(0, Math.min(size - crop, size * place - crop * share));
+    const closest = span ? Math.min(1.7, 1 / (span[1] - span[0] + room * 2)) : 1;
     // A window wider than the clip is filled by spreading only the outer parts of the room,
     // more and more towards the edge; the middle, with the person, keeps its shape.
     const layout = (width, height) => {
@@ -11564,7 +11580,8 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
       // In a squarer window the picture always reaches both sides: where its height falls
       // a little short, it grows and loses a thin strip of wall at the top.
       const full = Math.round(width * 9 / 16), tight = clipName === 'calf-raise', reach = stacked.matches ? Math.ceil(full / (1 + .44 * (tight ? .75 : .62))) + 2 : 0;
-      const pictureHeight = Math.min(full, tight && reach ? reach : Math.max(Math.min(height, below), reach));
+      const plain = Math.min(full, tight && reach ? reach : Math.max(Math.min(height, below), reach));
+      const pictureHeight = plain < full ? plain : Math.max(full, Math.min(Math.round(demo.clientHeight * density), Math.round(full * closest)));
       const spare = Math.max(0, Math.floor((width - pictureHeight * 16 / 9) / 2)), natural = width - spare * 2;
       const zone = natural * .22, gap = Math.min(spare, Math.round(zone * (stacked.matches ? tight ? .75 : .62 : .5)));
       return {pictureHeight, natural, zone, gap, side: spare - gap, pictureWidth: natural + gap * 2};
@@ -11591,7 +11608,7 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
       const top = height - pictureHeight;
       const scale = Math.max(natural / sourceWidth, pictureHeight / sourceHeight);
       const cropWidth = natural / scale / deadBugZoom, cropHeight = pictureHeight / scale / deadBugZoom;
-      const cropX = deadBugZoom > 1 ? at(sourceWidth, cropWidth, .4, .5) : (sourceWidth - cropWidth) / 2;
+      const cropX = deadBugZoom > 1 ? at(sourceWidth, cropWidth, .4, .5) : span ? at(sourceWidth, cropWidth, (span[0] + span[1]) / 2, .5) : (sourceWidth - cropWidth) / 2;
       const cropY = deadBugZoom > 1 ? at(sourceHeight, cropHeight, video.id === 'mov' ? .77 : .75, video.id === 'mov' ? .62 : .5) : (sourceHeight - cropHeight) / 2;
       context.save();
       // Steps without their own left-side clip show the right-side one mirrored.
@@ -11774,8 +11791,9 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
       erase(0, 0, 0, length, soft);
       // The floor is much darker than the wall, so it is lost sooner: a shorter fade there
       // leaves a dark rim that looks as thin as the one at the top.
-      if (beside) erase(0, height, 0, height - length * .55, soft);
-      else erase(0, height - under, 0, height, [[0, 0], [.2, .08], [.45, .42], [.7, .78], [.88, .95], [1, 1]]);
+      const end0 = height - under - Math.min(16 * density, under * .3), end1 = height - under + Math.min(26 * density, under * .45);
+      erase(0, end0, 0, end1, [[0, 0], [.15, .04], [.35, .24], [.55, .56], [.75, .85], [.9, .97], [1, 1]]);
+      context.fillRect(0, Math.floor(end1), width, height - Math.floor(end1));
       // Left and right the picture stays sharp and simply fades out at its own edge. A few
       // clips end on a thin slanted strip of door frame; there the fade starts just inside it.
       const {side, pictureWidth} = layout(width, height - under);
