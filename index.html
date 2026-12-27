@@ -1994,6 +1994,8 @@ html[lang=km] :is(.lifting-copy>.weight-stepper .weight-guide-label,.weight-step
 .finish-moment .mark{stroke:#05230f;stroke-width:3;stroke-dasharray:1}
 .finish-moment b{font-size:34px;font-weight:750;line-height:1.35}
 .finish-moment span{color:#c3ccd9;font-size:19px;line-height:1.5}
+/* A day can be held down: no text selection, picture preview or menu gets in the way. */
+.week-card{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 /* Pointing at a day: the copy that shows only the red muscles, and the sleeper's letters. */
 .week-card .muscleart-card.muscles-only.muscles-only{z-index:2;filter:url(#only-muscles)!important;opacity:0;will-change:opacity,transform}
 .sleep-z{position:absolute;z-index:3;left:56%;top:var(--z-top,40%);color:#dfe6ef;font-weight:700;font-size:max(26px,2.1vw);line-height:1;pointer-events:none}
@@ -10276,6 +10278,33 @@ document.addEventListener('pointermove',event=>{
  if(card&&!pointedDay&&(event.movementX||event.movementY)&&!calm())pointAtDay(card);
 },{passive:true});
 document.documentElement.addEventListener('pointerleave',leaveDay);
+/* Without a mouse the same thing is seen by holding a finger on the day. Letting go ends it and
+   does not open the day; a short tap still does, and a finger that slides away starts nothing. */
+const HOLD_TIME=450;
+let hold=null,heldUntil=0;
+const letGo=()=>{
+ if(!hold)return;
+ clearTimeout(hold.timer);
+ if(hold.shown){heldUntil=performance.now()+500;leaveDay();}
+ hold=null;
+};
+document.addEventListener('pointerdown',event=>{
+ letGo();
+ const card=event.pointerType!=='mouse'&&event.isPrimary&&event.target.closest?.('#app .week-card');
+ if(!card||calm())return;
+ heldUntil=0;
+ const mine=hold={id:event.pointerId,x:event.clientX,y:event.clientY,shown:false};
+ mine.timer=setTimeout(()=>{if(hold!==mine||!card.isConnected)return;mine.shown=true;buzz(12);pointAtDay(card);},HOLD_TIME);
+},{passive:true});
+document.addEventListener('pointermove',event=>{
+ if(hold&&!hold.shown&&event.pointerId===hold.id&&Math.hypot(event.clientX-hold.x,event.clientY-hold.y)>10)letGo();
+},{passive:true});
+for(const kind of ['pointerup','pointercancel'])document.addEventListener(kind,event=>{if(hold&&event.pointerId===hold.id)letGo();},{passive:true});
+document.addEventListener('contextmenu',event=>{if(hold)event.preventDefault();});
+addEventListener('click',event=>{
+ if(performance.now()>=heldUntil)return;
+ heldUntil=0;event.preventDefault();event.stopImmediatePropagation();
+},true);
 
 const routine = { id:'', step:0, left:0, running:false, returnView:'plan', timer:0 };
 const KHMER_DIGITS='០១២៣៤៥៦៧៨៩';
