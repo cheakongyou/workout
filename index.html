@@ -11957,6 +11957,26 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
   new MutationObserver(attach).observe(document.body, {childList:true, subtree:true});
   attach();
 })();
+
+/* A phone or tablet keeps its screen on while the app is open in front. The system drops the
+   lock whenever the app is left, and may refuse it (low battery), so it is asked for again on
+   every return and on the next touch. */
+(() => {
+  if (!('wakeLock' in navigator) || !navigator.maxTouchPoints && !matchMedia('(pointer:coarse)').matches) return;
+  let lock = null, asking = false;
+  const stayAwake = async () => {
+    if (asking || document.hidden || lock && !lock.released) return;
+    asking = true;
+    try { lock = await navigator.wakeLock.request('screen'); } catch (error) { lock = null; }
+    asking = false;
+  };
+  const back = () => { stayAwake(); setTimeout(stayAwake, 1000); };
+  document.addEventListener('visibilitychange', back);
+  addEventListener('pageshow', back);
+  addEventListener('focus', back);
+  document.addEventListener('pointerup', stayAwake, {capture:true, passive:true});
+  stayAwake();
+})();
 </script><style>html[data-offline-note] .app-name{display:none}html[data-offline-note] .app-mark::after{content:var(--offline-note);white-space:pre;color:#c3ccda;font-size:13px;font-weight:600;line-height:1.45;letter-spacing:0}</style>
 <script>
 // Website only. Opened from the Home Screen, the app saves every file on the device so it
