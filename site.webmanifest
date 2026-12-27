@@ -1,7 +1,7 @@
 {
  "name": "uWeightWork",
  "short_name": "uWeightWork",
- "lang": "km",
+ "lang": "en",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
