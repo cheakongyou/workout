@@ -52,7 +52,28 @@ async function page(event) {
     return response;
   });
   event.waitUntil(fresh.catch(() => {}));
-  return (await cache.match(PAGE)) || fresh;
+  const saved = await cache.match(PAGE);
+  return saved ? logoFirst(saved) : fresh;
+}
+
+// The phone draws nothing while it reads the scripts of the page. The part up to the opening logo
+// is handed over first and the rest a moment later, so the logo is on the screen meanwhile.
+async function logoFirst(saved) {
+  const plain = saved.clone();
+  try {
+    const bytes = new Uint8Array(await saved.arrayBuffer()), mark = '</style><i></i></div>';
+    const at = new TextDecoder('latin1').decode(bytes.subarray(0, 200000)).indexOf(mark);
+    if (at < 0) return plain;
+    const cut = at + mark.length;
+    return new Response(new ReadableStream({
+      async start(page) {
+        page.enqueue(bytes.slice(0, cut));
+        await new Promise(resolve => setTimeout(resolve, 90));
+        page.enqueue(bytes.slice(cut));
+        page.close();
+      }
+    }), {headers: {'Content-Type': 'text/html; charset=utf-8'}});
+  } catch { return plain; }
 }
 
 // Safari asks for a video in byte ranges and only accepts a 206 answer.
