@@ -1961,7 +1961,7 @@ html[lang=km] :is(.lifting-copy>.weight-stepper .weight-guide-label,.weight-step
  .lifting-main .lifting-copy.lifting-copy .tracker.tracker.tracker.tracker{grid-column:1/-1;grid-row:5}
  .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper.weight-stepper .weight-guide-head{flex-direction:row;align-items:baseline;align-content:center;gap:9px}
  .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper.weight-stepper .weight-amount{flex-wrap:nowrap;gap:0 7px}
- .lifting-view .lifting-copy .routine-list.lifting-list.lifting-list{margin-block:-4px}
+ .lifting-view .lifting-copy .routine-list.lifting-list.lifting-list{margin-block:-16px}
  .lifting-main .lifting-copy .tracker-sets.tracker-sets{padding:4px 8px 8px}
  .lifting-main .lifting-copy .tracker-sets.tracker-sets .setrow{gap:3px;padding:4px 5px 5px}
  .setrow.setrow .rep-field.rep-field input{height:29px;font-size:26px;line-height:29px}
@@ -1975,6 +1975,20 @@ html[lang=km] :is(.lifting-copy>.weight-stepper .weight-guide-label,.weight-step
    starts level with them (fitBleed measures the button). */
 :is(.lifting-view,.guided-view) .lifting-toolbar.lifting-toolbar{position:relative;top:4px}
 @media (min-aspect-ratio:1081/1000){:is(.lifting-view,.guided-view) .lifting-toolbar.lifting-toolbar{top:9px}}
+/* The open exercise glows softly in its own colour, on all four sides. */
+.lifting-view .lifting-list .routine-step.lifting-step[aria-current="true"]{position:relative;z-index:1;box-shadow:0 0 12px color-mix(in srgb,var(--selected) 62%,transparent)}
+/* A strip that scrolls sideways would cut that light off in a straight line. It reaches 12px
+   further on every side, without moving anything; only the cards themselves take touches. */
+@media (max-width:559px),(max-aspect-ratio:6799/10000){
+ .lifting-view .lifting-copy .routine-list.lifting-list{margin:-12px;padding:15px;scroll-padding-inline:15px;pointer-events:none}
+}
+@media (min-width:560px) and (max-width:950px) and (max-height:500px) and (min-aspect-ratio:1081/1000){
+ .lifting-view .lifting-copy .routine-list.lifting-list{margin:-12px;padding:15px 15px 21px;scroll-padding-inline:15px;pointer-events:none}
+}
+@media (min-width:701px) and (max-width:1080px) and (min-height:501px) and (min-aspect-ratio:1081/1000),(min-width:951px) and (max-width:1080px) and (min-aspect-ratio:1081/1000){
+ .lifting-view .lifting-main>.routine-list.lifting-list{margin:-2px -12px -12px;padding:15px 12px 20px;scroll-padding-inline:12px;pointer-events:none}
+}
+.lifting-view .lifting-list .routine-step{pointer-events:auto}
 /* Small rewards: a check that pops, a few sparks, and one moment at the end of a workout. */
 /* The check grows by its mask and the boxes answer in colour. Nothing inside a set box is scaled
    or moved: a sideways iPhone, showing the page at a fraction of its size, then leaves a thin
@@ -10017,7 +10031,7 @@ function railTarget(list,selected){
  const max=list.scrollWidth-list.clientWidth;
  const left=list.scrollLeft+selected.getBoundingClientRect().left-list.getBoundingClientRect().left;
  // The last exercise shows as much of Cool-down as fits without being cut itself.
- return Math.max(0,Math.min(max,exIdx===PLAN[dayIdx].items.length-1?left-3:left-(list.clientWidth-selected.clientWidth)/2));
+ return Math.max(0,Math.min(max,exIdx===PLAN[dayIdx].items.length-1?left-parseFloat(getComputedStyle(list).paddingLeft):left-(list.clientWidth-selected.clientWidth)/2));
 }
 function railPosition(list){
  const card=list?.firstElementChild;
@@ -12278,7 +12292,7 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
         const column = page.querySelector('.lifting-copy'), steps = page.querySelector('.lifting-list');
         if (column && steps && beside.length) {
           const floor = place(column, 'offsetTop') + column.offsetHeight;
-          if (place(steps, 'offsetTop') >= floor) page.style.setProperty('--drop', floor - place(next, 'offsetTop') - next.offsetHeight + 'px');
+          if (place(steps, 'offsetTop') + parseFloat(getComputedStyle(steps).paddingTop) >= floor) page.style.setProperty('--drop', floor - place(next, 'offsetTop') - next.offsetHeight + 'px');
         }
         const right = place(next, 'offsetLeft') + next.offsetWidth;
         const nudge = beside.length ? Math.max(0, Math.min(60, Math.min(...beside) - 18 - right)) : 0;
