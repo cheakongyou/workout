@@ -1598,16 +1598,16 @@ html[lang=km] :is(.lifting-copy>.weight-stepper .weight-guide-label,.weight-step
    under the video, and the side column runs the whole height beside both. */
 @media (min-width:1081px) and (min-height:501px) and (min-aspect-ratio:1081/1000) and (max-aspect-ratio:5/3){
  .routine-layout.lifting-layout{--side:min(31vw,430px);--demo-width:calc(100cqw - var(--side) - 18px)}
- .lifting-demo{height:calc(var(--demo-width)*9/16)}
- .routine-main.lifting-main.lifting-main{height:100%;grid-template-rows:max-content max-content minmax(0,1fr)}
+ .lifting-main.lifting-main>.lifting-demo{align-self:stretch;height:auto;min-height:0}
+ .routine-main.lifting-main.lifting-main{height:100%;grid-template-rows:minmax(0,1fr) max-content max-content}
  .lifting-main>.lifting-copy.lifting-copy{grid-row:1/4;gap:16px;justify-content:flex-start;padding-bottom:14px}
  .lifting-main .lifting-copy .muscle-art-frame{flex:100 1 0;min-height:90px;max-height:calc(var(--side)/1.32);aspect-ratio:auto}
  .lifting-main .lifting-copy .muscle-art-frame:has(.muscle-art-section-pullover-approved){max-height:calc(var(--side)/1.6)}
- .lifting-copy>.weight-guide.weight-guide.weight-stepper{flex:1 1 clamp(140px,19vh,190px);max-height:none}
- .lifting-copy .tracker.tracker.tracker{flex:1.6 1 clamp(220px,30vh,300px)}
+ .lifting-copy>.weight-guide.weight-guide.weight-stepper{flex:0 0 clamp(138px,17vh,172px);max-height:none}
+ .lifting-copy .tracker.tracker.tracker{flex:1 1 clamp(220px,30vh,300px)}
  .setrow .rep-field.rep-field input{font-size:clamp(30px,3.5vh,38px)}
  .tick-btn.tick-btn{height:clamp(42px,5.4vh,60px)}
- .lifting-main>.lifting-list.lifting-list{grid-column:1;align-self:stretch;grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-columns:auto;grid-auto-rows:minmax(56px,1fr);gap:12px;padding:3px 0 14px;overflow:visible}
+ .lifting-main>.lifting-list.lifting-list{grid-column:1;align-self:stretch;grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-columns:auto;grid-auto-rows:78px;gap:12px;padding:3px 0 14px;overflow:visible}
  .lifting-main>.lifting-list.lifting-list .routine-step{min-height:0;grid-template-columns:34px auto;column-gap:12px;padding:6px 10px}
  .lifting-main>.lifting-list.lifting-list .routine-step b{white-space:normal;font-size:18px}
  .guided-view .routine-layout.routine-layout{--side:min(33vw,440px)}
@@ -1618,40 +1618,26 @@ html[lang=km] :is(.lifting-copy>.weight-stepper .weight-guide-label,.weight-step
  .week-plan .week-grid.week-grid{max-height:max(600px,calc(45vw + var(--foot) + 30px))}
  .week-grid .week-card.day .dfocus.dfocus.dfocus,.week-grid .week-card.restday .note.note.note{font-size:clamp(16px,1.22vw,24px)}
 }
-@media (min-width:1081px) and (min-height:501px) and (min-aspect-ratio:1081/1000) and (max-aspect-ratio:7/5){
- .lifting-main>.lifting-list.lifting-list{grid-template-columns:repeat(2,minmax(0,1fr))}
- .lifting-main>.lifting-list.lifting-list .routine-step{grid-template-columns:40px auto;column-gap:16px}
- .lifting-main>.lifting-list.lifting-list .routine-step b{white-space:nowrap;font-size:20px}
-}
 @media (min-width:1081px) and (min-height:501px) and (min-aspect-ratio:1081/1000) and (max-aspect-ratio:5/3){
  /* Taller boxes here: words keep a readable size. */
  .lifting-main .lifting-copy{--word:clamp(15.5px,1.1vw,16.5px)}
  .weight-stepper .weight-number.weight-number.weight-number{font-size:54px}
- /* The picture fades out before the side column, which starts under a button of its own width. */
- .lifting-view.lifting-view,.guided-view.guided-view{--bleed-right:14px}
  .routine-layout.lifting-layout.lifting-layout{--demo-width:calc(100cqw - var(--side) - 32px)}
  .routine-main.lifting-main.lifting-main{column-gap:32px}
- .lifting-view .lifting-toolbar.lifting-toolbar>.lifting-head-actions{width:min(31vw,430px)}
- :is(#app,.edge-back-preview) .lifting-view .lifting-head-actions .ctl.ctl{width:100%}
  .lifting-main>.lifting-list.lifting-list.lifting-list .routine-step{grid-template-columns:auto;grid-template-rows:auto auto;justify-content:start;align-content:center;justify-items:start;row-gap:7px;padding:8px 14px}
  .lifting-main>.lifting-list.lifting-list.lifting-list .routine-step>*{grid-column:1;text-align:left}
  .lifting-main>.lifting-list.lifting-list.lifting-list .routine-step b{font-size:16.5px;line-height:1.2}
 }
-@media (min-width:1081px) and (min-height:501px) and (min-aspect-ratio:1081/1000) and (max-aspect-ratio:7/5){
- .lifting-main>.lifting-list.lifting-list.lifting-list .routine-step{grid-template-columns:40px auto;grid-template-rows:auto;column-gap:14px;padding:6px 20px}
- .lifting-main>.lifting-list.lifting-list.lifting-list .routine-step>*{grid-column:auto}
- .lifting-main>.lifting-list.lifting-list.lifting-list .routine-step b{font-size:19px}
-}
 @media (min-width:1081px) and (min-height:501px) and (min-aspect-ratio:1081/1000) and (max-aspect-ratio:5/3){
  /* Guided pages: the time and its buttons stand beside the picture, the steps in columns
     under both. --rows is how many rows the steps make, so the picture leaves them room. */
- .guided-view .routine-main.guided-main.guided-main{--rows:4;--cols:1;--pic:min(100cqw - 388px,(100cqh - var(--rows)*var(--cell,84px) - 66px)*16/9);height:100%;padding:0 0 14px;grid-template-columns:var(--pic) minmax(0,1fr);grid-template-rows:max-content minmax(0,1fr);gap:16px 38px}
+ .guided-view .routine-main.guided-main.guided-main{--rows:4;--cols:1;--pic:min(100cqw - 388px,(100cqh - var(--rows)*76px - 36px)*16/9);height:100%;padding:0 0 14px;grid-template-columns:var(--pic) minmax(0,1fr);grid-template-rows:minmax(0,1fr) max-content;gap:16px 38px}
  .guided-main.guided-main.guided-main:has(.routine-step:nth-child(5)){--rows:3;--cols:2}
  .guided-main.guided-main.guided-main:has(.routine-step:nth-child(7)){--rows:4}
  .guided-main.guided-main.guided-main:has(.routine-step:nth-child(9)){--rows:3;--cols:3}
  .guided-main.guided-main.guided-main:has(.routine-step:nth-child(10)){--rows:4}
  .guided-main.guided-main.guided-main:has(.routine-step:nth-child(13)){--rows:5}
- .guided-main>.guided-demo.guided-demo{max-height:none}
+ .guided-main>.guided-demo.guided-demo{align-self:stretch;height:auto;min-height:0;max-height:none;aspect-ratio:auto}
  .guided-main>.guided-run.guided-run{grid-column:2;grid-row:1;align-self:stretch;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:0;margin-top:calc(-1*var(--list-rise,58px));padding:12px;border:1.5px solid var(--training-rule);border-radius:26px;background:#17212e}
  .routine-warmup .guided-main>.guided-run.guided-run{margin-top:0}
  .guided-run .routine-clock.routine-clock{align-self:center;justify-self:center}
@@ -1661,15 +1647,47 @@ html[lang=km] :is(.lifting-copy>.weight-stepper .weight-guide-label,.weight-step
  :is(#app,.edge-back-preview) .guided-run.guided-run{--ctl-h:84px;--ctl-r:22px}
  :is(#app,.edge-back-preview) .guided-run.guided-run .ctl.ctl{width:100%}
  :is(#app,.edge-back-preview) .guided-run.guided-run .ctl svg{width:44px;height:44px}
- .guided-main>.step-list.step-list.step-list{position:static;grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-template-rows:repeat(var(--rows),minmax(0,1fr));gap:12px;width:auto;height:auto;padding:0;overflow:visible}
+ .guided-main>.step-list.step-list.step-list{position:static;grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-auto-rows:64px;gap:12px;width:auto;height:auto;padding:0;overflow:visible}
  .guided-view .step-list.step-list.step-list .routine-step{min-height:0;height:auto;padding:6px 16px 6px 14px}
- .guided-view .step-list.step-list .routine-step b{font-size:17px}
+ .guided-view .step-list.step-list .routine-step b{font-size:16px}
  /* The last step closes its row. */
  .guided-view .step-list .routine-step:last-child:is(:nth-child(5),:nth-child(7),:nth-child(11),:nth-child(14)){grid-column:span 2}
  .guided-view .step-list .routine-step:last-child:is(:nth-child(10),:nth-child(13)){grid-column:1/-1}
  .guided-view .step-list.step-list :is(.step-side,.rtime){font-size:15px}
 }
-@media (min-aspect-ratio:3/2){.guided-main{--cell:70px}}
+@media (min-width:1081px) and (min-height:501px) and (min-aspect-ratio:1081/1000) and (max-aspect-ratio:27/20){
+ /* Close to square: the video has the whole width, everything else stands under it. */
+ .lifting-view.lifting-view,.guided-view.guided-view{--bleed-right:var(--edge)}
+ .routine-layout.lifting-layout.lifting-layout{--demo-width:100cqw}
+ .routine-main.lifting-main.lifting-main.lifting-main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) max-content max-content max-content}
+ .lifting-main>.lifting-list.lifting-list.lifting-list{grid-row:3;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(max-content,1fr);grid-auto-rows:66px;gap:10px;padding:0}
+ .lifting-main>.lifting-list.lifting-list.lifting-list.lifting-list .routine-step{row-gap:4px;padding:4px 10px}
+ .lifting-main>.lifting-list.lifting-list.lifting-list.lifting-list .routine-step b{font-size:15px;white-space:nowrap}
+ .lifting-main>.lifting-copy.lifting-copy.lifting-copy{grid-column:1;grid-row:4;display:grid;grid-template-columns:min(28vw,340px) minmax(0,300px) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:14px;height:clamp(226px,24vh,262px);padding-bottom:14px}
+ .lifting-copy.lifting-copy>.exercise-intro{display:none}
+ .lifting-main .lifting-copy.lifting-copy .muscle-art-frame.muscle-art-frame.muscle-art-frame{grid-column:1;grid-row:1;height:100%;max-height:none}
+ .lifting-copy.lifting-copy>.weight-guide.weight-guide.weight-guide{grid-column:2;grid-row:1;height:100%;max-height:none}
+ .lifting-copy.lifting-copy .tracker.tracker.tracker.tracker{grid-column:3;grid-row:1;height:100%;min-height:0;max-height:none}
+ .tracker-sets.tracker-sets .setrow>.tick-btn{flex:none;height:44px}
+ .tracker-sets.tracker-sets .pair-check .tick-btn{height:clamp(28px,3.4vh,36px)}
+ .tracker-sets.tracker-sets .paired-set.paired-set{gap:1px;padding:4px 6px 5px}
+ .tracker-sets.tracker-sets .paired-set .rep-field.rep-field{flex:none}
+ .tracker-sets.tracker-sets .paired-set .rep-field.rep-field input{height:32px;font-size:27px;line-height:32px}
+ .guided-demo .video-exercise-title{transform:translateY(-9px)}
+ .guided-view .routine-main.guided-main.guided-main{grid-template-rows:minmax(0,1fr) max-content;gap:16px 38px}
+ .guided-main>.guided-demo.guided-demo{grid-column:1/-1}
+ .guided-main>.guided-run.guided-run.guided-run{grid-column:1/-1;grid-row:1;align-self:end;justify-self:end;z-index:3;grid-template-columns:auto auto;grid-template-rows:auto;gap:28px;margin:0;padding:0;border:0;background:transparent}
+ .guided-run.guided-run .routine-clock.routine-clock{justify-self:end;font-size:64px;text-shadow:0 2px 14px rgba(4,8,16,.75)}
+ .guided-view .guided-run .routine-actions.routine-actions.routine-actions{grid-column:2;grid-row:1;grid-template-columns:repeat(3,110px)}
+ :is(#app,.edge-back-preview) .guided-run.guided-run.guided-run{--ctl-h:60px;--ctl-r:18px}
+ :is(#app,.edge-back-preview) .guided-run.guided-run.guided-run .ctl svg{width:34px;height:34px}
+ .guided-main>.step-list.step-list.step-list.step-list{grid-row:2;grid-auto-rows:56px;gap:10px}
+}
+/* Wider windows whose width still limits the video: it fills the height down to the strip. */
+@media (min-width:1081px) and (min-height:501px) and (min-aspect-ratio:1667/1000){
+ .lifting-main>.lifting-demo.lifting-demo{height:var(--demo-height)}
+ .guided-main>.guided-demo.guided-demo{aspect-ratio:auto;height:calc(100cqh - var(--below-demo) - var(--name-room))}
+}
 /* Portrait: the boxes under the steps share all the height that is left, so no window shape
    leaves a hole. The muscle picture and the weight are always equally tall. */
 @media (max-width:700px), (max-aspect-ratio:27/25){
@@ -11280,7 +11298,8 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
     // mirror image behind the header (and, on wide pages, a little at both sides),
     // then everything fades towards the page. The floor continues the same way behind
     // the buttons below. Phones and computers share this look.
-    const phone = matchMedia('(max-width:700px), (max-height:500px) and (max-width:950px), (max-aspect-ratio:27/25)');
+    const stacked = matchMedia('(min-width:1081px) and (min-height:501px) and (min-aspect-ratio:1081/1000) and (max-aspect-ratio:27/20)');
+  const phone = matchMedia('(max-width:700px), (max-height:500px) and (max-width:950px), (max-aspect-ratio:27/25)');
     const picture = document.createElement('canvas');
     // In these clips the head reaches the very top of the frame, so the wall above it is
     // painted from a strip of the same shot taken while the head is lower.
@@ -11311,10 +11330,10 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
     // more and more towards the edge; the middle, with the person, keeps its shape.
     const layout = (width, height) => {
       const density = window.devicePixelRatio || 1;
-      const below = phone.matches ? height : Math.round(demo.clientHeight * density);
+      const below = phone.matches || stacked.matches ? height : Math.round(demo.clientHeight * density);
       const pictureHeight = Math.min(height, below, Math.round(width * 9 / 16));
       const spare = Math.max(0, Math.floor((width - pictureHeight * 16 / 9) / 2)), natural = width - spare * 2;
-      const zone = natural * .22, gap = Math.min(spare, Math.round(zone * .5));
+      const zone = natural * .22, gap = Math.min(spare, Math.round(zone * (stacked.matches ? .62 : .5)));
       return {pictureHeight, natural, zone, gap, side: spare - gap, pictureWidth: natural + gap * 2};
     };
     // From a place in the clip as it is (0 to natural) to its place in the spread picture.
@@ -11638,6 +11657,13 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
       for (let node = demo; node && node !== page && page.contains(node); node = node.offsetParent) top += node.offsetTop;
       demo.style.setProperty('--bleed-top', Math.max(0, top) + 'px');
       page.style.setProperty('--demo-w', demo.offsetWidth + 'px');
+      // The picture ends where the column beside it begins, so its dark margin there is the
+      // same as at the left edge of the window.
+      const across = node => { let x = 0; for (; node && node !== page && page.contains(node); node = node.offsetParent) x += node.offsetLeft; return x; };
+      const end = across(demo) + demo.offsetWidth;
+      const beside = [...page.querySelectorAll('.lifting-copy,.guided-run,.step-list')].map(across).filter(x => x >= end);
+      if (beside.length) demo.style.setProperty('--bleed-right', Math.min(...beside) - end + 'px');
+      else demo.style.removeProperty('--bleed-right');
       demo.floorBleed = floorBelow(demo);
       demo.style.setProperty('--bleed-below', demo.floorBleed + 'px');
       const back = page.querySelector('#routineback'), actions = page.querySelector('.guided-run .routine-actions'), layout = page.querySelector('.routine-layout');
