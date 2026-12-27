@@ -253,9 +253,9 @@ body:is([data-view="session"],[data-view="routine"],[data-view="plan"])>.shell{g
     and the edge of the picture never comes into view. */
  @keyframes done-flow{from{background-position:100% 0}to{background-position:33.3333% 0}}
  .week-card.routine-day .week-action{overflow:hidden}
- .week-card.stretch-card{--wave:#5c4100,#664800 9%,#8a6200 16%,#c08a08 23%,#cf970f 25%,#c08a08 27%,#8a6200 34%,#664800 41%,#5c4100 50%}
- .week-card.cardio-card{--wave:#6e2c00,#793100 9%,#a44404 16%,#e06a12 23%,#ee771c 25%,#e06a12 27%,#a44404 34%,#793100 41%,#6e2c00 50%}
- .week-card.week-card.routine-day .week-action[style*="--done"]{border-color:var(--card-accent)}
+ .week-card.stretch-card{--wave:#a86f00,#ae7500 9%,#c48800 16%,#e2a104 23%,#efae0c 25%,#e2a104 27%,#c48800 34%,#ae7500 41%,#a86f00 50%}
+ .week-card.cardio-card{--wave:#b84600,#c04b00 9%,#d65800 16%,#f5750f 23%,#ff8522 25%,#f5750f 27%,#d65800 34%,#c04b00 41%,#b84600 50%}
+ .week-card.week-card.routine-day .week-action[style*="--done"]{border-color:var(--card-accent);text-shadow:0 1px 2px rgba(50,25,0,.55)}
  .week-card.routine-day .week-action[style*="--done"]::before{content:"";position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(90deg,var(--wave)) 0 0/400% 100%;animation:done-flow 2.4s linear infinite}
  @media (prefers-reduced-motion:reduce){.week-card.day .dmeta::before,.week-card.routine-day .week-action::before{animation:none!important}}
 .week-card.day.work .muscleart-frame{right:-5%;width:110%}
