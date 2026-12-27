@@ -10017,7 +10017,9 @@ function openAccountDialog() {
   };
   form.onsubmit=e=>{e.preventDefault();attempt(async()=>{
    if(!password.value){say('Enter your password.');password.focus();return;}
-   await account.signIn(email.value.trim(),password.value);if(layer.isConnected)draw();
+   await account.signIn(email.value.trim(),password.value);
+   /* Signed in and synced: straight back to the page. The window stays only to say what went wrong. */
+   if(layer.isConnected)account.state()==='ok'?close():draw();
   });};
   form.querySelector('.account-forgot').onclick=()=>attempt(async()=>{await account.resetPassword(email.value.trim());say('Check your email for a link to set a new password.',true);});
   (email.value?password:email).focus({preventScroll:true});
