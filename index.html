@@ -1996,6 +1996,9 @@ html[lang=km] :is(.lifting-copy>.weight-stepper .weight-guide-label,.weight-step
 .finish-moment span{color:#c3ccd9;font-size:19px;line-height:1.5}
 /* A day can be held down: no text selection, picture preview or menu gets in the way. */
 .week-card{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+/* Stretching and Light Cardio do not react to being pressed; a tap only opens them. */
+.week-card.routine-day.routine-day:active{transform:none}
+.week-card.routine-day{-webkit-tap-highlight-color:transparent}
 /* Pointing at a lifting day: a copy of its picture that shows only the red muscles lights up. */
 .week-card .muscleart-card.muscles-only.muscles-only{z-index:2;filter:url(#only-muscles)!important;opacity:0;will-change:opacity}
 /* Safari can cut the number at its own box while it moves: room all round, taken back
@@ -10236,7 +10239,8 @@ document.addEventListener('pointermove',event=>{
 },{passive:true});
 document.documentElement.addEventListener('pointerleave',leaveDay);
 /* Without a mouse the same thing is seen by holding a finger on the day. Letting go ends it and
-   does not open the day; a short tap still does, and a finger that slides away starts nothing. */
+   does not open the day; a short tap still does, and a finger that slides away starts nothing.
+   Stretching and Light Cardio have no red muscles: holding them does nothing at all. */
 const HOLD_TIME=450;
 let hold=null,heldUntil=0;
 const letGo=()=>{
@@ -10247,11 +10251,11 @@ const letGo=()=>{
 };
 document.addEventListener('pointerdown',event=>{
  letGo();
- const card=event.pointerType!=='mouse'&&event.isPrimary&&event.target.closest?.('#app .week-card.day');
- if(!card||calm())return;
+ const card=event.pointerType!=='mouse'&&event.isPrimary&&event.target.closest?.('#app button.week-card'),lights=card&&card.matches('.day');
+ if(!card||lights&&calm())return;
  heldUntil=0;
  const mine=hold={id:event.pointerId,x:event.clientX,y:event.clientY,shown:false};
- mine.timer=setTimeout(()=>{if(hold!==mine||!card.isConnected)return;mine.shown=true;buzz(12);pointAtDay(card);},HOLD_TIME);
+ mine.timer=setTimeout(()=>{if(hold!==mine||!card.isConnected)return;mine.shown=true;if(lights){buzz(12);pointAtDay(card);}},HOLD_TIME);
 },{passive:true});
 document.addEventListener('pointermove',event=>{
  if(hold&&!hold.shown&&event.pointerId===hold.id&&Math.hypot(event.clientX-hold.x,event.clientY-hold.y)>10)letGo();
