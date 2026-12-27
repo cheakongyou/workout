@@ -1847,7 +1847,7 @@ html[lang=km] :is(.lifting-copy>.weight-stepper .weight-guide-label,.weight-step
 @media (min-width:1081px) and (min-aspect-ratio:1667/1000) and (max-aspect-ratio:2049/1000) and (max-height:820px){
  .routine-layout.lifting-layout.lifting-layout{--side:clamp(350px,(100svh - 516px)*1.6,520px);--demo-width:min(100cqw - var(--side) - 18px,var(--full-width)*1.21)}
 }
-@media (min-width:1081px) and (min-aspect-ratio:1351/1000) and (max-aspect-ratio:2049/1000) and (max-height:820px){
+@media (min-width:1081px) and (min-aspect-ratio:1351/1000) and (max-aspect-ratio:2049/1000) and (max-height:820px), (min-width:1081px) and (min-aspect-ratio:1351/1000) and (max-aspect-ratio:5/3) and (max-height:999px){
  .lifting-main .lifting-copy.lifting-copy.lifting-copy{gap:8px}
  .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper{height:122px;padding:7px;gap:3px}
  .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper .weight-step{height:40px}
@@ -1923,6 +1923,25 @@ html[lang=km] :is(.lifting-copy>.weight-stepper .weight-guide-label,.weight-step
 /* Steps beside the log: a long name widens its own column instead of running into the next. */
 @media (min-width:1081px) and (min-height:501px) and (min-aspect-ratio:1351/1000) and (max-aspect-ratio:5/3){
  .lifting-main>.lifting-list.lifting-list.lifting-list.lifting-list{grid-template-columns:repeat(4,minmax(max-content,1fr));gap:8px}
+}
+/* An exercise without a weight to set keeps the same box, so its log is no taller than the others. */
+@media (min-width:1081px) and (min-height:501px) and (min-aspect-ratio:1351/1000) and (max-aspect-ratio:2199/1000){
+ .lifting-main .lifting-copy.lifting-copy>.weight-guide.weight-guide.weight-guide.weight-guide{flex:1.6 0 auto;min-height:122px;max-height:240px}
+ .lifting-main>.lifting-copy.lifting-copy.lifting-copy.lifting-copy{row-gap:clamp(8px,(100svh - 700px)*.08,24px)}
+}
+/* Squarish landscape: the steps lie under the video and the column, so the log ends beside the
+   video and stays short. The video keeps its size. */
+@media (min-width:1081px) and (min-height:501px) and (min-aspect-ratio:1351/1000) and (max-aspect-ratio:5/3){
+ .routine-layout.lifting-layout.lifting-layout{--side:max(352px,min(36vw,540px,(100svh - 597px)*1.6))}
+ .lifting-main>.lifting-copy.lifting-copy.lifting-copy.lifting-copy{grid-row:1/3;padding-bottom:0}
+ .lifting-main .lifting-copy.lifting-copy .tracker.tracker.tracker.tracker{min-height:0}
+ .lifting-main>.lifting-list.lifting-list.lifting-list.lifting-list.lifting-list{grid-column:1/-1;grid-template-columns:repeat(4,minmax(max-content,1fr));grid-auto-rows:60px;gap:8px;padding:0 0 14px}
+}
+@media (min-width:1081px) and (min-height:501px) and (max-height:799px) and (min-aspect-ratio:1351/1000) and (max-aspect-ratio:5/3){
+ .routine-layout.lifting-layout.lifting-layout{--side:min(36vw,540px,(100svh - 516px)*1.6)}
+ .lifting-main>.lifting-list.lifting-list.lifting-list.lifting-list.lifting-list{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(max-content,1fr);grid-auto-rows:58px;gap:6px}
+ .lifting-main>.lifting-list.lifting-list.lifting-list.lifting-list.lifting-list .routine-step{--plate:28px;--cut:5px;grid-template-columns:28px auto;justify-content:center;column-gap:6px;padding:4px 5px}
+ .lifting-main>.lifting-list.lifting-list.lifting-list.lifting-list.lifting-list .routine-step b{font-size:15px;white-space:nowrap}
 }
 /* Safari can cut the slanted number at its own box while it moves: room all round, taken back
    by the margins, so nothing else shifts. */
