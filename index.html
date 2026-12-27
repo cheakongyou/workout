@@ -1722,7 +1722,7 @@ html[lang=km] :is(.lifting-copy>.weight-stepper .weight-guide-label,.weight-step
 }
 /* Upright windows and tablets from 3:4 up: every step of the day shows in two rows at
    the bottom, number and name on one line. */
-@media (min-width:560px) and (min-aspect-ratio:74/100) and (max-aspect-ratio:27/25){
+@media (min-width:560px) and (min-aspect-ratio:68/100) and (max-aspect-ratio:27/25){
  .lifting-main>.lifting-copy.lifting-copy{grid-template-rows:auto minmax(150px,1fr) minmax(max-content,1.2fr) max-content;gap:10px 12px}
  .lifting-main .lifting-copy .muscle-art-frame.muscle-art-frame{grid-column:1;grid-row:2}
  .lifting-main .lifting-copy>.weight-guide.weight-guide{grid-column:2;grid-row:2}
@@ -1731,28 +1731,88 @@ html[lang=km] :is(.lifting-copy>.weight-stepper .weight-guide-label,.weight-step
  .lifting-view .lifting-copy .routine-list.lifting-list .routine-step{--plate:32px;width:auto;min-height:0;grid-template-columns:var(--plate) auto;justify-content:start;align-content:center;column-gap:9px;padding:4px 8px}
  .lifting-view .lifting-copy .routine-list.lifting-list .routine-step b{font-size:clamp(14px,1.75vw,18px);white-space:nowrap}
 }
-/* From 3:4: the muscle picture stands beside the weight and the log. */
-@media (min-width:560px) and (min-aspect-ratio:74/100) and (max-aspect-ratio:27/25){
- .lifting-main>.lifting-copy.lifting-copy{grid-template-columns:minmax(0,45fr) minmax(0,55fr);grid-template-rows:auto clamp(104px,11svh,150px) minmax(210px,1fr) max-content}
- .lifting-main>.lifting-copy.lifting-copy:has(.muscle-art-section-pullover-approved){grid-template-columns:minmax(0,61fr) minmax(0,39fr)}
- .lifting-main>.lifting-copy.lifting-copy:has(.exercise-muscle-art:is([src*="section-triceps"],[src*="section-lateral"])){grid-template-columns:minmax(0,56fr) minmax(0,44fr)}
- .lifting-main .lifting-copy .muscle-art-frame.muscle-art-frame{grid-row:2/4}
- .lifting-main .lifting-copy .tracker.tracker{grid-column:2}
- .setrow .rep-field.rep-field input{font-size:clamp(28px,3vw,34px)}
+/* The muscle picture always lies wide, never upright. The boxes keep their own height and
+   the video takes what is left. From tall tablets on: picture and weight, then the log under both. */
+@media (min-width:560px) and (min-aspect-ratio:68/100) and (max-aspect-ratio:27/25){
+ .lifting-main>.lifting-demo.lifting-demo{flex:1 0 auto}
+ .lifting-main>.lifting-copy.lifting-copy{--pic:clamp(146px,14.2svh,166px);flex:none;grid-template-columns:calc(var(--pic)*1.42) minmax(0,1fr);grid-template-rows:auto var(--pic) max-content max-content}
+ .setrow .rep-field.rep-field input{font-size:28px}
  .tick-btn.tick-btn{height:42px}
+}
+@media (min-width:560px) and (min-aspect-ratio:68/100) and (max-aspect-ratio:8199/10000){
+ .tracker-sets.tracker-sets{padding:6px 10px 10px}
+ .tracker-sets.tracker-sets .setrow{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:4px 8px;padding:5px 9px 9px}
+ .tracker-sets.tracker-sets .setrow .sn{justify-self:start;padding-left:3px}
+ .tracker-sets.tracker-sets .setrow .rep-field{flex:none;flex-direction:row;align-items:baseline;justify-content:flex-end;gap:5px;padding:0 4px 0 0}
+ .tracker-sets.tracker-sets .setrow .rep-field input{width:2.2ch;height:36px;padding:0;text-align:right}
+ .tracker-sets.tracker-sets .setrow[data-mixed="true"] .rep-field input{width:4.6em;font-size:18px}
+ .tracker-sets.tracker-sets .setrow>:is(.tick-btn,.pair-checks,.equipment-record){grid-column:1/-1;width:100%}
+}
+/* Taller still, on a wide screen: the picture keeps a photo's shape beside the weight. */
+@media (min-width:560px) and (max-aspect-ratio:6799/10000){
+ .lifting-main>.lifting-copy.lifting-copy{grid-template-columns:minmax(0,40fr) minmax(0,60fr)}
 }
 /* Closer to square: picture, weight and log side by side. */
 @media (min-width:560px) and (min-aspect-ratio:82/100) and (max-aspect-ratio:27/25){
- .lifting-main>.lifting-copy.lifting-copy{grid-template-columns:minmax(0,29fr) minmax(0,25fr) minmax(0,46fr);grid-template-rows:auto minmax(232px,1fr) max-content}
- .lifting-main>.lifting-copy.lifting-copy:has(.muscle-art-section-pullover-approved){grid-template-columns:minmax(0,44fr) minmax(0,20fr) minmax(0,36fr)}
- .lifting-main>.lifting-copy.lifting-copy:has(.exercise-muscle-art:is([src*="section-triceps"],[src*="section-lateral"])){grid-template-columns:minmax(0,44fr) minmax(0,21fr) minmax(0,35fr)}
- .lifting-main .lifting-copy .muscle-art-frame.muscle-art-frame{grid-row:2}
- .lifting-main .lifting-copy .tracker.tracker{grid-column:3;grid-row:2}
+ .lifting-main>.lifting-copy.lifting-copy{--pic:clamp(212px,26vw - 6px,250px);grid-template-columns:minmax(0,min(38%,var(--pic)*1.5)) minmax(0,21fr) minmax(0,41fr);grid-template-rows:auto var(--pic) max-content}
+ .lifting-main>.lifting-copy.paired-copy.paired-copy{grid-template-columns:minmax(0,min(34%,var(--pic)*1.5)) minmax(0,20fr) minmax(0,46fr)}
+ .lifting-main>.lifting-copy.lifting-copy:has(.muscle-art-section-pullover-approved),.lifting-main>.lifting-copy.lifting-copy:has(.exercise-muscle-art[src*="section-triceps"]){grid-template-columns:minmax(0,min(42%,var(--pic)*1.6)) minmax(0,23fr) minmax(0,35fr)}
+ .lifting-main .lifting-copy .tracker.tracker{grid-column:3;grid-row:2;min-height:0}
  .lifting-view .lifting-copy .routine-list.lifting-list{grid-row:3}
  .lifting-main .lifting-copy>.weight-guide.weight-stepper{grid-template-columns:minmax(0,1fr) max-content minmax(0,1fr);gap:8px}
 }
+/* Wide enough for all the steps in one row. */
+@media (min-width:1180px) and (min-aspect-ratio:82/100) and (max-aspect-ratio:27/25){
+ .lifting-view .lifting-copy .routine-list.lifting-list{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(max-content,1fr);gap:7px}
+ .lifting-view .lifting-copy .routine-list.lifting-list .routine-step{--plate:28px;--cut:5px;justify-content:center;column-gap:6px;padding:4px}
+ .lifting-view .lifting-copy .routine-list.lifting-list .routine-step b{font-size:clamp(14px,1.17vw,17px)}
+}
+/* The weight box: the number on top, two equal buttons under it, as the ticks stand under the reps. */
+.lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr) auto;gap:8px;padding:10px}
+.lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper .weight-guide-head{grid-column:1/-1;grid-row:1;gap:0}
+.lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper .weight-step{grid-row:2;height:48px;padding:0;border-radius:14px}
+.lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper .weight-step svg{width:34px;height:34px;stroke-width:3.4}
+.lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper .weight-amount{flex-flow:row wrap;justify-content:center;align-items:baseline;gap:0 12px}
+.lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper .weight-number{left:0;margin:-.12em -.08em;padding:.12em .08em;line-height:1.08}
+@media (max-width:700px),(max-height:500px) and (max-width:950px),(max-aspect-ratio:27/25){
+ .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper{padding:8px;gap:6px}
+ .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper .weight-step{height:44px;border-radius:12px}
+ .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper .weight-step svg{width:28px;height:28px}
+ .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper .weight-amount{gap:0 9px}
+}
+/* Short phones: no word over the number, so everything still fits one screen. */
+@media (max-width:500px) and (min-aspect-ratio:51/100){
+ .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper{padding:6px;gap:4px}
+ .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper .weight-guide-label{display:none}
+ .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper .weight-number{margin-block:0;padding-block:0;font-size:29px}
+ .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper .weight-step{height:38px}
+}
+@media (max-width:500px) and (min-aspect-ratio:55/100){
+ .lifting-main>.lifting-copy.lifting-copy{grid-template-rows:auto auto max-content minmax(max-content,1fr)}
+ .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper .weight-step{height:35px}
+}
+/* Low landscape windows: a smaller weight box leaves the picture its height. */
+@media (min-width:1081px) and (min-aspect-ratio:5/3) and (max-height:800px){
+ .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper{flex:none;height:126px;min-height:0;padding:8px;gap:4px}
+ .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper .weight-step{height:44px}
+ .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper .weight-number{font-size:42px}
+}
+/* Very long windows: the video and the side column share the extra width. */
+@media (min-width:1081px) and (min-height:501px) and (min-aspect-ratio:11/5){
+ .routine-layout.lifting-layout.lifting-layout{--side:clamp(448px,100cqw - var(--full-width)*1.16 - 18px,112cqh);--demo-width:min(100cqw - var(--side) - 18px,var(--full-width)*1.21)}
+}
+/* Phone on its side: the side column is wide, so picture and weight share a row. */
+@media (min-width:1081px) and (min-aspect-ratio:191/100) and (max-height:800px), (min-width:1081px) and (min-height:501px) and (min-aspect-ratio:11/5){
+ .lifting-main>.lifting-copy.lifting-copy.lifting-copy{display:grid;grid-template-columns:minmax(0,57fr) minmax(0,43fr);grid-template-rows:minmax(0,9fr) minmax(max-content,10fr);gap:12px}
+ .lifting-main .lifting-copy.lifting-copy .muscle-art-frame.muscle-art-frame{grid-column:1;grid-row:1;width:100%;height:100%;min-height:0;max-height:none;aspect-ratio:auto}
+ .lifting-main .lifting-copy.lifting-copy>.weight-guide.weight-guide.weight-guide{grid-column:2;grid-row:1;height:auto;max-height:none}
+ .lifting-main .lifting-copy.lifting-copy .tracker.tracker.tracker{grid-column:1/-1;grid-row:2;height:auto;max-height:none}
+ .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper{padding:12px;gap:8px}
+ .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper .weight-step{height:56px}
+ .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper .weight-number{font-size:52px}
+}
 /* The steps of a warm-up or stretch of eight steps or more stand in two columns, so all of them show. */
-@media (min-width:560px) and (min-aspect-ratio:74/100) and (max-aspect-ratio:27/25){
+@media (min-width:560px) and (min-aspect-ratio:68/100) and (max-aspect-ratio:27/25){
  .guided-view .routine-list.step-list.step-list.step-list:has(.routine-step:nth-child(8)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(50px,74px);align-content:start;gap:8px;padding:0;border:0;background:transparent;box-shadow:none;overflow:visible}
  .guided-view .routine-list.step-list.step-list.step-list:has(.routine-step:nth-child(8)) .routine-step{min-height:0;border:1px solid var(--training-rule);border-radius:14px}
  .guided-view .step-list:has(.routine-step:nth-child(8)) .routine-step:last-child:nth-child(odd){grid-column:1/-1}
@@ -11497,7 +11557,8 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
         }
       };
       context.save();
-      context.translate(side, 0);
+      // Beside a side column the picture starts at the window's own left edge.
+      context.translate(width < window.innerWidth * (window.devicePixelRatio || 1) - 2 ? video.dataset.flip === 'true' ? width - pictureWidth : 0 : side, 0);
       paintPicture();
       context.restore();
       context.restore();
@@ -11576,8 +11637,11 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
       if (beside || side > 1) {
         const edge = side + (/^(downward-dog|downward-dog-exit|upper-mobility)$/.test(clipName) ? pictureWidth * .0125 : 1), reach = edge + width * .032;
         const stops = [[0, .06], [.2, .06], [.45, .32], [.7, .7], [.88, .94], [1, 1]].map(([at, amount]) => [at * (reach - edge) / reach, at ? amount : 0]);
-        erase(reach, 0, 0, 0, [...stops, [1, 1]]);
-        erase(width - reach, 0, width, 0, [...stops, [1, 1]]);
+        // Beside a side column only the edge next to that column fades.
+        const right = beside ? side : 0;
+        if (!beside) erase(reach, 0, 0, 0, [...stops, [1, 1]]);
+        erase(width - right - reach, 0, width - right, 0, [...stops, [1, 1]]);
+        if (right) context.fillRect(width - right, 0, right, height);
       }
       context.restore();
     };
