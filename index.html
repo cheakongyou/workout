@@ -1639,7 +1639,6 @@ html[lang=km] :is(.lifting-copy>.weight-stepper .weight-guide-label,.weight-step
  .guided-main.guided-main.guided-main:has(.routine-step:nth-child(13)){--rows:5}
  .guided-main>.guided-demo.guided-demo{align-self:stretch;height:auto;min-height:0;max-height:none;aspect-ratio:auto}
  .guided-main>.guided-run.guided-run{grid-column:2;grid-row:1;align-self:stretch;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:0;margin-top:calc(-1*var(--list-rise,58px));padding:12px;border:1.5px solid var(--training-rule);border-radius:26px;background:#17212e}
- .routine-warmup .guided-main>.guided-run.guided-run{margin-top:0}
  .guided-run .routine-clock.routine-clock{align-self:center;justify-self:center}
  .guided-run .routine-clock:not(.is-text){font-size:clamp(96px,(100cqw - var(--pic))*.31,180px)}
  .guided-run .routine-clock.is-text{font-size:56px}
@@ -1898,10 +1897,10 @@ html[lang=km] :is(.lifting-copy>.weight-stepper .weight-guide-label,.weight-step
  .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper .weight-guide-label{display:none}
  .lifting-main .lifting-copy.lifting-copy.lifting-copy{gap:12px}
 }
-/* Beside a side column the finish button stands on the video, above the next button, and the
+/* Beside a side column the finish button (on a warm-up, the skip button) stands on the video, above the next button, and the
    column starts at the top of the page. --video-end and --column-rise come from fitBleed. */
 @media (min-width:1081px) and (min-height:501px) and (min-aspect-ratio:1351/1000){
- .lifting-view .lifting-toolbar.lifting-toolbar>.lifting-head-actions{margin-right:var(--video-end,0px)}
+ :is(.lifting-view,.guided-view) .lifting-toolbar.lifting-toolbar>.lifting-head-actions{margin-right:var(--video-end,0px)}
  .lifting-main>.lifting-copy.lifting-copy.lifting-copy.lifting-copy{margin-top:calc(-1*var(--column-rise,61px))}
  .lifting-main .lifting-copy.lifting-copy .tracker.tracker.tracker.tracker{flex:2 0 auto}
  .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper{flex-grow:1;flex-shrink:0}
@@ -11856,7 +11855,10 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
       page.style.setProperty('--demo-w', demo.offsetWidth + 'px');
       // Offsets again, so a page that is sliding in gives the same places.
       const place = (node, side) => { let at = 0; for (; node && node !== page && page.contains(node); node = node.offsetParent) at += node[side]; return at; };
-      const next = page.querySelector('#nextbtn'), bar = page.querySelector('.lifting-toolbar'), main = page.querySelector('.lifting-main');
+      const panel = matchMedia('(min-aspect-ratio:1081/1000) and (max-aspect-ratio:5/3)').matches;
+      // On a warm-up it lines up with the last button under the video, or with the video itself
+      // where those buttons stand in the clock panel.
+      const next = page.querySelector('#nextbtn') || (panel ? demo : page.querySelector('.guided-run .routine-actions')?.lastElementChild), bar = page.querySelector('.lifting-toolbar'), main = page.querySelector('.lifting-main,.guided-main');
       if (next && bar && main) {
         page.style.setProperty('--video-end', Math.max(0, place(bar, 'offsetLeft') + bar.offsetWidth - place(next, 'offsetLeft') - next.offsetWidth) + 'px');
         page.style.setProperty('--column-rise', place(main, 'offsetTop') - place(bar.querySelector('.ctl'), 'offsetTop') + 'px');
