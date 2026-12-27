@@ -1902,7 +1902,7 @@ html[lang=km] :is(.lifting-copy>.weight-stepper .weight-guide-label,.weight-step
    column starts at the top of the page. --video-end and --column-rise come from fitBleed. */
 @media (min-width:1081px) and (min-height:501px) and (min-aspect-ratio:1351/1000){
  :is(.lifting-view,.guided-view) .lifting-toolbar.lifting-toolbar>.lifting-head-actions{margin-right:var(--video-end,0px)}
- .lifting-run .navrow{position:relative;left:var(--nudge,0px)}
+ .lifting-run .navrow{position:relative;left:var(--nudge,0px);top:var(--drop,0px)}
  .lifting-main>.lifting-copy.lifting-copy.lifting-copy.lifting-copy{margin-top:calc(-1*var(--column-rise,61px))}
  .lifting-main .lifting-copy.lifting-copy .tracker.tracker.tracker.tracker{flex:2 0 auto}
  .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper{flex-grow:1;flex-shrink:0}
@@ -11873,6 +11873,13 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
       if (next && bar && main) {
         // All of them stand as far from the side column as the back button does from the window.
         page.style.setProperty('--nudge', '0px');
+        // The buttons end level with the log box, where the exercise list starts below both.
+        page.style.setProperty('--drop', '0px');
+        const column = page.querySelector('.lifting-copy'), steps = page.querySelector('.lifting-list');
+        if (column && steps && beside.length) {
+          const floor = place(column, 'offsetTop') + column.offsetHeight;
+          if (place(steps, 'offsetTop') >= floor) page.style.setProperty('--drop', floor - place(next, 'offsetTop') - next.offsetHeight + 'px');
+        }
         const right = place(next, 'offsetLeft') + next.offsetWidth;
         const nudge = beside.length ? Math.max(0, Math.min(60, Math.min(...beside) - 18 - right)) : 0;
         page.style.setProperty('--nudge', nudge + 'px');
