@@ -10090,23 +10090,28 @@ function sparks(node){
  }
  document.body.append(layer);setTimeout(()=>layer.remove(),620);
 }
-// After a set is checked or taken back.
+// Moving on by itself after an exercise. Any touch or key in the meantime means the user is
+// still busy here, so the page stays.
+let moveOnTimer=0;
+for(const kind of ['pointerdown','keydown'])document.addEventListener(kind,()=>clearTimeout(moveOnTimer),{capture:true,passive:true});
+// After a set is checked or taken back. True when that finished the exercise.
 function setFeedback(button,row,on){
  const tracker=button.closest('.tracker'),ticks=[...tracker.querySelectorAll('.tick-btn')],done=ticks.filter(x=>x.getAttribute('aria-pressed')==='true').length;
  button.classList.toggle('just-checked',on);
- if(!on){sound.play('unset');return;}
+ if(!on){sound.play('unset');return false;}
  sparks(button);pulse(row.querySelector('.r-in'),1.2);
- if(done<ticks.length){sound.play('set',done-1,ticks.length);buzz(14);return;}
+ if(done<ticks.length){sound.play('set',done-1,ticks.length);buzz(14);return false;}
  sound.play('exercise');buzz([14,60,24]);
- // The whole exercise is done: its sets answer one after another and the next button calls.
- if(calm())return;
+ // The whole exercise is done: its sets answer one after another, then the next button.
+ if(calm())return true;
  [...tracker.querySelectorAll('.setrow')].forEach((set,i)=>set.animate?.([{scale:1},{scale:1.05,offset:.4},{scale:1}],{duration:340,delay:90+i*85,easing:'ease-out'}));
  pulse(document.querySelector('.lifting-step[aria-current="true"] .rsn'),1.35,460);
- document.getElementById('nextbtn')?.animate?.([{scale:1},{scale:1.13},{scale:1}],{duration:520,delay:620,iterations:2,easing:'ease-in-out'});
+ document.getElementById('nextbtn')?.animate?.([{scale:1},{scale:1.13},{scale:1}],{duration:420,delay:640,easing:'ease-in-out'});
+ return true;
 }
-const celebrated=new Set();
+const celebrated=new Set(),celebrationKey=day=>day.id+new Date().toDateString();
 function finishMoment(day){
- const key=day.id+new Date().toDateString();
+ const key=celebrationKey(day);
  if(celebrated.has(key)){sound.play('go');return;}
  celebrated.add(key);sound.play('finish');buzz([20,70,20,70,60]);
  document.querySelector('.finish-moment')?.remove();
@@ -11376,6 +11381,19 @@ function render() {
  // After the last exercise comes Cool-down, as in the row of exercises.
  document.getElementById('nextbtn').onclick = () => exIdx===day.items.length-1?startCooldown():go(1);
 
+ // To the next exercise with sets left, coming round to skipped ones; after the very last, the
+ // workout is finished. A finished day that is only being corrected stays where it is.
+ const moveOnSoon=()=>{
+  const fromDay=dayIdx,from=exIdx;
+  clearTimeout(moveOnTimer);
+  moveOnTimer=setTimeout(()=>{
+   if(view!=='session'||dayIdx!==fromDay||exIdx!==from||document.querySelector('.confirm-layer'))return;
+   const count=day.items.length,left=i=>{const p=itemProgress(dayIdx,i);return p.n<p.t;};
+   if(left(from))return;
+   for(let step=1;step<count;step++){const index=(from+step)%count;if(left(index)){switchExercise(index);return;}}
+   if(!celebrated.has(celebrationKey(day)))startCooldown();
+  },calm()?800:1200);
+ };
  const refreshSetProgress=()=>{
   const progress=itemProgress(dayIdx,exIdx),rail=app.querySelector('.lifting-step[data-ex="'+exIdx+'"]');
   if(rail){const done=progress.n===progress.t;rail.querySelector('.rtime').textContent=exerciseProgressLabel(progress);rail.classList.toggle('complete',done);rail.classList.toggle('partial',progress.n>0&&!done);paintPartialProgress(rail,progress);}
@@ -11426,7 +11444,7 @@ function render() {
    button.setAttribute('aria-pressed',String(!on));
    const pairDone=buttons.filter(x=>x.getAttribute('aria-pressed')==='true').length;
    row.classList.toggle('complete',pairDone===2);
-   refreshSetProgress();setFeedback(button,row,!on);
+   refreshSetProgress();if(setFeedback(button,row,!on))moveOnSoon();
   });
  });
 
@@ -11450,7 +11468,7 @@ function render() {
   const on=btn.getAttribute('aria-pressed')==='true';
   if(on)clearFilledReps(row,r);else fillReps(row,r);
   btn.setAttribute('aria-pressed',String(!on));row.classList.toggle('done',!on);save();
-  refreshSetProgress();setFeedback(btn,row,!on);
+  refreshSetProgress();if(setFeedback(btn,row,!on))moveOnSoon();
  };
  });
 
