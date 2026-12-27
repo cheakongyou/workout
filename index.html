@@ -1019,9 +1019,10 @@ header.top{border:0;border-bottom:1px solid var(--glass-edge);border-radius:0;pa
 .routine-view .routine-list .routine-step.partial{--step-number-accent:var(--partial-accent)}
 .routine-view .routine-list .routine-step.complete{--step-number-accent:var(--routine-green-bright)}
 .routine-view .routine-list .routine-step .rsn{display:grid;place-items:center;width:var(--plate);height:var(--plate);border:0;border-left:3px solid var(--step-number-accent);border-radius:0;clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)));background:linear-gradient(135deg,color-mix(in srgb,var(--step-number-accent) 30%,#182333),#182333 70%);color:#eaf0f8;font-size:calc(var(--plate)*.55);font-weight:900;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
-.routine-view .routine-list .routine-step[aria-current="true"]:not(.partial):not(.complete) .rsn{background:linear-gradient(135deg,color-mix(in srgb,var(--routine-accent-bright) 88%,#fff),var(--routine-accent-bright));color:var(--routine-accent-ink)}
-.lifting-view .routine-list .routine-step[aria-current="true"]:not(.partial):not(.complete) .rsn{background:linear-gradient(135deg,#ff4c59,#c81426);color:#fff}
-.lifting-view .routine-list .routine-step[aria-current="true"]:is(.partial,.complete) .rsn{background:linear-gradient(135deg,color-mix(in srgb,var(--selected) 88%,#fff),var(--selected));color:#0b1510}
+/* The number keeps the same dark plate when its exercise is open; only its accent lights up. */
+.lifting-view .routine-list .routine-step[aria-current="true"]:not(.partial):not(.complete){--step-number-accent:#ff4c59}
+.routine-view .routine-list .routine-step[aria-current="true"] .rsn{color:#fff}
+.lifting-view .routine-list .routine-step.lifting-step[aria-current="true"]:is(.partial,.complete){border-color:color-mix(in srgb,var(--selected) 80%,#fff);background:linear-gradient(100deg,color-mix(in srgb,var(--selected) 58%,#141b27),color-mix(in srgb,var(--selected) 30%,#141b27) 80%)}
 .routine-view .routine-list .routine-step.lifting-guide .rsn{color:var(--step-number-accent)}
 @media (max-width:700px), (max-aspect-ratio:27/25), (max-height:500px) and (max-width:950px){
  .routine-view .routine-list .routine-step{--plate:32px;--cut:6px;grid-template-columns:var(--plate) minmax(0,1fr);column-gap:9px}
