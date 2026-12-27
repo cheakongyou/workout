@@ -1739,15 +1739,6 @@ html[lang=km] :is(.lifting-copy>.weight-stepper .weight-guide-label,.weight-step
  .setrow .rep-field.rep-field input{font-size:28px}
  .tick-btn.tick-btn{height:42px}
 }
-@media (min-width:560px) and (min-aspect-ratio:68/100) and (max-aspect-ratio:8199/10000){
- .tracker-sets.tracker-sets{padding:6px 10px 10px}
- .tracker-sets.tracker-sets .setrow{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:4px 8px;padding:5px 9px 9px}
- .tracker-sets.tracker-sets .setrow .sn{justify-self:start;padding-left:3px}
- .tracker-sets.tracker-sets .setrow .rep-field{flex:none;flex-direction:row;align-items:baseline;justify-content:flex-end;gap:5px;padding:0 4px 0 0}
- .tracker-sets.tracker-sets .setrow .rep-field input{width:2.2ch;height:36px;padding:0;text-align:right}
- .tracker-sets.tracker-sets .setrow[data-mixed="true"] .rep-field input{width:4.6em;font-size:18px}
- .tracker-sets.tracker-sets .setrow>:is(.tick-btn,.pair-checks,.equipment-record){grid-column:1/-1;width:100%}
-}
 /* Taller still, on a wide screen: the picture keeps a photo's shape beside the weight. */
 @media (min-width:560px) and (max-aspect-ratio:6799/10000){
  .lifting-main>.lifting-copy.lifting-copy{grid-template-columns:minmax(0,40fr) minmax(0,60fr)}
@@ -1780,10 +1771,9 @@ html[lang=km] :is(.lifting-copy>.weight-stepper .weight-guide-label,.weight-step
  .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper .weight-step svg{width:28px;height:28px}
  .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper .weight-amount{gap:0 9px}
 }
-/* Short phones: no word over the number, so everything still fits one screen. */
+/* Short phones: a smaller box, so everything still fits one screen. */
 @media (max-width:500px) and (min-aspect-ratio:51/100){
  .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper{padding:6px;gap:4px}
- .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper .weight-guide-label{display:none}
  .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper .weight-number{margin-block:0;padding-block:0;font-size:29px}
  .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper .weight-step{height:38px}
 }
@@ -1798,12 +1788,12 @@ html[lang=km] :is(.lifting-copy>.weight-stepper .weight-guide-label,.weight-step
  .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper .weight-number{font-size:42px}
 }
 /* Very long windows: the video and the side column share the extra width. */
-@media (min-width:1081px) and (min-height:501px) and (min-aspect-ratio:11/5){
+@media (min-width:1081px) and (min-height:501px) and (min-aspect-ratio:2300/1000) and (max-height:949px), (min-width:1081px) and (min-height:501px) and (min-aspect-ratio:2600/1000){
  .routine-layout.lifting-layout.lifting-layout{--side:clamp(448px,100cqw - var(--full-width)*1.16 - 18px,112cqh);--demo-width:min(100cqw - var(--side) - 18px,var(--full-width)*1.21)}
 }
 /* Phone on its side: the side column is wide, so picture and weight share a row. */
-@media (min-width:1081px) and (min-aspect-ratio:205/100) and (max-height:820px), (min-width:1081px) and (min-height:501px) and (min-aspect-ratio:11/5){
- .lifting-main>.lifting-copy.lifting-copy.lifting-copy{display:grid;grid-template-columns:minmax(0,64fr) minmax(0,36fr);grid-template-rows:max-content minmax(max-content,1fr);gap:12px}
+@media (min-width:1081px) and (min-height:501px) and (min-aspect-ratio:2300/1000) and (max-height:949px), (min-width:1081px) and (min-height:501px) and (min-aspect-ratio:2600/1000){
+ .lifting-main>.lifting-copy.lifting-copy.lifting-copy{display:grid;grid-template-columns:minmax(0,69fr) minmax(0,31fr);grid-template-rows:max-content minmax(max-content,1fr);gap:12px}
  .lifting-main .lifting-copy.lifting-copy .muscle-art-frame.muscle-art-frame{grid-column:1;grid-row:1;width:100%;height:100%;min-height:0;max-height:none;aspect-ratio:auto}
  .lifting-main .lifting-copy.lifting-copy>.weight-guide.weight-guide.weight-guide{grid-column:2;grid-row:1;height:auto;max-height:none}
  .lifting-main .lifting-copy.lifting-copy .tracker.tracker.tracker{grid-column:1/-1;grid-row:2;height:auto;max-height:none}
@@ -1831,11 +1821,11 @@ html[lang=km] :is(.lifting-copy>.weight-stepper .weight-guide-label,.weight-step
  .lifting-main>.lifting-copy.lifting-copy.lifting-copy.lifting-copy{--pic:clamp(140px,16.5svh,170px)}
 }
 @media (max-width:700px) and (max-aspect-ratio:3730/10000){
- .lifting-main>.lifting-copy.lifting-copy.lifting-copy.lifting-copy{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto max-content minmax(88px,max-content) minmax(max-content,1fr)}
- .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper .weight-guide-label{display:none}
+ .lifting-main>.lifting-copy.lifting-copy.lifting-copy.lifting-copy{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto max-content minmax(88px,max-content) minmax(max-content,clamp(150px,23svh,226px))}
+ .lifting-main>.lifting-demo.lifting-demo{flex:1 0 auto}
 }
 @media (max-width:700px) and (min-aspect-ratio:3731/10000) and (max-aspect-ratio:42/100){
- .lifting-main>.lifting-copy.lifting-copy.lifting-copy.lifting-copy{--pic:min(33vw,150px);flex:none;grid-template-rows:auto auto var(--pic) minmax(max-content,29svh)}
+ .lifting-main>.lifting-copy.lifting-copy.lifting-copy.lifting-copy{--pic:min(33vw,150px);flex:none;grid-template-rows:auto auto var(--pic) minmax(max-content,clamp(150px,24svh,226px))}
  .lifting-main>.lifting-demo.lifting-demo{flex:1 0 auto}
  .lifting-main .lifting-copy.lifting-copy .muscle-art-frame.muscle-art-frame.muscle-art-frame.muscle-art-frame{grid-column:1}
  .lifting-main .lifting-copy>.weight-guide.weight-guide.weight-guide{grid-column:2;grid-row:3}
@@ -1858,11 +1848,10 @@ html[lang=km] :is(.lifting-copy>.weight-stepper .weight-guide-label,.weight-step
 @media (min-width:1081px) and (min-aspect-ratio:1667/1000) and (max-aspect-ratio:2049/1000) and (max-height:820px){
  .routine-layout.lifting-layout.lifting-layout{--side:clamp(350px,(100svh - 516px)*1.6,520px);--demo-width:min(100cqw - var(--side) - 18px,var(--full-width)*1.21)}
 }
-@media (min-width:1081px) and (min-aspect-ratio:1351/1000) and (max-aspect-ratio:2049/1000) and (max-height:820px){
+@media (min-width:1081px) and (min-aspect-ratio:1351/1000) and (max-aspect-ratio:2299/1000) and (max-height:820px){
  .lifting-main .lifting-copy.lifting-copy.lifting-copy{gap:8px}
- .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper{height:104px;padding:7px;gap:3px}
+ .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper{height:122px;padding:7px;gap:3px}
  .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper .weight-step{height:40px}
- .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper .weight-guide-label{display:none}
  .lifting-main .tick-btn.tick-btn.tick-btn{height:40px}
  .lifting-main .pair-check.pair-check .tick-btn.tick-btn.tick-btn{height:30px}
  .tracker-sets.tracker-sets .paired-set.paired-set{gap:1px;padding:4px 6px 5px}
@@ -1893,9 +1882,8 @@ html[lang=km] :is(.lifting-copy>.weight-stepper .weight-guide-label,.weight-step
 }
 @media (min-width:1500px) and (min-height:821px) and (max-height:900px) and (min-aspect-ratio:205/100) and (max-aspect-ratio:2199/1000){
  .routine-layout.lifting-layout.lifting-layout{--side:min(460px,(100svh - 562px)*1.6);--demo-width:min(100cqw - var(--side) - 18px,var(--full-width)*1.21)}
- .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper{flex:none;height:104px;padding:7px;gap:3px}
+ .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper{flex:none;height:122px;padding:7px;gap:3px}
  .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper .weight-step{height:40px}
- .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper .weight-guide-label{display:none}
  .lifting-main .lifting-copy.lifting-copy.lifting-copy{gap:12px}
 }
 /* Beside a side column the finish button (on a warm-up, the skip button) stands on the video, above the next button, and the
@@ -1906,6 +1894,52 @@ html[lang=km] :is(.lifting-copy>.weight-stepper .weight-guide-label,.weight-step
  .lifting-main>.lifting-copy.lifting-copy.lifting-copy.lifting-copy{margin-top:calc(-1*var(--column-rise,61px))}
  .lifting-main .lifting-copy.lifting-copy .tracker.tracker.tracker.tracker{flex:2 0 auto}
  .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper{flex-grow:1;flex-shrink:0}
+}
+/* Upright windows near 3:4: the picture stands over the weight, and the log beside both is as
+   tall as the two, so no box is long and low. */
+@media (min-width:560px) and (min-aspect-ratio:68/100) and (max-aspect-ratio:8199/10000){
+ .lifting-main>.lifting-copy.lifting-copy.lifting-copy.lifting-copy{--pic:clamp(132px,8vw + 76px,150px);grid-template-columns:calc(var(--pic)*1.6) minmax(0,1fr);grid-template-rows:auto var(--pic) 124px max-content;gap:10px}
+ .lifting-main .lifting-copy>.weight-guide.weight-guide.weight-guide{grid-column:1;grid-row:3;height:100%}
+ .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper{padding:9px;gap:6px}
+ .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper .weight-step{height:42px}
+ .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper .weight-number{font-size:36px}
+ .lifting-main .lifting-copy .tracker.tracker.tracker{grid-column:2;grid-row:2/4;height:100%;min-height:0;max-height:none}
+ .setrow .rep-field.rep-field input{font-size:34px}
+}
+/* The log stays a modest box. Whatever height is left goes to the video on upright screens and
+   to the muscle picture beside a landscape video. */
+@media (min-aspect-ratio:4201/10000) and (max-aspect-ratio:6799/10000){
+ .lifting-main>.lifting-demo.lifting-demo{flex:1 0 auto}
+ .lifting-main>.lifting-copy.lifting-copy.lifting-copy.lifting-copy{flex:none;grid-template-rows:auto auto var(--pic) minmax(max-content,clamp(150px,24svh,226px))}
+}
+@media (min-width:1081px) and (min-height:501px) and (min-aspect-ratio:1351/1000) and (max-aspect-ratio:2299/1000), (min-width:1081px) and (min-height:950px) and (min-aspect-ratio:2300/1000) and (max-aspect-ratio:2599/1000){
+ .routine-layout.lifting-layout.lifting-layout{--side:min(34vw,520px,(100svh - 478px)*1.6);--demo-width:min(100cqw - var(--side) - 18px,var(--full-width)*1.32)}
+ .lifting-main>.lifting-copy.lifting-copy.lifting-copy.lifting-copy{gap:clamp(8px,(100svh - 700px)*.09,20px)}
+ .lifting-main .lifting-copy.lifting-copy .tracker.tracker.tracker.tracker{flex:1 0 auto;min-height:clamp(212px,25vh,250px)}
+ .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper{flex:1 0 auto;height:auto;min-height:clamp(122px,16.5vh,170px)}
+}
+@media (min-width:1081px) and (min-height:501px) and (min-aspect-ratio:1351/1000) and (max-aspect-ratio:5/3){
+ /* Here too the steps stand in one row under the video and the column. */
+ .routine-layout.lifting-layout.lifting-layout{--side:min(38vw,580px,(100svh - 478px)*1.6)}
+ .lifting-main>.lifting-copy.lifting-copy.lifting-copy.lifting-copy{grid-row:1/3;padding-bottom:0}
+ .lifting-main>.lifting-list.lifting-list.lifting-list.lifting-list{grid-column:1/-1;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(max-content,1fr);grid-auto-rows:58px;gap:7px;padding:0 0 14px}
+ .lifting-main>.lifting-list.lifting-list.lifting-list.lifting-list .routine-step{--plate:28px;--cut:5px;grid-template-columns:28px auto;justify-content:center;column-gap:6px;padding:4px 5px}
+ .lifting-main>.lifting-list.lifting-list.lifting-list.lifting-list .routine-step b{font-size:clamp(14px,1.17vw,17px);white-space:nowrap}
+}
+@media (min-width:1081px) and (min-height:821px) and (max-height:900px) and (min-aspect-ratio:1351/1000) and (max-aspect-ratio:2299/1000){
+ .routine-layout.lifting-layout.lifting-layout{--side:min(38vw,520px,(100svh - 536px)*1.6)}
+}
+@media (min-width:1081px) and (min-height:950px) and (min-aspect-ratio:2300/1000) and (max-aspect-ratio:2599/1000){
+ .routine-layout.lifting-layout.lifting-layout{--side:min(40vw,(100svh - 602px)*1.6)}
+}
+/* Safari can cut the slanted number at its own box while it moves: room all round, taken back
+   by the margins, so nothing else shifts. */
+.lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper .weight-number.weight-number{margin:-.25em -.3em;padding:.25em .3em}
+/* The word Weight shows everywhere: over the number, or beside it on the shortest phones. */
+.lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper .weight-guide-label{line-height:1.2}
+@media (max-width:500px) and (min-aspect-ratio:51/100) and (max-height:770px), (max-width:500px) and (max-aspect-ratio:3730/10000) and (max-height:1000px){
+ .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper .weight-guide-head{flex-direction:row;align-items:baseline;align-content:center;gap:9px}
+ .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper .weight-amount{flex-wrap:nowrap;gap:0 7px}
 }
 /* The steps of a warm-up or stretch of eight steps or more stand in two columns, so all of them show. */
 @media (min-width:560px) and (min-aspect-ratio:68/100) and (max-aspect-ratio:27/25){
