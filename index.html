@@ -1994,6 +1994,11 @@ html[lang=km] :is(.lifting-copy>.weight-stepper .weight-guide-label,.weight-step
 .finish-moment .mark{stroke:#05230f;stroke-width:3;stroke-dasharray:1}
 .finish-moment b{font-size:34px;font-weight:750;line-height:1.35}
 .finish-moment span{color:#c3ccd9;font-size:19px;line-height:1.5}
+/* Pointing at a day: the copy that shows only the red muscles, and the sleeper's letters. */
+.week-card .muscleart-card.muscles-only.muscles-only{z-index:2;filter:url(#only-muscles)!important;opacity:0;will-change:opacity,transform}
+.sleep-z{position:absolute;z-index:3;left:56%;top:var(--z-top,40%);color:#dfe6ef;font-weight:700;font-size:max(26px,2.1vw);line-height:1;pointer-events:none}
+.sleep-z i{position:absolute;left:0;top:0;font-style:normal;opacity:0}
+.restname>.sleep-z{left:calc(100% + 12px);top:10%;font-size:22px}
 /* Safari can cut the number at its own box while it moves: room all round, taken back
    by the margins, so nothing else shifts. */
 .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper .weight-number.weight-number{margin:-.25em -.3em;padding:.25em .3em}
@@ -2076,6 +2081,7 @@ html[lang=km] :is(.lifting-copy>.weight-stepper .weight-guide-label,.weight-step
 }
 </style>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="only-muscles" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix values="1.2 0 0 0 .07  0 1.05 0 0 .02  0 0 1.05 0 .03  5 -9 0 0 -.3"/></filter></svg>
 <div class="shell">
  <header class="top">
  <div class="top-actions">
@@ -10206,6 +10212,71 @@ function finishMoment(day){
  };
  requestAnimationFrame(draw);
 }
+/* Pointing at a day with a real mouse: the person on the card does a little of that day's work.
+   Lifting days repeat one small movement and their red muscles light up with every repetition;
+   Stretching bends from side to side, Light Cardio runs on the spot, the rest day sleeps. */
+const DAY_MOVES={
+ 1:{origin:'50% 60%',time:1150,move:['','scale(1.035)','']},
+ 2:{origin:'50% 89%',time:1500,move:['','scale(1.012,.945)','']},
+ 4:{origin:'50% 60%',time:1300,move:['','rotate(-2.2deg) scale(1.03)','']},
+ 5:{origin:'50% 90%',time:1150,move:['','translateY(-2.6%)','translateY(-2.6%)','']}
+};
+let pointedDay=null;
+function leaveDay(){
+ const day=pointedDay;pointedDay=null;if(!day)return;
+ for(const motion of day.motions){
+  const part=motion.effect.target,now=getComputedStyle(part),from={opacity:now.opacity,translate:now.translate};
+  // He turns back at once; every other movement eases out.
+  if(!now.transform.startsWith('matrix(-'))from.transform=now.transform;
+  motion.cancel();if(part.isConnected)part.animate([from,{}],{duration:240,easing:'ease-out'});
+ }
+ setTimeout(()=>day.extras.forEach(part=>part.remove()),240);
+}
+function pointAtDay(card){
+ leaveDay();
+ const number=+card.dataset.week,art=card.querySelector('.muscleart-card'),motions=[],extras=[],loop={iterations:Infinity,easing:'ease-in-out'};
+ pointedDay={card,motions,extras};
+ // The layout already places the picture with a transform: the movement comes after it.
+ const placed=art?getComputedStyle(art).transform:'none',still=placed==='none'?'':placed+' ',pose=(move,offset,easing='ease-in-out')=>({transform:(still+move).trim()||'none',offset,easing});
+ const plan=DAY_MOVES[number];
+ if(plan){
+  const muscles=art.cloneNode();muscles.classList.add('muscles-only');art.after(muscles);extras.push(muscles);
+  art.style.transformOrigin=muscles.style.transformOrigin=plan.origin;
+  const steps=plan.move.map((move,i,all)=>pose(move,i===all.length-1?1:[0,.42,.56][i]));
+  for(const part of [art,muscles])motions.push(part.animate(steps,{duration:plan.time,iterations:Infinity}));
+  motions.push(muscles.animate([{opacity:0},{opacity:1,offset:.42},{opacity:0}],{duration:plan.time,...loop}));
+ }else if(number===3){
+  art.style.transformOrigin='50% 88%';
+  const bend=lean=>pose('skewX('+lean+'deg) scaleY('+(lean?1.02:1)+')');
+  motions.push(art.animate([bend(0),bend(-4.5),bend(0),bend(4.5),bend(0)],{duration:3600,iterations:Infinity}));
+ }else if(number===6){
+  // The one picture has a knee up: turned over at every step, he runs on the spot.
+  const middle=still?-new DOMMatrix(placed).m41/art.offsetWidth*100:50;
+  art.style.transformOrigin=middle+'% 90%';
+  motions.push(art.animate([pose('scaleX(1)',0,'step-end'),pose('scaleX(-1)',.5,'step-end'),pose('scaleX(-1)',1)],{duration:640,iterations:Infinity}));
+  motions.push(art.animate([{translate:'0 0',easing:'ease-out'},{translate:'0 -2.4%',offset:.5,easing:'ease-in'},{translate:'0 0'}],{duration:320,iterations:Infinity}));
+ }else{
+  const shown=art&&art.getClientRects().length,place=shown?card.querySelector('.muscleart-frame'):card.querySelector('.restname'),z=document.createElement('span');
+  z.className='sleep-z';z.setAttribute('aria-hidden','true');z.innerHTML='<i>z</i><i>z</i><i>z</i>';
+  if(shown){
+   const box=art.getBoundingClientRect(),frame=place.getBoundingClientRect();
+   z.style.setProperty('--z-top',((box.top-frame.top+box.height*.15)/frame.height*100).toFixed(1)+'%');
+   art.style.transformOrigin='50% 89%';
+   motions.push(art.animate([pose('scale(1)'),pose('scale(1.012,1.02)'),pose('scale(1)')],{duration:3400,iterations:Infinity}));
+  }
+  place.append(z);extras.push(z);
+  z.querySelectorAll('i').forEach((letter,i)=>motions.push(letter.animate([{opacity:0,translate:'0 0',scale:'.6'},{opacity:1,offset:.25},{opacity:0,translate:shown?'1.5em -2.6em':'2.6em -.5em',scale:'1.35'}],{duration:2700,delay:i*900,iterations:Infinity})));
+ }
+}
+// Only a mouse that moves counts, not one resting where a card happens to appear.
+document.addEventListener('pointermove',event=>{
+ if(event.pointerType!=='mouse')return;
+ const card=event.target.closest?.('#app .week-card');
+ if(pointedDay&&(pointedDay.card!==card||!card.isConnected))leaveDay();
+ if(card&&!pointedDay&&(event.movementX||event.movementY)&&!calm())pointAtDay(card);
+},{passive:true});
+document.documentElement.addEventListener('pointerleave',leaveDay);
+
 const routine = { id:'', step:0, left:0, running:false, returnView:'plan', timer:0 };
 const KHMER_DIGITS='០១២៣៤៥៦៧៨៩';
 const latinDigits=s=>String(s).replace(/[០-៩]/g,d=>String(KHMER_DIGITS.indexOf(d)));
