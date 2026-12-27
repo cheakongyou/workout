@@ -2013,6 +2013,12 @@ html[lang=km] :is(.lifting-copy>.weight-stepper .weight-guide-label,.weight-step
  .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper .weight-guide-head{flex-direction:row;align-items:baseline;align-content:center;justify-content:center;align-self:center;gap:12px}
  .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper .weight-amount.weight-amount{flex-wrap:nowrap;gap:0 10px}
 }
+/* Upright tablets: that box is narrower, so the line is tighter. */
+@media (min-width:560px) and (min-aspect-ratio:68/100) and (max-aspect-ratio:8199/10000){
+ .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper .weight-guide-head{gap:7px}
+ .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper .weight-amount.weight-amount{gap:0 6px}
+ .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper .weight-number.weight-number.weight-number:is([data-digits="4"],[data-digits="5"]){font-size:34px}
+}
 /* Wide windows with such a box. Sizes in px: this page is shown scaled there, and container
    units do not follow the scale. */
 @media (min-width:1081px) and (min-aspect-ratio:205/100) and (max-height:820px), (min-width:1081px) and (min-height:501px) and (min-aspect-ratio:11/5), (min-width:560px) and (min-aspect-ratio:82/100) and (max-aspect-ratio:1350/1000){
