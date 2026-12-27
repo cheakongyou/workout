@@ -61,14 +61,14 @@ async function page(event) {
 async function logoFirst(saved) {
   const plain = saved.clone();
   try {
-    const bytes = new Uint8Array(await saved.arrayBuffer()), mark = '</style><i></i></div>';
+    const bytes = new Uint8Array(await saved.arrayBuffer()), mark = '<!--logo ready-->';
     const at = new TextDecoder('latin1').decode(bytes.subarray(0, 200000)).indexOf(mark);
     if (at < 0) return plain;
     const cut = at + mark.length;
     return new Response(new ReadableStream({
       async start(page) {
         page.enqueue(bytes.slice(0, cut));
-        await new Promise(resolve => setTimeout(resolve, 90));
+        await new Promise(resolve => setTimeout(resolve, 120));
         page.enqueue(bytes.slice(cut));
         page.close();
       }
