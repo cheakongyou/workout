@@ -1699,8 +1699,9 @@ html[lang=km] :is(.lifting-copy>.weight-stepper .weight-guide-label,.weight-step
  .setrow .rep-field.rep-field input{font-size:clamp(23px,3.9svh,40px)}
  .tick-btn.tick-btn{height:clamp(35px,5.2svh,58px)}
  /* A short list of steps grows to the bottom of the page. */
- .guided-view .routine-list.step-list.step-list{flex:1 1 0;max-height:none}
- .guided-view .routine-list.step-list.step-list .routine-step{flex:1 0 auto}
+ .guided-view .routine-list.step-list.step-list{flex:1 1 0;max-height:max-content}
+ .guided-view .routine-list.step-list.step-list .routine-step{flex:none}
+ .guided-view .step-list.step-list.step-list:not(:has(.routine-step:nth-child(8))) .routine-step{min-height:64px}
 }
 @media (min-width:560px) and (max-aspect-ratio:27/25){
  .lifting-main>.lifting-copy.lifting-copy{--log:1.45fr}
