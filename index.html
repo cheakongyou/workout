@@ -1962,7 +1962,10 @@ html[lang=km] :is(.lifting-copy>.weight-stepper .weight-guide-label,.weight-step
 :is(.lifting-view,.guided-view) .lifting-toolbar.lifting-toolbar{position:relative;top:4px}
 @media (min-aspect-ratio:1081/1000){:is(.lifting-view,.guided-view) .lifting-toolbar.lifting-toolbar{top:9px}}
 /* Small rewards: a check that pops, a few sparks, and one moment at the end of a workout. */
-@keyframes tick-pop{0%{transform:scale(.3) rotate(-14deg)}55%{transform:scale(1.28) rotate(4deg)}100%{transform:none}}
+/* The check grows by its mask and the boxes answer in colour. Nothing inside a set box is scaled
+   or moved: a sideways iPhone, showing the page at a fraction of its size, then leaves a thin
+   gap across the box. */
+@keyframes tick-pop{0%{-webkit-mask-size:auto 25%;mask-size:auto 25%}55%{-webkit-mask-size:auto 122%;mask-size:auto 122%}100%{-webkit-mask-size:auto 100%;mask-size:auto 100%}}
 .tick-btn.just-checked::before{animation:tick-pop .4s cubic-bezier(.2,.8,.3,1)}
 .spark-layer{position:fixed;left:0;top:0;width:0;height:0;z-index:70;pointer-events:none}
 .spark-layer i{position:absolute;left:-2.5px;top:-6px;width:5px;height:12px;border-radius:2.5px;background:#8ff0bd}
@@ -1986,6 +1989,24 @@ html[lang=km] :is(.lifting-copy>.weight-stepper .weight-guide-label,.weight-step
 @media (max-width:500px) and (min-aspect-ratio:51/100) and (max-height:770px){
  .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper .weight-guide-head{flex-direction:row;align-items:baseline;align-content:center;gap:9px}
  .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper .weight-amount{flex-wrap:nowrap;gap:0 7px}
+}
+/* A weight box that is taller than wide: three lines, with the number large in the middle. */
+@media (max-width:559px) and (max-aspect-ratio:27/25){
+ .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper .weight-guide-head{container:weight-words/size;align-self:stretch;justify-self:stretch}
+}
+@container weight-words (min-height:62px) and (max-width:260px){
+ .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper .weight-amount.weight-amount{flex-flow:column nowrap;align-items:center;gap:0}
+ .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper .weight-number.weight-number.weight-number{font-size:min(100cqh - 37px,42cqw,76px);line-height:1}
+ .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper .weight-number.weight-number.weight-number:is([data-digits="4"],[data-digits="5"]){font-size:min(100cqh - 37px,30cqw,64px)}
+ .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper :is(.weight-guide-label,.weight-unit){line-height:1.2}
+}
+/* Wide windows with such a box. Sizes in px: this page is shown scaled there, and container
+   units do not follow the scale. */
+@media (min-width:1081px) and (min-aspect-ratio:205/100) and (max-height:820px), (min-width:1081px) and (min-height:501px) and (min-aspect-ratio:11/5), (min-width:560px) and (min-aspect-ratio:82/100) and (max-aspect-ratio:1350/1000){
+ .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper .weight-amount.weight-amount{flex-flow:column nowrap;align-items:center;gap:0}
+ .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper .weight-number.weight-number.weight-number{font-size:72px;line-height:1.02}
+ .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper .weight-number.weight-number.weight-number:is([data-digits="4"],[data-digits="5"]){font-size:52px}
+ .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper :is(.weight-guide-label,.weight-unit){line-height:1.2}
 }
 /* The steps of a warm-up or stretch of eight steps or more stand in two columns, so all of them show. */
 @media (min-width:560px) and (min-aspect-ratio:68/100) and (max-aspect-ratio:27/25){
@@ -10099,12 +10120,12 @@ function setFeedback(button,row,on){
  const tracker=button.closest('.tracker'),ticks=[...tracker.querySelectorAll('.tick-btn')],done=ticks.filter(x=>x.getAttribute('aria-pressed')==='true').length;
  button.classList.toggle('just-checked',on);
  if(!on){sound.play('unset');return false;}
- sparks(button);pulse(row.querySelector('.r-in'),1.2);
+ sparks(button);if(!calm())row.querySelector('.r-in').animate?.([{color:'#35d587'},{color:'#fff'}],{duration:620,easing:'ease-in'});
  if(done<ticks.length){sound.play('set',done-1,ticks.length);buzz(14);return false;}
  sound.play('exercise');buzz([14,60,24]);
  // The whole exercise is done: its sets answer one after another, then the next button.
  if(calm())return true;
- [...tracker.querySelectorAll('.setrow')].forEach((set,i)=>set.animate?.([{scale:1},{scale:1.05,offset:.4},{scale:1}],{duration:340,delay:90+i*85,easing:'ease-out'}));
+ [...tracker.querySelectorAll('.setrow')].forEach((set,i)=>set.animate?.([{offset:.35,backgroundColor:'rgba(53,213,135,.42)',borderColor:'#8ff0bd'}],{duration:480,delay:90+i*95,easing:'ease-out'}));
  pulse(document.querySelector('.lifting-step[aria-current="true"] .rsn'),1.35,460);
  document.getElementById('nextbtn')?.animate?.([{scale:1},{scale:1.13},{scale:1}],{duration:420,delay:640,easing:'ease-in-out'});
  return true;
