@@ -9,23 +9,31 @@
 (()=>{
  if(!matchMedia('(pointer:coarse)').matches)return;
  const view=document.querySelector('meta[name=viewport]'),own=view.content,phone=Math.min(screen.width,screen.height)<=500;
- const sideways=()=>phone?screen.orientation?/^landscape/.test(screen.orientation.type):Math.abs(window.orientation)===90:innerWidth/innerHeight>1.08;
+ /* The window's own shape decides, not the phone's report of how it is held: a Home Screen app
+    can report the old side after turning. A phone's keyboard never makes an upright window
+    this wide. */
+ const sideways=()=>innerWidth/innerHeight>(phone?1.3:1.08);
  let shape=0;
  const fit=()=>{
   const now=innerWidth/innerHeight,turned=sideways();
   if(phone&&!turned){shape=0;if(view.content!==own)view.content=own;return;}
   /* The keyboard also changes the shape of the window. */
   if(shape&&/^(INPUT|SELECT)$/.test(document.activeElement?.tagName))return;
-  if(phone&&now<1.2||Math.abs(now/shape-1)<.04)return;
+  if(Math.abs(now/shape-1)<.04)return;
   shape=now;
   const real=Math.round(innerWidth*(visualViewport?.scale||1));
   const width=phone?740*Math.max(now,1.8):turned?Math.max(real,1200,740*now)
    :now<.82?Math.max(Math.min(920*now,610),602/(1/now-.5625)):522/(1/now-.5625);
   view.content='width='+Math.round(width);
  };
+ /* While turning, the first events can still carry the old size: look again shortly after. */
+ const turned=()=>{fit();for(const wait of [120,400,900])setTimeout(fit,wait);};
  addEventListener('resize',fit);
- screen.orientation?.addEventListener?.('change',fit);
- fit();
+ addEventListener('orientationchange',turned);
+ screen.orientation?.addEventListener?.('change',turned);
+ addEventListener('pageshow',turned);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)turned();});
+ turned();
 })();
 </script>
 <meta name="description" content="Home workout plan with dumbbells, a barbell and a bench, plus training history and weight records">
