@@ -53,7 +53,7 @@ async function page(event) {
   event.waitUntil(fresh.catch(() => {}));
   const saved = await cache.match(PAGE);
   if (!saved) return fresh;
-  const late = new Promise(resolve => setTimeout(resolve, self.navigator.onLine === false ? 0 : 3000));
+  const late = new Promise(resolve => setTimeout(resolve, self.navigator.onLine === false ? 0 : 1000));
   const response = await Promise.race([fresh.catch(() => null), late]);
   return response?.ok ? response : saved;
 }
