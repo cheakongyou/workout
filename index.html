@@ -9228,7 +9228,9 @@ const resetData=async()=>{
  Signing in keeps the training records of every device together. The records stay on the
  device as before; Firebase holds one copy that each device merges with its own, so
  training works without internet and the copies meet at the next connection. */
-const CLOUD={key:'',db:'',auth:'https://identitytoolkit.googleapis.com/v1/accounts:',token:'https://securetoken.googleapis.com/v1/token'};
+/* These two name the Firebase project and are public by design; the password and the
+   database rules are what protect the records. */
+const CLOUD={key:'AIzaSyCCJNp7oSavwEO1x-Ikl28NZ0ro-2YPu58',db:'https://uworkweight-default-rtdb.asia-southeast1.firebasedatabase.app',auth:'https://identitytoolkit.googleapis.com/v1/accounts:',token:'https://securetoken.googleapis.com/v1/token'};
 const account=(()=>{
  const KEY='db1-sync',OWNER='db1-owner';
  /* What this device knows of the online copy: rev counts its changes; sent and meta are
@@ -9298,6 +9300,7 @@ const account=(()=>{
   running=exchange(me).then(changed=>{syncedAt=Date.now();show('ok');if(changed)showNewRecords();},error=>{
    if(user!==me)return;
    if(/TOKEN_EXPIRED|USER_DISABLED|USER_NOT_FOUND|INVALID_REFRESH_TOKEN/.test(error.message)){tokens.delete(me);show('signin');}
+   else if(error.status===401||error.status===403)show('denied');
    else show(error.status||error instanceof SyntaxError||/^Invalid/.test(error.message)?'error':'offline');
   }).finally(()=>{running=null;if(again){again=false;later(300);}});
   return running;
@@ -9979,7 +9982,7 @@ function openAccountDialog() {
  const close=()=>{layer.remove();document.removeEventListener('keydown',onKey,true);document.removeEventListener('accountchange',onChange);document.getElementById('accountbtn')?.focus({preventScroll:true});};
  const onKey=e=>{if(e.key==='Escape'){e.preventDefault();close();}};
  const onChange=()=>{const line=layer.querySelector('.account-state');if(line)line.textContent=stateText();if(account.state()==='signin'&&line)draw();};
- const stateText=()=>({busy:'Syncing…',offline:'No internet. Your records are safe on this device and will sync later.',error:'Could not sync. Close and reopen the app to get the newest version, then try again.',
+ const stateText=()=>({busy:'Syncing…',offline:'No internet. Your records are safe on this device and will sync later.',denied:'Signed in, but the database refused access. Check its rules in Firebase.',error:'Could not sync. Close and reopen the app to get the newest version, then try again.',
   ok:'Synced at '+new Date(account.syncedAt()).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})})[account.state()]||'';
  const shell=(title,body)=>{
   layer.innerHTML='<section class="confirm-dialog data-dialog account-dialog" role="dialog" aria-modal="true" aria-labelledby="confirm-title"><span class="lab">Account</span><h2 id="confirm-title">'+title+'</h2>'+body+'</section>';
