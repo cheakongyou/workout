@@ -1486,6 +1486,9 @@ header.top{justify-content:flex-end}
  .week-grid .week-card.week-card.cardio-card .muscleart-card{transform:translateX(-46.5%)}
  .week-grid .week-card.week-card :is(.dmeta,.week-action){min-height:var(--box-h);margin-top:auto;padding:4px 6px;border-radius:14px;font-size:clamp(17px,1.3vw,32px);line-height:1.3}
 }
+/* The language button reads from the language in use to the other one: ខ → E, or E → ខ. */
+#langbtn.ghost>svg{width:auto;max-width:calc(100% - 6px);aspect-ratio:30.92/24}
+html[lang=km] #langbtn .from-en,html:not([lang=km]) #langbtn .from-km{display:none}
 /* Khmer letters are drawn smaller at the same size, so the smallest words get a little more. */
 html[lang=km] .setrow .sn::before{content:"ឈុត";font-size:16px;letter-spacing:0}
 html[lang=km] .rep-field span{font-size:15px}
@@ -1543,7 +1546,7 @@ html[lang=km] .pair-label{font-size:13.5px}
  <header class="top">
  <div class="top-actions">
  <button class="ghost" id="historybtn" aria-label="Training history" title="Training history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 12.6A8.5 8.5 0 1 0 6.1 6"/><path d="M3.6 4.2v4.6h4.6"/><path d="M12 7.6V12l3.1 2"/></svg></button>
- <button class="ghost" id="langbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><ellipse cx="12" cy="12" rx="3.7" ry="8.6"/><path d="M3.8 9.4h16.4M3.8 14.6h16.4"/></svg></button>
+ <button class="ghost" id="langbtn"><svg viewBox="0 0 30.92 24" aria-hidden="true"><g class="from-km"><path d="M0.11 14.7V14.29Q0.11 12.45 1.73 12.15L5.07 11.48Q6.26 11.24 6.78 10.78Q7.3 10.32 7.3 9.45Q7.3 8.55 6.68 8.07Q6.07 7.6 4.86 7.6Q3.89 7.6 3.29 7.9Q2.7 8.2 2.7 8.7Q2.7 9.06 3.03 9.24Q3.37 9.41 3.86 9.34V11.07Q3.43 11.16 2.87 11.16Q1.62 11.16 0.81 10.56Q0 9.97 0 8.65Q0 7.03 1.34 6.12Q2.68 5.2 5.01 5.2Q7.38 5.2 8.69 6.27Q9.99 7.34 9.99 9.3Q9.99 10.96 9.02 11.99Q8.05 13.01 6.04 13.42L3.24 13.99Q2.78 14.07 2.78 14.46V14.72Q2.78 15.45 3.39 15.9Q3.99 16.34 5.03 16.34Q6.04 16.34 6.64 15.89Q7.23 15.43 7.23 14.63V14.01H9.91V14.7Q9.91 16.6 8.6 17.7Q7.3 18.8 5.03 18.8Q2.74 18.8 1.42 17.7Q0.11 16.6 0.11 14.7Z" fill="currentColor" stroke="none"/><path d="M12.89 12h6.4M16.49 9.1l2.9 2.9-2.9 2.9"/><path d="M22.39 18.8V5.2H30.92V7.52H24.84V16.48H30.92V18.8ZM23.75 13.16V10.84H30.31V13.16Z" fill="currentColor" stroke="none"/></g><g class="from-en"><path d="M0 18.8V5.2H8.53V7.52H2.44V16.48H8.53V18.8ZM1.35 13.16V10.84H7.92V13.16Z" fill="currentColor" stroke="none"/><path d="M11.43 12h6.4M15.03 9.1l2.9 2.9-2.9 2.9"/><path d="M21.04 14.7V14.29Q21.04 12.45 22.65 12.15L26 11.48Q27.19 11.24 27.71 10.78Q28.22 10.32 28.22 9.45Q28.22 8.55 27.61 8.07Q26.99 7.6 25.78 7.6Q24.81 7.6 24.22 7.9Q23.63 8.2 23.63 8.7Q23.63 9.06 23.96 9.24Q24.3 9.41 24.79 9.34V11.07Q24.36 11.16 23.8 11.16Q22.55 11.16 21.74 10.56Q20.93 9.97 20.93 8.65Q20.93 7.03 22.27 6.12Q23.6 5.2 25.94 5.2Q28.31 5.2 29.62 6.27Q30.92 7.34 30.92 9.3Q30.92 10.96 29.95 11.99Q28.98 13.01 26.97 13.42L24.17 13.99Q23.71 14.07 23.71 14.46V14.72Q23.71 15.45 24.32 15.9Q24.92 16.34 25.96 16.34Q26.97 16.34 27.57 15.89Q28.16 15.43 28.16 14.63V14.01H30.84V14.7Q30.84 16.6 29.53 17.7Q28.22 18.8 25.96 18.8Q23.67 18.8 22.35 17.7Q21.04 16.6 21.04 14.7Z" fill="currentColor" stroke="none"/></g></svg></button>
  <button class="ghost" id="accountbtn" aria-haspopup="dialog" aria-label="Account" title="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="4"/><path d="M4.6 20.2c.7-3.9 3.6-6 7.4-6s6.7 2.1 7.4 6"/></svg></button></div>
  <input type="file" id="importfile" accept="application/json,.json" hidden>
  </header>
