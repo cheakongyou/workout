@@ -1522,7 +1522,7 @@ html[lang=km] .pair-label{font-size:13.5px}
  .lifting-copy .tracker{max-height:244px}
  .lifting-copy .paired-tracker.tracker{max-height:262px}
 }
-@media (min-width:1081px) and (min-aspect-ratio:1081/1000) and (min-height:1000px){
+@media (min-width:1081px) and (min-aspect-ratio:1081/1000) and (min-height:1061px){
  .lifting-copy>.weight-guide.weight-stepper{max-height:230px}
  .lifting-copy .tracker.tracker{max-height:290px}
 }
@@ -1840,7 +1840,7 @@ html[lang=km] :is(.lifting-copy>.weight-stepper .weight-guide-label,.weight-step
 @media (min-width:1081px) and (min-aspect-ratio:1667/1000) and (max-aspect-ratio:2049/1000) and (max-height:820px){
  .routine-layout.lifting-layout.lifting-layout{--side:clamp(350px,(100svh - 516px)*1.6,520px);--demo-width:min(100cqw - var(--side) - 18px,var(--full-width)*1.21)}
 }
-@media (min-width:1081px) and (min-aspect-ratio:1351/1000) and (max-aspect-ratio:2049/1000) and (max-height:820px), (min-width:1081px) and (min-aspect-ratio:1351/1000) and (max-aspect-ratio:5/3) and (max-height:999px){
+@media (min-width:1081px) and (min-aspect-ratio:1351/1000) and (max-aspect-ratio:2049/1000) and (max-height:820px), (min-width:1081px) and (min-aspect-ratio:1351/1000) and (max-aspect-ratio:5/3) and (max-height:1060px){
  .lifting-main .lifting-copy.lifting-copy.lifting-copy{gap:8px}
  .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper{height:122px;padding:7px;gap:3px}
  .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper .weight-step{height:40px}
@@ -1956,6 +1956,10 @@ html[lang=km] :is(.lifting-copy>.weight-stepper .weight-guide-label,.weight-step
  .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper.weight-stepper .weight-guide-head{margin-block:auto;justify-content:center;align-items:baseline}
  .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper.weight-stepper .weight-step{height:42px}
 }
+/* The top buttons stand as far from the top of the window as from its sides. The side column
+   starts level with them (fitBleed measures the button). */
+:is(.lifting-view,.guided-view) .lifting-toolbar.lifting-toolbar{position:relative;top:4px}
+@media (min-aspect-ratio:1081/1000){:is(.lifting-view,.guided-view) .lifting-toolbar.lifting-toolbar{top:9px}}
 /* Safari can cut the slanted number at its own box while it moves: room all round, taken back
    by the margins, so nothing else shifts. */
 .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper .weight-number.weight-number{margin:-.25em -.3em;padding:.25em .3em}
