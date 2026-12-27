@@ -10067,7 +10067,6 @@ const KHMER=new Map(Object.entries({
  'Exercises':'ចលនាដែលត្រូវធ្វើ',
  'Rest':'សម្រាក',
  'Rest day':'ថ្ងៃសម្រាក',
- 'Skip to history':'រំលងទៅប្រវត្តិ',
  'Plan':'តារាង',
  'Back':'ត្រឡប់',
  'Skip Warm-Up':'រំលងការកម្ដៅសាច់ដុំ',
@@ -10574,7 +10573,7 @@ function routineView() {
   return '<button class="routine-step" data-rstep="'+i+'" aria-current="'+(i===routine.step)+'">' +
   '<span class="rsn">'+String(i+1).padStart(2,'0')+'</span><span><b>'+esc(name)+'</b>'+(side?'<span class="step-side">'+esc(side)+'</span>':'')+'</span><span class="rtime">'+esc(s.dose)+'</span></button>';
  }).join('');
- const backLabel=routine.id==='cooldown'?ctlLabel('history','Skip to history'):ctlLabel('prev',routineBackView()==='plan'?'Plan':'Back');
+ const backLabel=ctlLabel('prev',routineBackView()==='plan'?'Plan':'Back');
  const leftVideo=step.flip&&ROUTINE_MEDIA[step.video+'-left'];
  const video=leftVideo||ROUTINE_MEDIA[step.video]||'';
  const flip=!!step.flip&&!leftVideo;
@@ -11041,7 +11040,7 @@ function render() {
  const startCooldown=async()=>{
   const progress=tally(dayIdx);
   if(progress.n<progress.t&&!await askConfirm({label:'Finish workout',title:'Some sets are not finished',message:'Finish this workout and start the cool-down?',accept:'Finish workout'}))return;
-  store.finish(day.id);openRoutine('cooldown','history');
+  store.finish(day.id);openRoutine('cooldown','plan');
  };
  document.querySelector('[data-session-routine="warmup"]')?.addEventListener('click',startWarmup);
  document.querySelector('[data-session-routine="cooldown"]')?.addEventListener('click',startCooldown);
