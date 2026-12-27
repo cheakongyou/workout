@@ -1489,6 +1489,7 @@ header.top{justify-content:flex-end}
 /* Khmer letters are drawn smaller at the same size, so the smallest words get a little more. */
 html[lang=km] .setrow .sn::before{content:"ឈុត";font-size:16px;letter-spacing:0}
 html[lang=km] .rep-field span{font-size:15px}
+html[lang=km] .week-plan .week-head .app-mark{letter-spacing:0;line-height:1.4}
 html[lang=km] .pair-label{font-size:13.5px}
 @media (max-width:700px), (max-height:500px) and (max-width:950px){
  html[lang=km] .rep-field span{font-size:13.5px}
@@ -9518,6 +9519,7 @@ let lang='en';
 try{if(localStorage.getItem(LANG_KEY)==='km')lang='km';}catch{}
 document.documentElement.lang=lang;
 const KHMER=new Map(Object.entries({
+ 'uWeightWork':'យូវេចថ៍វើក',
  'Training history':'ប្រវត្តិហាត់',
  'Data':'ទិន្នន័យ',
  'Account':'គណនី',
