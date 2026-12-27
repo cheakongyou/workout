@@ -1898,6 +1898,14 @@ html[lang=km] :is(.lifting-copy>.weight-stepper .weight-guide-label,.weight-step
  .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper .weight-guide-label{display:none}
  .lifting-main .lifting-copy.lifting-copy.lifting-copy{gap:12px}
 }
+/* Beside a side column the finish button stands on the video, above the next button, and the
+   column starts at the top of the page. --video-end and --column-rise come from fitBleed. */
+@media (min-width:1081px) and (min-height:501px) and (min-aspect-ratio:1351/1000){
+ .lifting-view .lifting-toolbar.lifting-toolbar>.lifting-head-actions{margin-right:var(--video-end,0px)}
+ .lifting-main>.lifting-copy.lifting-copy.lifting-copy.lifting-copy{margin-top:calc(-1*var(--column-rise,61px))}
+ .lifting-main .lifting-copy.lifting-copy .tracker.tracker.tracker.tracker{flex:2 0 auto}
+ .lifting-main .lifting-copy>.weight-guide.weight-stepper.weight-stepper.weight-stepper{flex-grow:1;flex-shrink:0}
+}
 /* The steps of a warm-up or stretch of eight steps or more stand in two columns, so all of them show. */
 @media (min-width:560px) and (min-aspect-ratio:68/100) and (max-aspect-ratio:27/25){
  .guided-view .routine-list.step-list.step-list.step-list:has(.routine-step:nth-child(8)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(50px,74px);align-content:start;gap:8px;padding:0;border:0;background:transparent;box-shadow:none;overflow:visible}
@@ -11846,6 +11854,13 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
       for (let node = demo; node && node !== page && page.contains(node); node = node.offsetParent) top += node.offsetTop;
       demo.style.setProperty('--bleed-top', Math.max(0, top) + 'px');
       page.style.setProperty('--demo-w', demo.offsetWidth + 'px');
+      // Offsets again, so a page that is sliding in gives the same places.
+      const place = (node, side) => { let at = 0; for (; node && node !== page && page.contains(node); node = node.offsetParent) at += node[side]; return at; };
+      const next = page.querySelector('#nextbtn'), bar = page.querySelector('.lifting-toolbar'), main = page.querySelector('.lifting-main');
+      if (next && bar && main) {
+        page.style.setProperty('--video-end', Math.max(0, place(bar, 'offsetLeft') + bar.offsetWidth - place(next, 'offsetLeft') - next.offsetWidth) + 'px');
+        page.style.setProperty('--column-rise', place(main, 'offsetTop') - place(bar.querySelector('.ctl'), 'offsetTop') + 'px');
+      }
       // The picture ends where the column beside it begins, so its dark margin there is the
       // same as at the left edge of the window.
       const across = node => { let x = 0; for (; node && node !== page && page.contains(node); node = node.offsetParent) x += node.offsetLeft; return x; };
