@@ -110,10 +110,13 @@ html,body{height:100%;margin:0;overflow:hidden!important}
 .logo-shown #opening i{animation:none}
 @supports (-webkit-touch-callout:none){@media (display-mode:standalone){#opening i{animation:none}}}
 </style><b></b><p>uWeightWork is opening. uWeightWork is opening. uWeightWork is opening. uWeightWork is opening. uWeightWork is opening. uWeightWork is opening. uWeightWork is opening. uWeightWork is opening. uWeightWork is opening. uWeightWork is opening. uWeightWork is opening. uWeightWork is opening. uWeightWork is opening. uWeightWork is opening. uWeightWork is opening. uWeightWork is opening.</p><i></i></div><script>
-/* An iPhone can correct the height of the page just after opening: the logo keeps its first place. */
+/* An iPhone can correct the height of the page just after opening: the logo keeps its first place.
+   At first it may count the strip of the clock as part of the page, which put the logo lower than
+   in the launch picture. The strip's height for each screen is the same as in web/build.py. */
 if(matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<=500&&innerHeight>innerWidth){
  const opening=document.getElementById('opening'),wide=innerWidth;
- opening.style.bottom='auto';opening.style.height=innerHeight+'px';
+ const strip=navigator.standalone?{568:20,667:20,736:20,812:44,844:47,896:devicePixelRatio>2?44:48,926:47,852:59,932:59,874:62,956:62,912:68}[screen.height]||0:0;
+ opening.style.bottom='auto';opening.style.height=Math.min(innerHeight,screen.height-strip)+'px';
  addEventListener('resize',function free(){if(innerWidth!==wide){opening.style.bottom=opening.style.height='';removeEventListener('resize',free);}});
 }
 </script><!--logo ready-->
@@ -12500,7 +12503,7 @@ html,body{overscroll-behavior:none}</style><script>// Present the decoded video 
     motions.push(title.animate([{opacity: 0}, {opacity: 0, offset: .79}, {opacity: 1, offset: .8}, {opacity: 1}], {duration: length, fill: 'both', pseudoElement: '::before'}));
     motions.push(logo.animate([{transform: 'none', opacity: 1, easing: glide}, {transform: there, opacity: 1, offset: .82}, {transform: there, opacity: 0}], {duration: length, fill: 'both'}));
     move(name, {opacity: 0, transform: 'none'}, 560, 360);
-    move(actions, {opacity: 0, transform: 'translateY(-8px)'}, 300, 460);
+    move(actions, {opacity: 0, transform: 'none'}, 420, 460);
     cards.forEach((card, i) => move(card, {opacity: 0, transform: 'translateY(22px)'}, 230 + i * 50, 540));
   }
   await Promise.race([Promise.all(motions.map(motion => motion.finished.catch(() => {}))), new Promise(done => setTimeout(done, 2000))]);
