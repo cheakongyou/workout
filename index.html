@@ -252,7 +252,12 @@ body:is([data-view="session"],[data-view="routine"],[data-view="plan"])>.shell{g
  /* The picture holds two waves and moves by one, so the band travels right without a jump
     and the edge of the picture never comes into view. */
  @keyframes done-flow{from{background-position:100% 0}to{background-position:33.3333% 0}}
- @media (prefers-reduced-motion:reduce){.week-card.day .dmeta::before{animation:none}}
+ .week-card.routine-day .week-action{overflow:hidden}
+ .week-card.stretch-card{--wave:#5c4100,#664800 9%,#8a6200 16%,#c08a08 23%,#cf970f 25%,#c08a08 27%,#8a6200 34%,#664800 41%,#5c4100 50%}
+ .week-card.cardio-card{--wave:#6e2c00,#793100 9%,#a44404 16%,#e06a12 23%,#ee771c 25%,#e06a12 27%,#a44404 34%,#793100 41%,#6e2c00 50%}
+ .week-card.week-card.routine-day .week-action[style*="--done"]{border-color:var(--card-accent)}
+ .week-card.routine-day .week-action[style*="--done"]::before{content:"";position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(90deg,var(--wave)) 0 0/400% 100%;animation:done-flow 2.4s linear infinite}
+ @media (prefers-reduced-motion:reduce){.week-card.day .dmeta::before,.week-card.routine-day .week-action::before{animation:none!important}}
 .week-card.day.work .muscleart-frame{right:-5%;width:110%}
 .week-card.day.work .muscleart-card{filter:drop-shadow(0 9px 10px rgba(0,0,0,.36));image-rendering:auto}
 .week-card.day.work:hover .muscleart-card{transform:scale(1.025)}
@@ -9533,10 +9538,12 @@ const ROUTINES = {
 /* Device-local session storage. The v1 key is deliberately retained for recovery. */
 const TRAINING_KEY = 'db1-log-v2';
 const LEGACY_KEY = 'db1-log-v1';
+// The days of the week without weights. They are finished as a whole, not set by set.
+const ROUTINE_DAYS = ['stretch','cardio'];
 function createTrainingStore(storage, plan, report = () => {}, now = () => Date.now()) {
  const exerciseIds = new Set(plan.flatMap(day => day.items.flatMap(item => [item.ex,...Object.values(item.equipment || {})])));
  const equipmentItems = new Set(plan.flatMap(day => day.items.filter(item => item.equipment).map(item => day.id + '/' + (item.key || item.ex))));
- const blank = () => ({ version: 2, sessions: [], active: {}, weekFinished: {}, rest: null, theme: null, recommendationVersion: 1, recommendations: {}, equipmentChoices: {}, weekAt: '', clearedAt: '', changed: {} });
+ const blank = () => ({ version: 2, sessions: [], active: {}, weekFinished: {}, rest: null, theme: null, recommendationVersion: 1, recommendations: {}, equipmentChoices: {}, weekAt: '', clearedAt: '', changed: {}, routines: {} });
  const validDate = v => typeof v === 'string' && Number.isFinite(Date.parse(v));
  const stamp = () => new Date(now()).toISOString();
  const key = (ex, set) => ex + '|' + set;
@@ -9607,6 +9614,7 @@ function createTrainingStore(storage, plan, report = () => {}, now = () => Date.
      they decide which device is right when two copies are merged. */
   for (const name of ['weekAt','clearedAt']) if (validDate(raw[name])) clean[name] = raw[name];
   for (const [id, at] of Object.entries(raw.changed || {})) if (exerciseIds.has(id) && validDate(at)) clean.changed[id] = at;
+  for (const id of ROUTINE_DAYS) if (validDate(raw.routines?.[id])) clean.routines[id] = raw.routines[id];
   return clean;
  }
  let data = blank(), blocked = false, changed = () => {};
@@ -9680,11 +9688,13 @@ function createTrainingStore(storage, plan, report = () => {}, now = () => Date.
    return done.size;
   },
   finish(day) { const s=active(day);if(s){s.finishedAt=stamp();s.updatedAt=stamp();delete data.active[day];remember(s);flush();} },
+  routineDone:id=>!!data.routines[id],
+  finishRoutine(id) { data.routines[id]=stamp();flush(); },
   finishWeek() {
    const finishedAt=stamp();let count=0;
    for(const day of plan){const s=active(day.id);if(!s)continue;s.finishedAt=finishedAt;s.updatedAt=finishedAt;delete data.active[day.id];count++;}
-   const hadFinished=Object.keys(data.weekFinished).length>0;
-   data.weekFinished={};
+   const hadFinished=Object.keys(data.weekFinished).length+Object.keys(data.routines).length>0;
+   data.weekFinished={};data.routines={};
    if(count||hadFinished){data.weekAt=finishedAt;flush();}return count;
   },
   rest:()=>data.rest, setRest:r=>{data.rest=r;flush();},
@@ -9706,7 +9716,7 @@ function createTrainingStore(storage, plan, report = () => {}, now = () => Date.
    for(const s of incoming.sessions) if(!merged.has(s.id) || s.updatedAt > merged.get(s.id).updatedAt) merged.set(s.id,s);
    const weekFinished={};
    for(const day of plan){const ids=[...(incoming.weekFinished[day.id]||[]),...(data.weekFinished[day.id]||[])];if(ids.length)weekFinished[day.id]=[...new Set(ids)];}
-   const next=validate({...data,sessions:[...merged.values()],active:{...incoming.active,...data.active},weekFinished,recommendations:{...incoming.recommendations,...data.recommendations},equipmentChoices:{...incoming.equipmentChoices,...data.equipmentChoices},changed:chosen});
+   const next=validate({...data,sessions:[...merged.values()],active:{...incoming.active,...data.active},weekFinished,routines:{...incoming.routines,...data.routines},recommendations:{...incoming.recommendations,...data.recommendations},equipmentChoices:{...incoming.equipmentChoices,...data.equipmentChoices},changed:chosen});
    // Write first so a quota error cannot destroy the in-memory state.
    storage.setItem(TRAINING_KEY,JSON.stringify(next));data=next;blocked=false;report(true);changed();
    return incoming.sessions.length;
@@ -9733,7 +9743,7 @@ function createTrainingStore(storage, plan, report = () => {}, now = () => Date.
    const sorted=o=>Object.fromEntries(Object.keys(o).sort().map(k=>[k,Array.isArray(o[k])?[...o[k]].sort():o[k]]));
    const active=Object.fromEntries(Object.entries(data.active).filter(([,id])=>ids.has(id)));
    return {sessions,clearedAt:data.clearedAt,meta:JSON.stringify({active:sorted(active),weekFinished:sorted(data.weekFinished),weekAt:data.weekAt,clearedAt:data.clearedAt,
-    recommendations:sorted(data.recommendations),changed:sorted(data.changed),equipmentChoices:sorted(data.equipmentChoices)})};
+    recommendations:sorted(data.recommendations),changed:sorted(data.changed),equipmentChoices:sorted(data.equipmentChoices),routines:sorted(data.routines)})};
   },
   /* Joins the online copy with this device's records; true when something here changed. */
   merge(raw) {
@@ -9763,6 +9773,8 @@ function createTrainingStore(storage, plan, report = () => {}, now = () => Date.
     });
     if(ids.length)weekFinished[day]=[...new Set(ids)];
    }
+   const routines={};
+   for(const id of ROUTINE_DAYS){const at=week.map(side=>side.routines[id]||'').reduce(later);if(at&&at>weekAt&&at>clearedAt)routines[id]=at;}
    const recommendations={},chosen={};
    for(const id of new Set(week.flatMap(side=>Object.keys(side.recommendations)))) {
     const offers=week.filter(side=>id in side.recommendations&&(!clearedAt||(side.changed[id]||'')>clearedAt));
@@ -9770,7 +9782,7 @@ function createTrainingStore(storage, plan, report = () => {}, now = () => Date.
     const best=offers.length>1&&(data.changed[id]||'')<=(online.changed[id]||'')?online:offers[0];
     recommendations[id]=best.recommendations[id];if(best.changed[id])chosen[id]=best.changed[id];
    }
-   const next=validate({...data,sessions:[...byId.values()],active,weekFinished,weekAt,clearedAt,recommendations,changed:chosen,equipmentChoices:{...data.equipmentChoices,...online.equipmentChoices}});
+   const next=validate({...data,sessions:[...byId.values()],active,weekFinished,routines,weekAt,clearedAt,recommendations,changed:chosen,equipmentChoices:{...data.equipmentChoices,...online.equipmentChoices}});
    if(JSON.stringify(next)===before)return false;
    storage.setItem(TRAINING_KEY,JSON.stringify(next));data=next;report(true);return true;
   }
@@ -10339,7 +10351,7 @@ const KHMER=new Map(Object.entries({
  'Import a backup':'នាំចូលច្បាប់បម្រុង',
  'Delete all records':'លុបកំណត់ត្រាទាំងអស់',
  'Start next week?':'ចាប់ផ្ដើមសប្ដាហ៍បន្ទាប់?',
- 'This week’s progress stays in your history, and all 4 training days start again from zero.':'អ្វីដែលហាត់សប្ដាហ៍នេះនៅរក្សាទុកក្នុងប្រវត្តិ ហើយថ្ងៃហាត់ទាំង 4 នឹងចាប់ពីសូន្យ។',
+ 'This week’s progress stays in your history, and all days start again from zero.':'អ្វីដែលហាត់សប្ដាហ៍នេះនៅរក្សាទុកក្នុងប្រវត្តិ ហើយថ្ងៃហាត់ទាំងអស់នឹងចាប់ពីសូន្យ។',
  'Some sets are not finished':'មិនទាន់បញ្ចប់ឈុតទាំងអស់ទេ',
  'Finish this workout and start the cool-down?':'ចង់បញ្ចប់វគ្គនេះ ហើយចាប់ផ្ដើមបន្ធូរសាច់ដុំមែនទេ?',
  'Sign in':'ចូលគណនី',
@@ -10746,7 +10758,7 @@ function planView() {
    const routineNames=compactSideNames((ROUTINES[w.routine]?.steps||[]).map(step=>step.name));
    cards.push('<button class="week-card restday routine-day '+(stretch?'stretch-card':'cardio-card')+'" data-week="' + String(i + 1).padStart(2,'0') + '" data-routine="' + esc(w.routine) + '">' +
     '<span class="dnum">Day ' + (i + 1) + '</span><span class="restname">' + esc(w.name_km) + '</span><span class="note">' + focusWords(w.note) + '</span>' +
-   '<span class="week-action">'+routineNames.length+' exercises</span>'+weekExerciseList(routineNames,'Exercises')+weekMuscleArt(art)+'</button>');
+   '<span class="week-action"'+(store.routineDone(w.routine)?' style="--done:100%"':'')+'>'+routineNames.length+' exercises'+(store.routineDone(w.routine)?'<span class="done ctl-word">Done</span>':'')+'</span>'+weekExerciseList(routineNames,'Exercises')+weekMuscleArt(art)+'</button>');
    return;
   }
   if (w.rest) {
@@ -10784,6 +10796,14 @@ function openRoutine(id, returnView) {
 const routineBackView=()=>routine.id.startsWith('warm-')?'plan':routine.returnView||'plan';
 function leaveRoutine() {
  routine.returnView=routineBackView();finishRoutine();
+}
+// The last step is done. Stretching and Light Cardio are days of their own, so they are marked
+// on the home page and end with the same moment as a workout.
+function completeRoutine() {
+ const day=ROUTINE_DAYS.includes(routine.id)&&WEEK.find(w=>w.routine===routine.id);
+ if(day)store.finishRoutine(routine.id);
+ finishRoutine();
+ if(day)finishMoment({id:day.routine,name_km:day.name_km});
 }
 function finishRoutine() {
  clearInterval(routine.timer);routine.running=false;
@@ -10831,6 +10851,7 @@ function bindRoutine() {
  };
  const advanceStep=()=>{
   if(routine.step<data.steps.length-1){routine.step++;routine.left=data.steps[routine.step].seconds;render();}
+  else if(ROUTINE_DAYS.includes(boundId))completeRoutine();
   else{routine.running=false;clearInterval(routine.timer);paint();}
  };
  const detachExit=()=>{
@@ -10862,7 +10883,7 @@ function bindRoutine() {
   routine.timer=setInterval(()=>{
    routine.left=Math.max(0,routine.left-1);paint();
    if(routine.left){if(routine.left<=3){sound.play('count');pulse(document.getElementById('routineclock'),1.12,360);}return;}
-   sound.play(routine.step===data.steps.length-1?'exercise':'go');
+   if(routine.step<data.steps.length-1)sound.play('go');else if(!ROUTINE_DAYS.includes(boundId))sound.play('exercise');
    if(step.video==='downward-dog'&&demo){startExit();return;}
    advanceStep();
   },1000);
@@ -10875,7 +10896,7 @@ function bindRoutine() {
  document.getElementById('routineskip')?.addEventListener('click',finishRoutine);
  document.getElementById('routineprev').onclick=()=>{routine.step--;routine.left=data.steps[routine.step].seconds;routine.running=false;render();};
  document.getElementById('routinenext').onclick=()=>{
-  if(routine.step===data.steps.length-1){finishRoutine();return;}
+  if(routine.step===data.steps.length-1){completeRoutine();return;}
   routine.step++;routine.left=data.steps[routine.step].seconds;render();
  };
  document.getElementById('routineplay').onclick=()=>{
@@ -10884,7 +10905,7 @@ function bindRoutine() {
    if(routine.running)playExit();else{exitPlayAttempt++;demo.pause();}
    return;
   }
-  if(!routine.left&&routine.step===data.steps.length-1){finishRoutine();return;}
+  if(!routine.left&&routine.step===data.steps.length-1){completeRoutine();return;}
   routine.running=!routine.running;paint();startTimer();
  };
 
@@ -11246,7 +11267,7 @@ function render() {
  });
  app.querySelectorAll('[data-routine]').forEach(b=>b.onclick=()=>openRoutine(b.dataset.routine,'plan'));
  const advanceWeek=async()=>{
-  if(!await askConfirm({label:'Next week',title:'Start next week?',message:'This week’s progress stays in your history, and all 4 training days start again from zero.',accept:'Start'}))return;
+  if(!await askConfirm({label:'Next week',title:'Start next week?',message:'This week’s progress stays in your history, and all days start again from zero.',accept:'Start'}))return;
   store.finishWeek();render();
  };
  document.getElementById('nextweekbtn').onclick=advanceWeek;
