@@ -2007,6 +2007,15 @@ html[lang=km] :is(.lifting-copy>.weight-stepper .weight-guide-label,.weight-step
 @media (min-width:560px) and (min-aspect-ratio:68/100) and (max-aspect-ratio:27/25){
  .guided-view .routine-list.step-list.step-list.step-list.step-list:has(.routine-step:nth-child(8)) .routine-step.routine-step[aria-current="true"]{border-color:color-mix(in srgb,var(--selected) 78%,transparent);border-radius:14px;box-shadow:0 0 12px color-mix(in srgb,var(--selected) 55%,transparent)}
 }
+/* The dividing lines above and below the lit row give way to its own outline. */
+@media (max-width:559px),(max-aspect-ratio:6799/10000){
+ .guided-view .routine-list.step-list.step-list.step-list.step-list .routine-step:has(+ .routine-step[aria-current="true"]){border-bottom-color:transparent}
+ .guided-view .routine-list.step-list.step-list.step-list.step-list .routine-step[aria-current="true"]{border-bottom:0;padding-bottom:8px}
+}
+@media (min-width:560px) and (min-aspect-ratio:68/100) and (max-aspect-ratio:27/25){
+ .guided-view .routine-list.step-list.step-list.step-list.step-list:not(:has(.routine-step:nth-child(8))) .routine-step:has(+ .routine-step[aria-current="true"]){border-bottom-color:transparent}
+ .guided-view .routine-list.step-list.step-list.step-list.step-list:not(:has(.routine-step:nth-child(8))) .routine-step[aria-current="true"]{border-bottom:0;padding-bottom:8px}
+}
 /* Small rewards: a check that pops, a few sparks, and one moment at the end of a workout. */
 /* The check grows by its mask and the boxes answer in colour. Nothing inside a set box is scaled
    or moved: a sideways iPhone, showing the page at a fraction of its size, then leaves a thin
