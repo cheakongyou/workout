@@ -1524,6 +1524,15 @@ html[lang=km] .pair-label{font-size:13.5px}
  .lifting-main>.lifting-list.lifting-list .routine-step b{white-space:nowrap;font-size:17px}
  .week-plan .week-head-actions.week-head-actions{width:248px}
 }
+/* The name and its buttons stand a little up on the floor of the video, clear of the strip
+   below. Khmer names go further, as their letters reach far below the line. Computers only:
+   a phone held sideways keeps its places. */
+@media (min-width:1081px) and (min-height:501px) and (pointer:fine){
+ .lifting-view{--row-lift:clamp(8px,1.5vh,16px)}
+ .lifting-run{top:calc(-1*var(--row-lift))}
+ .lifting-demo .video-exercise-title{margin-top:calc(-1*var(--row-lift))}
+ html[lang=km] .lifting-demo .video-exercise-title{margin-top:calc(-1*var(--row-lift) - .12em)}
+}
 /* A narrow side column has no room for cards side by side, so each set becomes a line. */
 @media (min-width:701px) and (min-height:501px), (min-width:951px){
  @container (max-width:340px){
