@@ -10136,17 +10136,21 @@ function railTarget(list,selected){
  // The last exercise shows as much of Cool-down as fits without being cut itself.
  return Math.max(0,Math.min(max,exIdx===PLAN[dayIdx].items.length-1?left-parseFloat(getComputedStyle(list).paddingLeft):left-(list.clientWidth-selected.clientWidth)/2));
 }
-function railPosition(list){
+function railPosition(list,upright=false){
  const card=list?.firstElementChild;
- return card?list.scrollLeft-new DOMMatrix(getComputedStyle(card).transform).m41:null;
+ if(!card)return null;
+ const shift=new DOMMatrix(getComputedStyle(card).transform);
+ return upright?list.scrollTop-shift.m42:list.scrollLeft-shift.m41;
 }
 // The list is put at its new place at once and the cards glide there from the old one.
-function moveExerciseRail(list,from,to){
- list.scrollLeft=to;
- const distance=list.scrollLeft-from;
+// (An iPhone can drop a smooth scroll asked of a list that was only just put on the page.)
+function moveExerciseRail(list,from,to,upright=false){
+ const side=upright?'scrollTop':'scrollLeft';
+ list[side]=to;
+ const distance=list[side]-from,shift=upright?`0,${distance}px,0`:`${distance}px,0,0`;
  if(Math.abs(distance)<1||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  // Held until the new page has painted, so its first frame starts from the old place.
- const moves=[...list.children].map(card=>card.animate([{transform:`translate3d(${distance}px,0,0)`},{transform:'translate3d(0,0,0)'}],{duration:480,easing:'cubic-bezier(.35,0,.15,1)'}));
+ const moves=[...list.children].map(card=>card.animate([{transform:`translate3d(${shift})`},{transform:'translate3d(0,0,0)'}],{duration:480,easing:'cubic-bezier(.35,0,.15,1)'}));
  moves.forEach(move=>move.pause());
  requestAnimationFrame(()=>requestAnimationFrame(()=>moves.forEach(move=>move.play())));
 }
@@ -11380,7 +11384,7 @@ function render() {
  const app = document.getElementById('app');
  const railScroll=renderedView===view&&view==='session'?app.firstElementChild?.querySelector('.lifting-list')?.scrollLeft:null;
  const railSeen=railScroll==null?null:railPosition(app.querySelector('.lifting-list'));
- const stepScroll=renderedView===view&&view==='routine'?app.querySelector('.step-list')?.scrollTop:null;
+ const stepScroll=renderedView===view&&view==='routine'?railPosition(app.querySelector('.step-list'),true):null;
  const viewChanged=view!==renderedView;
  if(viewChanged&&app.firstElementChild){
   edgeBackSnapshot={view:renderedView,panel:app.firstElementChild,scrollTop:Math.max(document.scrollingElement?.scrollTop||0,document.querySelector('.shell')?.scrollTop||0)};
@@ -11428,9 +11432,8 @@ function render() {
   // Runs after fitBleed's mutation callback has set the list height, still before paint.
   if(selected)queueMicrotask(()=>{
    if(!list.isConnected)return;
-   list.scrollTop=stepScroll??0;
    const top=list.scrollTop+selected.getBoundingClientRect().top-list.getBoundingClientRect().top-(list.clientHeight-selected.clientHeight)/2;
-   list.scrollTo({top,behavior:stepScroll==null||matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+   if(stepScroll==null)list.scrollTop=top;else moveExerciseRail(list,stepScroll,top,true);
   });
   bindRoutine();return;
  }
